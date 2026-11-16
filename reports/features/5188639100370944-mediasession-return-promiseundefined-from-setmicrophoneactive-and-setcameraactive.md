@@ -1,6 +1,6 @@
 # MediaSession: Return Promise&lt;undefined&gt; from setMicrophoneActive() and setCameraActive()
 
-> **Report Week:** 2026-W46 | **Milestone:** Chrome 159 | **Category:** Enabled by default
+> **Report Week:** 2026-W47 | **Milestone:** Chrome 159 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ When MediaSession.setMicrophoneActive() and MediaSession.setCameraActive() were 
 
 ## Ecosystem Status
 
-- **Momentum:** Emerging (no earlier number to compare with yet; footprint 130 points)
+- **Momentum:** Moderate (+115 points since 2026-10-26; footprint 180 points)
 - **Standards Alignment:** Multi-Engine Consensus
 - **Sentiment:** Positive
-- **Executive Take:** Chromium's update to make navigator.mediaSession.setMicrophoneActive() and setCameraActive() return Promise&lt;undefined&gt; resolves an implementation discrepancy dating back to Chrome 93, aligning Blink directly with the W3C Media Session specification. The change enables user agents to execute asynchronous capture-pause policies or user verification prompts before settling, and guarantees an InvalidStateError rejection when called on documents that are not fully active. This refinement closes failing Web Platform Tests harness tests and unifies promise-based media controls across modern web engines.
+- **Executive Take:** This update aligns Chromium's \`navigator.mediaSession.setMicrophoneActive()\` and \`setCameraActive()\` methods with the updated W3C Media Session specification by changing their return type from \`undefined\` to \`Promise&lt;undefined&gt;\`. The shift enables user agents to execute asynchronous user prompts or capture pause policies while resolving Web Platform Test failures. Full multi-engine alignment exists across Chromium, WebKit, and Gecko, ensuring consistent behavior across major browsers.
 
 ### Recommendations
-- Actionable Advice: Web development teams can immediately modernize their call-control code by awaiting setMicrophoneActive() and setCameraActive(), since awaiting a previously undefined return value is backward-compatible in older browser engines. Teams should also implement try/catch error handling around these methods to anticipate and handle InvalidStateError exceptions thrown when calling methods on inactive or backgrounded documents.
+- Actionable Advice: Development teams building WebRTC or conferencing platforms can safely begin using \`await\` with \`setMicrophoneActive()\` and \`setCameraActive()\` or attach \`.catch()\` handlers to intercept \`InvalidStateError\` rejections when documents become inactive. Existing unawaited calls will continue to work without breaking legacy code paths.
 - Shipping enabled by default in Chrome 159. Developers can begin adopting in production with progressive feature detection.
 - Standards Activity (Mozilla): Latest discussion from @jan-ivar: "We're interested in implementing this in \[bug 1874041\](https://bugzilla.mozilla.org/show\_bug.cgi?id=1874041). We've also proposed it for Interop 2027 ..."
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
@@ -38,11 +38,9 @@ When MediaSession.setMicrophoneActive() and MediaSession.setCameraActive() were 
 ## 📰 Ecosystem Blogs & Articles
 
 - [chromestatus.com](https://chromestatus.com/feature/5188639100370944/activity) *(chromestatus.com)*
-  > The Web Platform update changes the return type of \`navigator.mediaSession.setMicrophoneActive()\` and \`navigator.mediaSession.setCameraActive()\` from \`undefined\` to \*\*\`Promise&lt;undefined&gt;\`\*\* \*\*Active Documents:\*\* In a fully active document, the return...
+  > \*\*Key Insights:\*\* Chrome's platform status highlights that this change is a minor spec-compliance update rather than a new feature launch The feature entry notes that no new data is exposed and no underlying IPC/hardware behavior changes occur on typ...
 - [chromium.org](https://issues.chromium.org/issues/576328036/resources) *(issues.chromium.org)*
-  > This change resolves a discrepancy that existed since Chrome 93 (when the methods were initially implemented with a void/undefined return type) to align with \*\*W3C Media Session Specification PR #312\*\*
-- [chromestatus.com](https://chromestatus.com) *(chromestatus.com)*
-  > \*\*Status Entry:\*\* \[MediaSession: Return Promise\\&lt;undefined\\&gt; from setMicrophoneActive() and setCameraActive()\](https://chromestatus.com/feature/576328036) (targeted for Chrome 159)
+  > \*\*Sources:\*\* \[W3C Media Session Spec Repository\](https://github.com/w3c/mediasession) and \[Chromium Issue #576328036\](https://crbug.com/576328036)
 - [Re: \[blink-dev\] Intent to Ship: MediaSession: Return Promise&lt;undefined&gt; from setMicrophoneActive() and setCameraActive()](http://www.mail-archive.com/blink-dev@chromium.org/msg17927.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Ship: MediaSession: Return Promise from setMicrophoneActive() and setCameraActive() Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: MediaSession: Return Promise from setMicrophoneActive() and setCameraA...
 - [\[blink-dev\] Intent to Ship: MediaSession: Return Promise&lt;undefined&gt; from setMicrophoneActive() and setCameraActive()](http://www.mail-archive.com/blink-dev@chromium.org/msg17906.html) *(mail-archive.com)*
@@ -51,6 +49,10 @@ When MediaSession.setMicrophoneActive() and MediaSession.setCameraActive() were 
   > Re: \[blink-dev\] Intent to Ship: MediaSession: Return Promise from setMicrophoneActive() and setCameraActive() Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: MediaSession: Return Promise from setMicrophoneActive() and setCameraA...
 - [Re: \[blink-dev\] Intent to Ship: MediaSession: Return Promise&lt;undefined&gt; from setMicrophoneActive() and setCameraActive()](http://www.mail-archive.com/blink-dev@chromium.org/msg17917.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Ship: MediaSession: Return Promise from setMicrophoneActive() and setCameraActive() Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: MediaSession: Return Promise from setMicrophoneActive() and setCameraA...
+- [Chrome 159 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/159) *(chromestatus.com)*
+  > Updates navigator.mediaSession.setMicrophoneActive() and navigator.mediaSession.setCameraActive() to return a Promise&lt;undefined&gt; instead of undefined, matching the W3C Media Session specification.
+- [Chrome Release 158](https://chromestatuslite.com/?version=158) *(chromestatuslite.com)*
+  > Updates navigator.mediaSession... document, the returned promise resolves with undefined; &lt;strong&gt;if the associated document is not fully active, it returns a promise rejected with an InvalidStateError DOMException&lt;/strong&gt;....
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -67,15 +69,19 @@ The following external publications and discussions explicitly link to or cite t
 
 ## 📚 Platform Documentation & Specifications
 
-- [Media Session](https://www.w3.org/TR/mediasession) *(w3.org)*
-- [Media Session](https://www.w3.org/TR/2024/WD-mediasession-20240215) *(w3.org)*
-- [Media Session](https://www.w3.org/TR/2025/WD-mediasession-20250821) *(w3.org)*
+- [Media Session](https://www.w3.org/TR/2024/WD-mediasession-20240414) *(w3.org)*
+- [Media Session](https://www.w3.org/TR/2024/WD-mediasession-20240926) *(w3.org)*
+- [Media Session](https://www.w3.org/TR/2024/WD-mediasession-20240930) *(w3.org)*
+- [Media Session](https://www.w3.org/TR/2024/WD-mediasession-20240531) *(w3.org)*
+- [WebKit/Source/WebCore/Modules/mediasession/MediaSession.h at main · WebKit/WebKit · GitHub](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/Modules/mediasession/MediaSession.h) *(github.com)*
+- [wpt/interfaces/mediasession.idl at master · web-platform-tests/wpt · GitHub](https://github.com/web-platform-tests/wpt/blob/master/interfaces/mediasession.idl) *(github.com)*
+- [Media Session](https://www.w3.org/TR/2024/WD-mediasession-20241004) *(w3.org)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 30 result(s) found across 12 planned queries — **7 verified relevant**
+- **Brave Search:** 41 result(s) found across 12 planned queries — **13 verified relevant**
   - `"chromestatus.com/feature/5188639100370944" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (4 returned)
   - `"github.com/w3c/mediasession/pull/312" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (4 returned)
   - `"w3c.github.io/mediasession" -site:w3c.github.io` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
@@ -84,13 +90,13 @@ The following external publications and discussions explicitly link to or cite t
   - `"navigator.mediasession" OR "mediasession.setmicrophoneactive" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"MediaSession: Return Promise<undefined> from setMicrophoneActive() and setCameraActive()" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"MediaSession: Return Promise<undefined> from setMicrophoneActive() and setCameraActive()" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (0 returned)
-  - `"navigator.mediaSession.setMicrophoneActive" OR "navigator.mediaSession.setCameraActive" tutorial OR guide` — *Developer guides and tutorials detailing how to mute and unmute camera or microphone feeds using the MediaSession API.* (8 returned)
-  - `"mediaSession.setMicrophoneActive" await OR "Promise" "InvalidStateError"` — *JavaScript implementation examples showing promise handling and error catching when invoking setMicrophoneActive or setCameraActive.* (8 returned)
-  - `"setMicrophoneActive" "setCameraActive" "Promise" Chrome OR Chromium "Intent to Ship"` — *Chrome platform status announcements, bug tracker tickets, and Intent to Ship entries documenting the API change to promises.* (5 returned)
-  - `site:github.com/w3c/mediasession "setMicrophoneActive" OR "setCameraActive" Promise` — *W3C Media Working Group GitHub issues and pull requests discussing the motivation and spec changes for asynchronous camera and microphone active toggles.* (5 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 7 result(s) found — **4 verified relevant**
+  - `navigator.mediaSession setMicrophoneActive setCameraActive tutorial OR guide` — *Discover developer tutorials, blog posts, and practical guides explaining how to control microphone and camera states using the MediaSession API.* (8 returned)
+  - `"setMicrophoneActive" OR "setCameraActive" Promise InvalidStateError` — *Locate technical documentation and code samples showing the updated async Promise-based syntax and error handling for setMicrophoneActive and setCameraActive.* (8 returned)
+  - `"setMicrophoneActive" OR "setCameraActive" site:github.com OR site:wpt.live` — *Find open-source usage, GitHub code search results, and Web Platform Tests (WPT) implementation for the updated Media Session methods.* (8 returned)
+  - `MediaSession "setMicrophoneActive" promise Chrome OR W3C OR bug` — *Track developer feedback, Chromium bug discussions, and spec rationale behind changing setMicrophoneActive and setCameraActive return types to Promise.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 8 result(s) found — **2 verified relevant**
 - **Twitter / X API v2:** *found 0 tweet(s)*
-- **Dev.to Community Blogs:** 0 result(s) found — **0 verified relevant**
+- **Dev.to Community Blogs:** 1 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 1 result(s) found — **1 verified relevant**
 - **Engine Bug Trackers:** 0 result(s) found — **0 verified relevant**
@@ -98,14 +104,13 @@ The following external publications and discussions explicitly link to or cite t
 - **NPM Registry:** 0 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "media-session", shared with 11 other ChromeStatus feature(s)*
 - **Web Platform Tests (wpt.fyi):** *group "media-session": Chrome 66.7% passing (stable)*
-- **Sources cited by the AI synthesis:** 5 result(s) found — **3 verified relevant**
 
 ### Content Inspected
 
 - **Specification:** ✔ Formally verified
 - **Explainers:** 1 document(s) analyzed
 - **Standards Discussion Comments:** 2 engineer comment(s) read
-- **Web Page Excerpts Ingested:** 10 page(s)
+- **Web Page Excerpts Ingested:** 8 page(s)
 
 ## Useful Links
 

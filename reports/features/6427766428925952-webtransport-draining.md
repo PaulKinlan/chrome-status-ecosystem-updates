@@ -1,6 +1,6 @@
 # WebTransport draining
 
-> **Report Week:** 2026-W46 | **Milestone:** Chrome 158 | **Category:** Enabled by default
+> **Report Week:** 2026-W47 | **Milestone:** Chrome 158 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ A WebTransport server may need to retire a session for maintenance, load balanci
 
 ## Ecosystem Status
 
-- **Momentum:** Emerging (+45 points since 2026-10-12; footprint 230 points)
+- **Momentum:** Emerging (+5 points since 2026-10-12; footprint 190 points)
 - **Standards Alignment:** Multi-Engine Consensus
-- **Sentiment:** Cautiously Optimistic
-- **Executive Take:** WebTransport draining provides a promise-based notification mechanism that resolves when a server signals that an active WebTransport session is entering a graceful retirement phase. Standardized by W3C and IETF, the feature addresses critical connection lifecycle needs by enabling applications to establish replacement sessions in parallel without disrupting active streams. Shipping enabled by default in Chrome 158, engine consensus is strong, though non-Chromium engines are still completing protocol-level integration.
+- **Sentiment:** Positive
+- **Executive Take:** WebTransport draining introduces a graceful session retirement promise that resolves when servers signal maintenance or load balancing, allowing clients to establish replacement connections without tearing down existing streams. Supported natively in Chrome and advancing through implementation in other engines like Mozilla Gecko via the Neqo library, it solves a crucial connection-lifetime headache for real-time applications.
 
 ### Recommendations
-- Actionable Advice: Development teams should use feature detection (\`'draining' in WebTransport.prototype\`) to wire up progressive connection migration logic that prepares a secondary session when the promise resolves. Infrastructure teams should configure HTTP/3 proxy and server setups to emit draining signals ahead of scheduled node maintenance.
+- Actionable Advice: Web teams building real-time applications, multiplayer games, or live streaming architectures should implement \`WebTransport.draining\` handling as a progressive enhancement to seamlessly spin up backup connections ahead of server retirement.
 - Shipping enabled by default in Chrome 158. Developers can begin adopting in production with progressive feature detection.
 - Strong multi-vendor alignment across Chromium, Gecko, and WebKit indicating high likelihood of eventual web baseline.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
@@ -27,25 +27,21 @@ A WebTransport server may need to retire a session for maintenance, load balanci
 
 *group-level data: web-features [`webtransport`](https://webstatus.dev/features/webtransport), shared with 18 other ChromeStatus features*
 
-- Share of tests passing in the web-features group `webtransport` on [wpt.fyi](https://wpt.fyi/results?q=feature:webtransport) (via webstatus.dev) — stable: Chrome 51.1% · Edge 48.9% · Firefox 47.5% · Safari 41.8%; experimental: Chrome 87.9% · Edge 87.9% · Firefox 79.4% · Safari 73.8%
+- Share of tests passing in the web-features group `webtransport` on [wpt.fyi](https://wpt.fyi/results?q=feature:webtransport) (via webstatus.dev) — stable: Chrome 50.4% · Edge 51.1% · Firefox 68.1% · Safari 41.8%; experimental: Chrome 87.9% · Edge 87.9% · Firefox 79.4% · Safari 73.8%
 - **Chrome usage:** 0.00022% of page loads ([use counter](https://chromestatus.com/metrics/webfeature/timeline/popularity/80))
 - **Mozilla:** positive ([standards position](https://github.com/mozilla/standards-positions/issues/167))
 - **WebKit:** support ([standards position](https://github.com/WebKit/standards-positions/issues/18))
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [googlesource.com](https://chromium.googlesource.com/chromium/src/+/033691e2ca005b97e379e9b43c425be1bf7fda8c) *(chromium.googlesource.com)*
-  > It resolves when the server signals that the active WebTransport session is entering a draining phase (typically via a \`DRAIN\_WEBTRANSPORT\_SESSION\` capsule or HTTP/3 \`GOAWAY\` frame) \*\*Source:\*\* \*Microsoft Edge Web Platform Release Notes / Chromium Ge...
 - [appspot.com](https://cr-status.appspot.com/feature/6427766428925952) *(cr-status.appspot.com)*
-  > WebTransport servers regularly need to cycle connections for tasks like load balancing, rolling restarts, deployments, or connection-lifetime policies Previously, a client only learned a session was ending when the connection abruptly terminated (tri...
-- [Chrome 158 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/158) *(chromestatus.com)*
-  > \*\*Source:\*\* \*Chrome Platform Status / Chrome for Developers\* \*\*Context:\*\* The Chromium team categorized this feature as part of a batch of enterprise and real-time reliability improvements, shipping alongside other WebTransport additions such as \*\*an...
-- [chromestatus.com](https://chromestatus.com) *(chromestatus.com)*
-  > \*\*Source:\*\* \*Chrome Platform Status / Chrome for Developers\* \*\*Overview:\*\* Chrome tracked the feature under \*WebTransport draining\* and officially shipped it enabled by default in Chrome 158
-- [microsoft.com](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/release-notes/158) *(learn.microsoft.com)*
-  > \*\*Source:\*\* \*Microsoft Edge Web Platform Release Notes / Chromium Gerrit\* \*\*Overview:\*\* Edge release documentation for version 158 documented \`WebTransport: Draining\` alongside Chromium commits implementing the feature
-- [forasoft.com](https://www.forasoft.com/learn/video-streaming/articles-streaming/webtransport-whip) *(forasoft.com)*
-  > \*\*Critical for Media over QUIC (MoQ) and Gaming:\*\* Real-time web systems (such as cloud gaming, live audio/video ingest, and low-latency interactive streaming) view draining as essential
+  > It resolves when an HTTP/3 or QUIC WebTransport server signals that the active session is entering a \*\*draining state\*\* (graceful retirement) \*\*Seamless Transition:\*\* When \`transport.draining\` fulfills, existing streams and datagrams remain active an...
+- [web.dev](https://web.dev/blog/web-platform-09-2026) *(web.dev)*
+  > \*\*Context:\*\* \`web.dev\` covered \`WebTransport.draining\` alongside broader HTTP/3 networking APIs as browser engine implementation expanded \*\*Key Takeaway:\*\* Highlighted \`WebTransport.draining\` (along with related APIs like \`createSendGroup()\` and \`exp...
+- [codercops.com](https://blog.codercops.com/blog/webtransport-explained-websocket-alternative-2026) *(blog.codercops.com)*
+  > This brings WebTransport closer to parity with mature client-server networking models while taking full advantage of HTTP/3 multiplexing \*\*WebSockets vs. WebTransport Comparison Articles (e.g., \*CoderCops\*):\*\* Developer blogs note that \`WebTransport....
+- [ilukes.com](https://ilukes.com/blog/2026/graceful-shutdown-drain-contract-en) *(ilukes.com)*
+  > The standards group designed the \`DRAIN\_WEBTRANSPORT\_SESSION\` capsule so proxies can propagate session lifetime events down to browser clients without dropping active requests WebSockets lack a standardized native "pre-close draining" signal, forcing...
 - [\[blink-dev\] Intent to Ship: WebTransport draining](http://www.mail-archive.com/blink-dev@chromium.org/msg17754.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Ship: WebTransport draining Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: WebTransport draining Chromestatus Thu, 15 Oct 2026 14:50:06 -0700 Contact emails \[email&#160;protected\] Explainer https://github.com/...
 - [Re: \[blink-dev\] Intent to Ship: WebTransport draining](http://www.mail-archive.com/blink-dev@chromium.org/msg17761.html) *(mail-archive.com)*
@@ -54,8 +50,10 @@ A WebTransport server may need to retire a session for maintenance, load balanci
   > Re: \[blink-dev\] Intent to Ship: WebTransport draining Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: WebTransport draining Daniel Bratell Wed, 21 Oct 2026 07:48:16 -0700 LGTM3 /Daniel On 2026-10-20 01:36, Alex Russell wrote: LG...
 - [Re: \[blink-dev\] Intent to Ship: WebTransport draining](http://www.mail-archive.com/blink-dev@chromium.org/msg17795.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Ship: WebTransport draining Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: WebTransport draining Alex Russell Mon, 19 Oct 2026 16:36:47 -0700 LGTM2 On Thursday, October 15, 2026 at 5:47:21 PM UTC-7 Mik...
-- [Web-Perf Wednesday 016 – Lighthouse 13.6 Can Lift Scores Without a Faster Site – CSS Wizardry](https://csswizardry.com/2026/11/web-perf-wednesday-016-lighthouse-13-6-can-lift-scores-without-a-faster-site) *(csswizardry.com · 2026-11-04T12:00:00)*
-  > Chrome 158, currently in beta, adds several WebTransport controls: applications can request throughput or low-latency congestion control, anticipate concurrent incoming streams, detect when a session is draining, and inspect per-stream received and c...
+- [Microsoft Edge 158 web platform release notes (Nov. 19, 2026) - Microsoft Edge Developer documentation \| Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/release-notes/158) *(learn.microsoft.com · 2026-11-06T00:00:00)*
+  > WebTransport configuration in WebTransport at W3C. The draining property of WebTransport is &lt;strong&gt;a promise that resolves when the server indicates that the WebTransport session will be gracefully retired&lt;/strong&gt;.
+- [Chrome 158 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/158) *(chromestatus.com)*
+  > WebTransport.draining is &lt;strong&gt;a promise that resolves when the server indicates that the WebTransport session will be gracefully retired&lt;/strong&gt;.
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -72,24 +70,21 @@ The following external publications and discussions explicitly link to or cite t
 
 ## 📚 Platform Documentation & Specifications
 
-- [WebTransport](https://www.w3.org/TR/2023/WD-webtransport-20230405) *(w3.org)*
-- [WebTransport API - MDN Web Docs - Mozilla](https://developer.mozilla.org/en-US/docs/Web/API/WebTransport_API) *(developer.mozilla.org)*
 - [WebTransport - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebTransport) *(developer.mozilla.org)*
+- [WebTransport API - MDN Web Docs - Mozilla](https://developer.mozilla.org/en-US/docs/Web/API/WebTransport_API) *(developer.mozilla.org)*
+- [github.com](https://github.com/ietf-wg-webtrans/draft-ietf-webtrans-http3/issues/167) *(github.com)*
 - [WebTransport: draining property - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebTransport/draining) *(developer.mozilla.org)*
 - [WebTransport.draining docs by hamishwillee · Pull Request #45306 · mdn/content · GitHub](https://github.com/mdn/content/pull/45306) *(github.com)*
-- [WebTransport](https://www.w3.org/TR/2023/WD-webtransport-20230712) *(w3.org)*
-- [WebTransport](https://www.w3.org/TR/2024/WD-webtransport-20240531) *(w3.org)*
-- [WebTransport/Meetings - W3C Wiki](https://www.w3.org/wiki/WebTransport/Meetings) *(w3.org)*
-- [feat(lifecycle): add Kubernetes health probes, zero-downtime TLS reloading, and graceful session draining by sanjomo · Pull Request #21 · webtransport4j/webtransport4j · GitHub](https://github.com/webtransport4j/webtransport4j/pull/21) *(github.com)*
-- [Established draining Sessions are misclassified as failed handshakes · Issue #524 · fails-components/webtransport · GitHub](https://github.com/fails-components/webtransport/issues/524) *(github.com)*
-- [WebTransport http2 idea's suggestions · Issue #518 · w3c/webtransport · GitHub](https://github.com/w3c/webtransport/issues/518) *(github.com)*
+- [WebTransport API by hamishwillee · Pull Request #26529 · mdn/content · GitHub](https://github.com/mdn/content/pull/26529) *(github.com)*
+- [WebTransport](https://www.w3.org/TR/2023/WD-webtransport-20230405) *(w3.org)*
+- [2007160 - Support Draining promise for WebTransport](https://bugzilla.mozilla.org/show_bug.cgi?id=2007160) *(bugzilla.mozilla.org)*
 - [Draining WebTransport connections · Issue #432 · w3c/webtransport · GitHub](https://github.com/w3c/webtransport/issues/432) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 68 result(s) found across 12 planned queries — **18 verified relevant**
+- **Brave Search:** 60 result(s) found across 12 planned queries — **14 verified relevant**
   - `"chromestatus.com/feature/6427766428925952" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (6 returned)
   - `"github.com/w3c/webtransport/blob/main/explainer.md" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (8 returned)
   - `"w3c.github.io/webtransport" -site:w3c.github.io` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
@@ -97,22 +92,22 @@ The following external publications and discussions explicitly link to or cite t
   - `"WebTransport draining" (blog OR tutorial OR guide OR "how to use")` — *Community tutorials and developer blogs* (8 returned)
   - `"webtransport.draining" OR "connection-lifetime" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"WebTransport draining" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
-  - `"WebTransport draining" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"WebTransport" "draining" (tutorial OR guide OR "graceful shutdown" OR "zero downtime")` — *Finds technical guides and developer blog posts demonstrating how to handle session draining and graceful connection rollover in WebTransport.* (8 returned)
-  - `("transport.draining" OR "WebTransport.draining") ("await" OR "then") -site:w3.org` — *Discovers practical JavaScript code examples and repository implementations showing syntax usage of the WebTransport draining promise.* (8 returned)
-  - `"WebTransport" "draining" ("Intent to Ship" OR "Chrome Platform Status" OR "Chromium" OR "Firefox")` — *Tracks browser vendor adoption, engine status, and Intent-to-Ship announcements for the WebTransport draining signal.* (8 returned)
-  - `"WebTransport" ("session draining" OR "draining promise" OR "DRAIN_WEBTRANSPORT_SESSION") (site:github.com OR site:reddit.com OR site:news.ycombinator.com)` — *Uncovers developer feedback, design discussions, and community issue threads about handling server draining in real-time WebTransport applications.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 10 result(s) found — **9 verified relevant**
+  - `"WebTransport draining" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (7 returned)
+  - `"WebTransport.draining" OR "WebTransport" "session draining" guide OR tutorial` — *Find developer guides and tutorials explaining how to handle graceful session draining in WebTransport.* (8 returned)
+  - `"WebTransport.draining" "await" OR "then" OR "promise" example` — *Discover JavaScript code snippets and syntax examples utilizing WebTransport.draining to initiate replacement sessions.* (8 returned)
+  - `"WebTransport" draining Chrome OR Firefox OR Edge OR Safari OR status` — *Check browser support, shipping status, and platform adoption of the WebTransport draining feature.* (8 returned)
+  - `"WebTransport" "draining" OR "graceful shutdown" site:github.com/w3c/webtransport OR site:news.ycombinator.com` — *Explore GitHub specification discussions, issues, and developer feedback regarding WebTransport session draining.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 7 result(s) found — **7 verified relevant**
 - **Twitter / X API v2:** *found 0 tweet(s)*
-- **Tweets found by web search:** 3 result(s) found — **0 verified relevant**
+- **Tweets found by web search:** 1 result(s) found — **0 verified relevant**
 - **Dev.to Community Blogs:** 0 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 0 result(s) found — **0 verified relevant**
-- **Engine Bug Trackers:** 3 result(s) found — **2 verified relevant**
+- **Engine Bug Trackers:** 4 result(s) found — **3 verified relevant**
 - **Baseline (baseline.dev):** *newly*
 - **NPM Registry:** 5 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "webtransport", shared with 18 other ChromeStatus feature(s)*
-- **Web Platform Tests (wpt.fyi):** *group "webtransport": Chrome 51.1% passing (stable)*
+- **Web Platform Tests (wpt.fyi):** *group "webtransport": Chrome 50.4% passing (stable)*
 
 ### Content Inspected
 

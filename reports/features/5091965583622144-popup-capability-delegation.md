@@ -1,6 +1,6 @@
 # Popup Capability Delegation
 
-> **Report Week:** 2026-W45 | **Milestone:** Chrome 157 | **Category:** In developer trial (Behind a flag)
+> **Report Week:** 2026-W47 | **Milestone:** Chrome 157 | **Category:** In developer trial (Behind a flag)
 
 ## Overview
 
@@ -12,13 +12,13 @@ Modern web applications rely on Service Worker Notifications to handle backgroun
 
 ## Ecosystem Status
 
-- **Momentum:** Emerging (no earlier number to compare with yet; footprint 250 points)
+- **Momentum:** Moderate (+115 points since 2026-10-19; footprint 210 points)
 - **Standards Alignment:** Chromium-Led
 - **Sentiment:** Cautiously Optimistic
-- **Executive Take:** Popup Capability Delegation is an early-stage incubation within the WICG, currently implemented behind a developer trial flag in Chromium. It addresses a major architectural gap in Service Worker notifications by allowing background workers to delegate transient popup permissions to same-origin window clients, enabling memory-shared auxiliary windows via \`window.open()\`. Broader cross-engine consensus is nascent, with formal reviews underway but no cross-browser commitments yet established.
+- **Executive Take:** Popup Capability Delegation is currently in developer trial in Chromium (Chrome 157, behind an experimental web platform feature flag) and is being incubated within the WICG. The proposal bridges a major capabilities gap between legacy document-bound notifications and Service Workers by allowing background workers handling notification clicks to delegate transient popup privileges to same-origin client windows. This enables complex web applications to open state-sharing auxiliary windows via \`window.open()\` without hitting popup blockers or forcing full cold-start tab loads through \`Clients.openWindow()\`.
 
 ### Recommendations
-- Actionable Advice: Web engineering teams building complex desktop PWAs should experiment with the API behind flags to benchmark performance gains from shared-memory popups. However, production architectures must continue using \`Clients.openWindow()\` or in-tab modal fallbacks until interoperability matures across Safari and Firefox.
+- Actionable Advice: Development teams building messaging or productivity applications should experiment with the feature behind Chrome flags to test state-sharing window flows from notification clicks. Production implementations must continue using progressive enhancement, keeping \`Clients.openWindow()\` or tab-focusing fallbacks in place until cross-browser implementation consensus is reached.
 - Non-Chromium browser engines (WebKit/Gecko) have not formally signaled support. Wrap calls in conditional feature checks.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
 
@@ -30,72 +30,64 @@ Modern web applications rely on Service Worker Notifications to handle backgroun
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [Google Issue Tracker](https://doc-3qv0-09ag-issuetracker.googleusercontent.com/issues/542314185) *(doc-3qv0-09ag-issuetracker.googleusercontent.com)*
-  > Google Issue Tracker Sign in
-- [appspot.com](https://img968-dot-cr-status.appspot.com/feature/5091965583622144) *(img968-dot-cr-status.appspot.com)*
-  > When a user interacts with a web notification, the Service Worker receives a temporary ("transient") user activation open()\` in response to that notification event, browser popup blockers would block it because the client window itself lacked user ac...
-- [chromestatus.com](https://chromestatus.com/feature/5708770829139968) *(chromestatus.com)*
-  > open()\` to open pop-up windows (e.g., email draft previews, detached chat windows, authentication dialogs) without triggering popup blockers \*\*Summary:\*\* Authored by Chromium engineers, this explainer outlines the API design for transferring capabili...
-- [chromium.org](https://issues.chromium.org/issues/542314185/resources) *(issues.chromium.org)*
-  > \*\*Type:\*\* Web Platform Specification & Explainer
-- [appspot.com](https://img968-dot-cr-status.appspot.com/feature/5091965583622144/activity) *(img968-dot-cr-status.appspot.com)*
-  > \*\*Type:\*\* Official Code Sample & Developer Tutorial
-- [appspot.com](https://img168-dot-cr-status.appspot.com/feature/5091965583622144) *(img168-dot-cr-status.appspot.com)*
-  > \*\*Summary:\*\* Tracked by the Web Platform DX (Developer Experience) working group, this item catalogs browser implementation status across vendor engines (Chromium, WebKit, Gecko)
+- [appspot.com](https://img544-dot-cr-status.appspot.com/feature/5091965583622144/activity) *(img544-dot-cr-status.appspot.com)*
+  > \*\*Chromium Feature Flag (\`CapabilityDelegationPopup\`):\*\* Chrome implemented the feature behind experimental flags (\`--enable-experimental-web-platform-features\`) and tracked it under Chromium Bug \`crbug.com/542314185\` and ChromeStatus Entry \`#5091965...
+- [\[blink-dev\] Re: Intent to Prototype: Capability delegation for pop-ups](http://www.mail-archive.com/blink-dev@chromium.org/msg17131.html) *(mail-archive.com)*
+  > \[blink-dev\] Re: Intent to Prototype: Capability delegation for pop-ups Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Prototype: Capability delegation for pop-ups 'Dan Murphy' via blink-dev Thu, 06 Aug 2026 16:16:10 -0700 In response...
+- [\[blink-dev\] Intent to Prototype: Capability delegation for pop-ups](http://www.mail-archive.com/blink-dev@chromium.org/msg17106.html) *(mail-archive.com)*
+  > \[blink-dev\] Intent to Prototype: Capability delegation for pop-ups Skip to site navigation (Press enter) \[blink-dev\] Intent to Prototype: Capability delegation for pop-ups Chromestatus Mon, 03 Aug 2026 15:47:20 -0700 Contact emails \[email&#160;protec...
 - [\[blink-dev\] Ready for Developer Testing: Popup Capability Delegation](http://www.mail-archive.com/blink-dev@chromium.org/msg17714.html) *(mail-archive.com)*
   > \[blink-dev\] Ready for Developer Testing: Popup Capability Delegation Skip to site navigation (Press enter) \[blink-dev\] Ready for Developer Testing: Popup Capability Delegation Chromestatus Mon, 12 Oct 2026 20:30:04 -0700 Contact emails \[email&#160;pr...
-- [\[blink-dev\] Re: Intent to Prototype: Capability delegation for pop-ups](http://www.mail-archive.com/blink-dev@chromium.org/msg17131.html) *(mail-archive.com)*
-  > On Monday, August 3, 2026 at 3:47:23 ... information provided\* &gt; &gt; \*Summary\* &gt; &lt;strong&gt;Allows Service Workers to delegate their transient user activation &gt; (acquired from a user interaction like a notification click) to same-origin &gt; c...
-- [\[blink-dev\] Intent to Prototype: Capability delegation for pop-ups](http://www.mail-archive.com/blink-dev@chromium.org/msg17106.html) *(mail-archive.com)*
-  > Explainer https://github.com/d... No information provided Summary &lt;strong&gt;Allows Service Workers to delegate their transient user activation (acquired from a user interaction like a notification click) to same-origin client windows&lt;/strong&gt;....
-- [blink-dev - Google 群组](https://groups.google.com/a/chromium.org/g/blink-dev?hl=zh-cn) *(groups.google.com)*
-  > Contact emails dmu...@google.com Explainer https://github.com/WICG/capability-delegation/blob/main/未读， · Ready for Developer Testing: Popup Capability Delegation
-- [Chrome Platform Status](https://img544-dot-cr-status.appspot.com/feature/5091965583622144/activity) *(img544-dot-cr-status.appspot.com)*
-  > Chrome Platform Status
+- [User Activation Delegation through postMessages \[41439436\] - Chromium](https://issues.chromium.org/issues/41439436) *(issues.chromium.org)*
+  > https://crbug.com/chromium/928838#c19). All we need for you is delegating the popup capability, right?
 
 ## 🔗 Inbound Citations & Reverse Links
 
 The following external publications and discussions explicitly link to or cite this feature's specification, explainer, or ChromeStatus entry:
 
+- [\[blink-dev\] Re: Intent to Prototype: Capability delegation for pop-ups](http://www.mail-archive.com/blink-dev@chromium.org/msg17131.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5091965583622144`)*
+  > \[blink-dev\] Re: Intent to Prototype: Capability delegation for pop-ups Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Prototype: Capability delegation for pop-ups 'Dan Murphy' via blink-dev Thu, 06 Aug 2026 16:16:10 -0700 I...
+- [\[blink-dev\] Intent to Prototype: Capability delegation for pop-ups](http://www.mail-archive.com/blink-dev@chromium.org/msg17106.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5091965583622144`)*
+  > \[blink-dev\] Intent to Prototype: Capability delegation for pop-ups Skip to site navigation (Press enter) \[blink-dev\] Intent to Prototype: Capability delegation for pop-ups Chromestatus Mon, 03 Aug 2026 15:47:20 -0700 Contact emails \[email&#...
+- [\[blink-dev\] Ready for Developer Testing: Popup Capability Delegation](http://www.mail-archive.com/blink-dev@chromium.org/msg17714.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5091965583622144`)*
+  > \[blink-dev\] Ready for Developer Testing: Popup Capability Delegation Skip to site navigation (Press enter) \[blink-dev\] Ready for Developer Testing: Popup Capability Delegation Chromestatus Mon, 12 Oct 2026 20:30:04 -0700 Contact emails \[ema...
 - [Service Worker Capability Delegation for Pop-ups · Issue #1474 · mozilla/standards-positions · GitHub](https://github.com/mozilla/standards-positions/issues/1474) *(github.com · 2026-10-27T19:31:39)* *(Cites: `https://chromestatus.com/feature/5091965583622144`)*
   > Service Worker Capability Delegation for Pop-ups · Issue #1474 · mozilla/standards-positions · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to r...
-- [Service Worker Capability Delegation for Pop-ups · Issue #735 · WebKit/standards-positions · GitHub](https://github.com/WebKit/standards-positions/issues/735) *(github.com · 2026-10-27T19:37:53)* *(Cites: `https://chromestatus.com/feature/5091965583622144`)*
-  > Service Worker Capability Delegation for Pop-ups · Issue #735 · WebKit/standards-positions · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to ref...
-- [Other Spec Review: Service Worker Capability Delegation for Pop-ups · Issue #1295 · w3ctag/design-reviews · GitHub](https://github.com/w3ctag/design-reviews/issues/1295) *(github.com · 2026-10-27T19:16:49)* *(Cites: `https://chromestatus.com/feature/5091965583622144`)*
-  > Other Spec Review: Service Worker Capability Delegation for Pop-ups · Issue #1295 · w3ctag/design-reviews · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window...
-- [\[blink-dev\] Ready for Developer Testing: Popup Capability Delegation](http://www.mail-archive.com/blink-dev@chromium.org/msg17714.html) *(mail-archive.com)* *(Cites: `https://github.com/WICG/capability-delegation/blob/main/explainers/popup-delegation.md`)*
-  > \[blink-dev\] Ready for Developer Testing: Popup Capability Delegation Skip to site navigation (Press enter) \[blink-dev\] Ready for Developer Testing: Popup Capability Delegation Chromestatus Mon, 12 Oct 2026 20:30:04 -0700 Contact emails \[ema...
+- [\[Notifications\] SW popup capability delegation by chromium-wpt-export-bot · Pull Request #63442 · web-platform-tests/wpt · GitHub](https://github.com/web-platform-tests/wpt/pull/63442) *(github.com)* *(Cites: `https://chromestatus.com/feature/5091965583622144`)*
+  > \[Notifications\] SW popup capability delegation by chromium-wpt-export-bot · Pull Request #63442 · web-platform-tests/wpt · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with anothe...
 
 ## 📚 Platform Documentation & Specifications
 
-- [Explainer: Capability delegation for popup windows by dmurph · Pull Request #41 · WICG/capability-delegation · GitHub](https://github.com/WICG/capability-delegation/pull/41) *(github.com)*
-- [github.com](https://github.com/web-platform-dx/web-features/issues/4221) *(github.com)*
-- [github.com](https://github.com/GoogleChrome/samples/blob/gh-pages/service-worker/capability-delegation-popup/README.md) *(github.com)*
-- [Service Worker Capability Delegation for Pop-ups · Issue #1474 · mozilla/standards-positions · GitHub](https://github.com/mozilla/standards-positions/issues/1474) *(github.com)*
 - [Service Worker Capability Delegation for Pop-ups · Issue #735 · WebKit/standards-positions · GitHub](https://github.com/WebKit/standards-positions/issues/735) *(github.com)*
 - [Other Spec Review: Service Worker Capability Delegation for Pop-ups · Issue #1295 · w3ctag/design-reviews · GitHub](https://github.com/w3ctag/design-reviews/issues/1295) *(github.com)*
+- [w3.org](https://www.w3.org/groups/other/tag/activity) *(w3.org)*
+- [github.com](https://github.com/WICG/capability-delegation/blob/main/explainers/popup-delegation-security-privacy-questionnaire.md) *(github.com)*
+- [w3.org](https://www.w3.org/groups/cg/webdx/activity) *(w3.org)*
+- [Service Worker Capability Delegation for Pop-ups · Issue #1474 · mozilla/standards-positions · GitHub](https://github.com/mozilla/standards-positions/issues/1474) *(github.com)*
 - [\[Notifications\] SW popup capability delegation by chromium-wpt-export-bot · Pull Request #63442 · web-platform-tests/wpt · GitHub](https://github.com/web-platform-tests/wpt/pull/63442) *(github.com)*
+- [samples/service-worker at gh-pages · GoogleChrome/samples · GitHub](https://github.com/GoogleChrome/samples/tree/gh-pages/service-worker) *(github.com)*
+- [Weekly hardening: close the 10-feature coverage gap, fix 3 broken demos, critique batch by PaulKinlan · Pull Request #25 · PaulKinlan/chrome-platform-showcase · GitHub](https://github.com/PaulKinlan/chrome-platform-showcase/pull/25) *(github.com)*
 - [Proposal: Support "popup" delegation and Service Workers as delegation sources · Issue #42 · WICG/capability-delegation · GitHub](https://github.com/WICG/capability-delegation/issues/42) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 41 result(s) found across 11 planned queries — **9 verified relevant**
-  - `"chromestatus.com/feature/5091965583622144" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (3 returned)
+- **Brave Search:** 59 result(s) found across 11 planned queries — **11 verified relevant**
+  - `"chromestatus.com/feature/5091965583622144" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (8 returned)
   - `"github.com/WICG/capability-delegation/blob/main/explainers/popup-delegation.md" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (2 returned)
-  - `"Popup Capability Delegation" API` — *Core feature API query* (3 returned)
+  - `"Popup Capability Delegation" API` — *Core feature API query* (8 returned)
   - `"Popup Capability Delegation" (blog OR tutorial OR guide OR "how to use")` — *Community tutorials and developer blogs* (8 returned)
   - `"window.opener" OR "clients.openwindow" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Popup Capability Delegation" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"Popup Capability Delegation" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"popup capability delegation" OR "popup delegation" "service worker" notificationclick` — *Discovers developer guides, tutorials, and practical articles on handling notification click events and delegating popup privileges to client tabs.* (8 returned)
-  - `"popup capability delegation" OR "popup delegation" "postMessage" "window.open"` — *Locates API syntax samples, WebIDL definitions, and code examples demonstrating transient activation transfer and state-sharing popup creation.* (6 returned)
-  - `site:groups.google.com/a/chromium.org/g/blink-dev "Popup capability delegation"` — *Tracks Chrome and Blink-dev intent discussions, implementation milestones, and shipment timelines.* (1 returned)
-  - `("popup capability delegation" OR "popup-delegation") (site:github.com/mozilla/standards-positions OR site:github.com/WebKit/standards-positions OR site:github.com/WICG)` — *Surfaces community feedback, cross-browser vendor standards positions, and architectural discussions in standards repositories.* (1 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 10 result(s) found — **9 verified relevant**
+  - `"popup capability delegation" OR "popup delegation" service worker notification` — *Searches for developer guides, blog posts, and tutorials explaining how Service Workers delegate popup capabilities upon notification clicks.* (8 returned)
+  - `"capability delegation" service worker window.open OR postMessage popup code example` — *Finds JavaScript code snippets and WebIDL API patterns showing how client windows receive delegated user activation to open popups.* (8 returned)
+  - `"Popup Capability Delegation" site:chromestatus.com OR site:issues.chromium.org OR "Intent to"` — *Tracks browser implementation status, Chrome Intent to Prototype/Ship, and vendor consensus for popup capability delegation.* (8 returned)
+  - `"popup delegation" OR "capability delegation" site:github.com/WICG OR site:github.com/whatwg` — *Discovers web standards discussions, issue threads, and web developer feedback in WICG and WHATWG GitHub repositories.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 7 result(s) found — **6 verified relevant**
 - **Twitter / X API v2:** *found 1 tweet(s)*
-- **Tweets found by web search:** 1 result(s) found — **0 verified relevant**
+- **Tweets found by web search:** 2 result(s) found — **0 verified relevant**
 - **Dev.to Community Blogs:** 0 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 5 result(s) found — **3 verified relevant**
@@ -104,14 +96,14 @@ The following external publications and discussions explicitly link to or cite t
 - **NPM Registry:** 7 result(s) found — **0 verified relevant**
 - **web-features mapping:** *not in a web-features group*
 - **Web Platform Tests (wpt.fyi):** *not in a web-features group*
-- **Sources cited by the AI synthesis:** 9 result(s) found — **5 verified relevant**
+- **Sources cited by the AI synthesis:** 2 result(s) found — **1 verified relevant**
 
 ### Content Inspected
 
 - **Specification:** ○ Not available
 - **Explainers:** 1 document(s) analyzed
 - **Standards Discussion Comments:** 0 engineer comment(s) read
-- **Web Page Excerpts Ingested:** 11 page(s)
+- **Web Page Excerpts Ingested:** 8 page(s)
 
 ## Useful Links
 

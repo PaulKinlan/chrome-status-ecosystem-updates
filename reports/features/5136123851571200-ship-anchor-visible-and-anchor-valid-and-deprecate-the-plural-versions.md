@@ -1,6 +1,6 @@
 # Ship anchor-visible and anchor-valid, and deprecate the plural versions
 
-> **Report Week:** 2026-W45 | **Milestone:** Chrome 157 | **Category:** Enabled by default
+> **Report Week:** 2026-W47 | **Milestone:** Chrome 157 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ CSSWG resolved to rename, and to maintain baseline status for anchor positioning
 
 ## Ecosystem Status
 
-- **Momentum:** Emerging (+30 points since 2026-10-12; footprint 180 points)
+- **Momentum:** Emerging (+20 points since 2026-10-19; footprint 280 points)
 - **Standards Alignment:** Partial Multi-Engine Interest
 - **Sentiment:** Positive
-- **Executive Take:** The CSS Working Group resolved to rename the position-visibility values from the plural anchors-visible and anchors-valid to the singular anchor-visible and anchor-valid to clarify that evaluations target a single default anchor. Chromium is shipping the singular keywords in Chrome 157 with backward-compatible aliases for the plural forms ahead of eventual deprecation. Major engine implementations are aligning around the singular syntax to achieve seamless cross-browser baseline interoperability for CSS Anchor Positioning.
+- **Executive Take:** The CSS Working Group (CSSWG) resolved to rename the \`position-visibility\` property values from their legacy plural forms (\`anchors-valid\` and \`anchors-visible\`) to singular forms (\`anchor-valid\` and \`anchor-visible\`). This change reflects that visibility evaluations operate relative to a single default anchor element rather than multiple targets. Chromium is shipping the singular variants natively while maintaining backwards-compatible aliases for the deprecated plural forms to ensure a smooth ecosystem migration.
 
 ### Recommendations
-- Actionable Advice: Teams should adopt the singular anchor-visible and anchor-valid keywords for all modern CSS stylesheets and UI component libraries. If supporting legacy Chromium builds that only recognized the plural names is necessary, declare the plural property first as a fallback immediately followed by the standard singular keyword.
+- Actionable Advice: Development teams using CSS Anchor Positioning should transition their stylesheets to \`position-visibility: anchor-valid\` and \`position-visibility: anchor-visible\` immediately. Relying on the aliased plural variants should be avoided in new code to prevent future deprecation breakage.
 - Shipping enabled by default in Chrome 157. Developers can begin adopting in production with progressive feature detection.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
 
@@ -26,69 +26,106 @@ CSSWG resolved to rename, and to maintain baseline status for anchor positioning
 
 *group-level data: web-features [`anchor-positioning`](https://webstatus.dev/features/anchor-positioning), shared with 8 other ChromeStatus features*
 
-- Share of tests passing in the web-features group `anchor-positioning` on [wpt.fyi](https://wpt.fyi/results?q=feature:anchor-positioning) (via webstatus.dev) — stable: Chrome 95.6% · Edge 95.4% · Firefox 83.3% · Safari 93.4%; experimental: Chrome 95.8% · Edge 95.4% · Firefox 85.6% · Safari 94%
-- **Chrome usage:** 0.078% of page loads ([use counter](https://chromestatus.com/metrics/webfeature/timeline/popularity/97))
+- Share of tests passing in the web-features group `anchor-positioning` on [wpt.fyi](https://wpt.fyi/results?q=feature:anchor-positioning) (via webstatus.dev) — stable: Chrome 95.6% · Edge 95.4% · Firefox 83% · Safari 92.9%; experimental: Chrome 96.9% · Edge 96.6% · Firefox 85.9% · Safari 93.5%
+- **Chrome usage:** 0.097% of page loads ([use counter](https://chromestatus.com/metrics/webfeature/timeline/popularity/97))
 - **Mozilla:** positive ([standards position](https://github.com/mozilla/standards-positions/issues/794))
 - **WebKit:** support ([standards position](https://github.com/WebKit/standards-positions/issues/167))
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [caniuse.com](https://caniuse.com/?search=anchors-visible) *(caniuse.com)*
-  > \*\*Motivation:\*\* The conditions for conditional hiding in CSS Anchor Positioning (Module Level 1) evaluate against a single default anchor element at a time MDN and the \*web-features\* project flag \`anchors-visible\` and \`anchors-valid\` as legacy aliase...
-- [Chrome 157 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/157) *(chromestatus.com)*
-  > \*\*Motivation:\*\* The conditions for conditional hiding in CSS Anchor Positioning (Module Level 1) evaluate against a single default anchor element at a time The original plural naming caused ambiguity
-- [microsoft.com](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/release-notes/157) *(learn.microsoft.com)*
-  > \*\*Title:\*\* \*Microsoft Edge 157 web platform release notes\* \*\*Key Details:\*\* Highlights the arrival of \`position-visibility: anchor-valid and anchor-visible\`
-- [css-tricks.com](https://css-tricks.com/almanac/properties/p/position-visibility) *(css-tricks.com)*
-  > The documentation explains conditional hiding: \`anchor-visible\` ensures that an anchored overlay is strongly hidden when its anchor scrolls out of view, while \`anchor-valid\` hides the element if its anchor references fail to resolve \*\*CSS-Tricks Alma...
-- [caniuse.com](https://caniuse.com/?search=anchor-visible) *(caniuse.com)*
-  > MDN and the \*web-features\* project flag \`anchors-visible\` and \`anchors-valid\` as legacy aliases discouraged for new code
-- [entranttechnologies.com](https://entranttechnologies.com/tech-news/safari-27-release-customizable-select-scroll-anchoring) *(entranttechnologies.com)*
-  > \*\*Articles & Release Notes:\*\* \*Safari 27 Released: Customizable Select, Scroll Anchoring, and CSS Anchor Updates\* \*\*Key Details:\*\* WebKit adopted the spec modifications early, shifting \`position-anchor: auto\` to \`normal\` and moving from the plural ke...
-- [CSS Anchor Positioning Guide \| CSS-Tricks](https://css-tricks.com/css-anchor-positioning-guide) *(css-tricks.com)*
-  > \*\*CSS-Tricks Almanac:\*\* In earlier articles (such as Juan Diego Rodríguez’s \*CSS Anchor Positioning Guide\* and Almanac entries for \`position-visibility\`), the syntax originally referenced \`anchors-visible\` and highlighted that \`anchors-valid\` had yet...
-- [position-visibility CSS property - CSS \| MDN](https://developer-mozilla-org.translate.goog/en-US/docs/Web/CSS/Reference/Properties/position-visibility?_x_tr_sl=en&_x_tr_tl=id&_x_tr_hl=id&_x_tr_pto=tc) *(developer-mozilla-org.translate.goog)*
-  > &lt;strong&gt;The position-visibility property can be used to always show the anchor-positioned element, or conditionally hide it in certain situations&lt;/strong&gt;: anchors-visible: The associated anchor element is completely hidden. anchors-valid: The anchor...
-- [Implement position-visibility: anchor-valid \[333421963\] - Chromium](https://issues.chromium.org/issues/333421963) *(issues.chromium.org)*
-  > Rename position-visibility:anchors-visible to anchor-visible The CSSWG renamed the \`position-visibility\` property values \`anchors-visible\` and \`anchors-valid\` to the singular \`anchor-visible\` and \`anchor-valid\`, keeping the plural keywords as legacy ...
-- [Re: \[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions](http://www.mail-archive.com/blink-dev@chromium.org/msg17544.html) *(mail-archive.com)*
-  > &gt; LGTM2 &gt; On 9/23/26 5:30 p.m., Chris Harrelson wrote: &gt; &gt; LGTM1 &gt; &gt; On Wed, Sep 23, 2026, 2:12 PM Mason Freed &lt;\[email protected\]&gt; wrote: &gt; &gt;&gt; \*Contact emails\* &gt;&gt; \[email protected\] &gt;&gt; &gt;&gt; \*Explainer\* ...
-- [Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid](http://www.mail-archive.com/blink-dev@chromium.org/msg17578.html) *(mail-archive.com)*
-  > Thanks, Mason On Wed, Sep 23, 2026 at 3:56 PM Mason Freed &lt;\[email protected\]&gt; wrote: \*Contact emails\* \[email protected\] \*Explainer\* \*No information provided\* \*Specification\* https://drafts.csswg.org/css-anchor-position-1/#position-visibility \*S...
+- [github.io](https://web-platform-dx.github.io/web-features-explorer/features/anchor-positioning-position-visibility-plurals) *(web-platform-dx.github.io)*
+  > The CSS Working Group (CSSWG) resolved to rename the \`position-visibility\` property values from their original plural forms (\`anchors-valid\` and \`anchors-visible\`) to singular forms (\`anchor-valid\` and \`anchor-visible\`)
+- [chromestatus.com](https://chromestatus.com/feature/5136856479039488) *(chromestatus.com)*
+  > \*\*Rationale:\*\* The singular naming convention better reflects the specification mechanics, as these visibility rules evaluate positioning relative to a single primary target/default anchor element Mozilla formally supported the CSSWG resolution to ad...
+- [caniuse.com](https://caniuse.com/wf-anchor-positioning-position-visibility-plurals) *(caniuse.com)*
+  > \*\*Rationale:\*\* The singular naming convention better reflects the specification mechanics, as these visibility rules evaluate positioning relative to a single primary target/default anchor element \*Can I Use\* updated its feature tables to mark \`ancho...
+- [The CSS anchor positioning API  \|  CSS and UI  \|  Chrome for Developers](https://developer.chrome.com/docs/css-ui/anchor-positioning-api) *(developer.chrome.com)*
+  > In updated tutorials on \*Chrome for Developers\* (authored by developer advocates like Una Kravets), references to handling subscroller visibility and fallback anchors highlight \`position-visibility: anchor-visible\` These guides explain how \`anchor-vi...
+- [Introducing the CSS anchor positioning API  \|  Blog  \|  Chrome for Developers](https://developer.chrome.com/blog/anchor-positioning-api) *(developer.chrome.com)*
+  > In updated tutorials on \*Chrome for Developers\* (authored by developer advocates like Una Kravets), references to handling subscroller visibility and fallback anchors highlight \`position-visibility: anchor-visible\`
+- [keyholesoftware.com](https://keyholesoftware.com/navigating-css-anchor-positioning) *(keyholesoftware.com)*
+  > These guides explain how \`anchor-visible\` strongly hides an anchored element (such as a tooltip or dropdown) once its reference anchor scrolls completely out of view In-depth guides covering CSS Anchor Positioning (such as CSS-Tricks' \`position-visib...
+- [position-visibility \| CSS-Tricks](https://css-tricks.com/almanac/properties/p/position-visibility) *(css-tricks.com)*
+  > \`anchor-valid\`: Strongly hides the anchored element if its \`position-anchor\` fails to resolve to a valid anchor element in the DOM In-depth guides covering CSS Anchor Positioning (such as CSS-Tricks' \`position-visibility\` breakdown) highlight how \`po...
+- [caniuse.com](https://caniuse.com/mdn-css_properties_position-visibility_anchor-valid) *(caniuse.com)*
+  > \*Can I Use\* updated its feature tables to mark \`anchors-valid\` and \`anchors-visible\` with a \*Deprecated\* flag, directing developers toward \`anchor-valid\` and \`anchor-visible\` for modern baseline compliance
 - [\[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid](http://www.mail-archive.com/blink-dev@chromium.org/msg17542.html) *(mail-archive.com)*
-  > \*Specification\* https://drafts.csswg.org/css-anchor-position-1/#position-visibility \*Summary\* The \`anchors-valid\` value was implemented as part of https://crbug.com/329703412 but subsequently reverted, due to spec questions about the exact definition...
-- [Web features explorer - anchors-valid and anchors-visible](https://web-platform-dx.github.io/web-features-explorer/features/anchor-positioning-position-visibility-plurals) *(web-platform-dx.github.io)*
-  > Web features explorer - anchors-valid and anchors-visible Web features explorer Web features explorer anchors-valid and anchors-visible Copy ID This feature is discouraged &mdash; The anchors-valid and anchors-visible values were renamed to the singu...
-- [311854 &ndash; Accept anchor-valid and anchor-visible keywords as aliases of anchors-valid and anchors-visible in position-visibility](https://bugs.webkit.org/show_bug.cgi?id=311854) *(bugs.webkit.org)*
-  > 311854 &ndash; Accept anchor-valid and anchor-visible keywords as aliases of anchors-valid and anchors-visible in position-visibility WebKit Bugzilla Bug 311854: Accept anchor-valid and anchor-visible keywords as aliases of anchors-valid and anchors-...
+  > \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid Mason Freed Wed, 23 Sep 2026 15:56:11 -0700 \*Contact emails\* \[email&#160;pro...
+- [Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid](http://www.mail-archive.com/blink-dev@chromium.org/msg17578.html) *(mail-archive.com)*
+  > Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid 'Mason Freed' via blink-dev Tue, 29 Sep 2026 07:48:03 -0700 On Monda...
+- [Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid](http://www.mail-archive.com/blink-dev@chromium.org/msg17580.html) *(mail-archive.com)*
+  > Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid 'Dan Clark' via blink-dev Tue, 29 Sep 2026 10:26:13 -0700 Thanks Mas...
+- [Re: \[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions](http://www.mail-archive.com/blink-dev@chromium.org/msg17544.html) *(mail-archive.com)*
+  > Re: \[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions Vlad...
+- [\[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions](http://www.mail-archive.com/blink-dev@chromium.org/msg17540.html) *(mail-archive.com)*
+  > \[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions Mason Freed ...
+- [Re: \[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions](http://www.mail-archive.com/blink-dev@chromium.org/msg17543.html) *(mail-archive.com)*
+  > On Wed, Sep 23, 2026, 2:12 PM Mason ... \`anchors-visible\` --&gt; \`anchor-visible\` \[2\]. To accomplish this, we&#x27;ll &lt;strong&gt;rename the properties to the singular variants, and add aliases from the plural versions to the singular versions&lt;/strong&gt;.....
+- [Re: \[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions](http://www.mail-archive.com/blink-dev@chromium.org/msg17541.html) *(mail-archive.com)*
+  > &gt; \*Contact emails\* &gt; \[email protected\] ... --&gt; \`anchor-visible\` \[2\]. To accomplish this, we&#x27;ll &gt; &lt;strong&gt;rename the properties to the singular variants, and add aliases from the &gt; plural versions to the singular versions&lt;/strong&gt;....
+- [Chrome 157 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/157) *(chromestatus.com · 2026-11-03T00:00:00)*
+  > The CSSWG resolved to rename anchors-valid --&gt; anchor-valid \[1\] and anchors-visible --&gt; anchor-visible \[2\]. To accomplish this, we&#x27;ll &lt;strong&gt;rename the properties to the singular variants, and add aliases from the plural versions to the s...
+- [Search Conversations](https://groups.google.com/a/chromium.org/g/blink-dev/search?q=Intent+to+Ship) *(groups.google.com)*
+  > Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions
+- [Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid](http://www.mail-archive.com/blink-dev@chromium.org/msg17551.html) *(mail-archive.com)*
+  > Skip to site navigation (Press enter) · Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid · Chris Harrelson Thu, 24 Sep 2026 17:07:07 -0700 · Could you file a Mozilla standards request? On Wed, Sep 23, 2026 at 3:56 PM Mason Free...
+- [Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid](http://www.mail-archive.com/blink-dev@chromium.org/msg17558.html) *(mail-archive.com)*
+  > &gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt; \*Gecko\*: No signal &gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt; \*WebKit\*: Shipped/Shipping &gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt; \*Web developers\*: No signals &gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt; \*Other signals\*: &gt;&gt;&gt;&gt; &gt;&...
+- [Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid](http://www.mail-archive.com/blink-dev@chromium.org/msg17557.html) *(mail-archive.com)*
+  > My thought is that, because Firefox doesn&#x27;t ship anchor-valid yet, it seems helpful to just file the positions request to encourage interop on this subfeature. Especially since this feature came a bit later than the others due to additional spec...
+- [Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid](http://www.mail-archive.com/blink-dev@chromium.org/msg17581.html) *(mail-archive.com)*
+  > &gt;&gt; &gt;&gt; \*Gecko\*: No signal &gt;&gt; &gt;&gt; \*WebKit\*: Shipped/Shipping &gt;&gt; &gt;&gt; \*Web developers\*: No signals &gt;&gt; &gt;&gt; \*Other signals\*: &gt;&gt; &gt;&gt; \*WebView application risks\* &gt;&gt; &gt;&gt; Does this intent depre...
+- [position-visibility CSS property - CSS \| MDN](https://developer-mozilla-org.translate.goog/en-US/docs/Web/CSS/Reference/Properties/position-visibility?_x_tr_sl=en&_x_tr_tl=id&_x_tr_hl=id&_x_tr_pto=tc) *(developer-mozilla-org.translate.goog)*
+  > ... /\* Single values \*/ &lt;strong&gt;position-visibility: always; position-visibility: anchors-valid; position-visibility: anchors-visible; position-visibility: no-overflow;&lt;/strong&gt; /\* Global values \*/ position-visibility: inherit; position-visibility: i...
+- [position-visibility - CSS: Cascading Style Sheets \| MDN](https://developer-mozilla-org.translate.goog/en-US/docs/Web/CSS/position-visibility?_x_tr_sl=en&_x_tr_tl=id&_x_tr_hl=id&_x_tr_pto=tc) *(developer-mozilla-org.translate.goog)*
+  > ... /\* Single values \*/ &lt;strong&gt;position-visibility: always; position-visibility: anchors-visible; position-visibility: no-overflow;&lt;/strong&gt; /\* Global values \*/ position-visibility: inherit; position-visibility: initial; position-visibility: revert;...
+- [CSS Anchor Positioning: Replace Floating UI \| Whoooop Ltd](https://whoooop.co.uk/blog/css-anchor-positioning) *(whoooop.co.uk · 2026-08-25T19:29:08)*
+  > position-visibility is still moving. &lt;strong&gt;Chrome, Firefox and Safari 26.2 all take always, anchors-visible and no-overflow, but anchors-valid is Firefox and Safari only, and Safari 27&lt;/strong&gt; renames both of those to the singular anchor-valid and...
+
+## 🔗 Inbound Citations & Reverse Links
+
+The following external publications and discussions explicitly link to or cite this feature's specification, explainer, or ChromeStatus entry:
+
+- [\[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid](http://www.mail-archive.com/blink-dev@chromium.org/msg17542.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5136123851571200`)*
+  > \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid Mason Freed Wed, 23 Sep 2026 15:56:11 -0700 \*Contact emails\* \[emai...
+- [Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid](http://www.mail-archive.com/blink-dev@chromium.org/msg17578.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5136123851571200`)*
+  > Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid 'Mason Freed' via blink-dev Tue, 29 Sep 2026 07:48:03 -070...
+- [Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid](http://www.mail-archive.com/blink-dev@chromium.org/msg17580.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5136123851571200`)*
+  > Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: CSS position-visibility:anchor{s}-valid 'Dan Clark' via blink-dev Tue, 29 Sep 2026 10:26:13 -0700 ...
+- [Re: \[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions](http://www.mail-archive.com/blink-dev@chromium.org/msg17544.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5136123851571200`)*
+  > Re: \[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural ver...
+- [\[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions](http://www.mail-archive.com/blink-dev@chromium.org/msg17540.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5136123851571200`)*
+  > \[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: Ship anchor-visible and anchor-valid, and deprecate the plural versions Ma...
+- [csswg-drafts/css-anchor-position-1/Overview.bs at main · w3c/csswg-drafts · GitHub](https://github.com/w3c/csswg-drafts/blob/main/css-anchor-position-1/Overview.bs) *(github.com)* *(Cites: `https://drafts.csswg.org/css-anchor-position-1/#position-visibility`)*
+  > csswg-drafts/css-anchor-position-1/Overview.bs at main · w3c/csswg-drafts · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refresh your session...
 
 ## 📚 Platform Documentation & Specifications
 
-- [github.com](https://github.com/web-platform-dx/web-features/issues/3558?timeline_page=1) *(github.com)*
+- [github.com](https://github.com/mdn/browser-compat-data/issues/29950) *(github.com)*
 - [position-visibility CSS property - MDN Web Docs - Mozilla](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-visibility) *(developer.mozilla.org)*
-- [github.com](https://github.com/w3c/csswg-drafts/issues/13176) *(github.com)*
-- [\`position-visibility: anchor-valid\` · Issue #1457 · mozilla/standards-positions · GitHub](https://github.com/mozilla/standards-positions/issues/1457) *(github.com)*
+- [github.com](https://github.com/mozilla/standards-positions/issues/1457) *(github.com)*
+- [csswg-drafts/css-anchor-position-1/Overview.bs at main · w3c/csswg-drafts · GitHub](https://github.com/w3c/csswg-drafts/blob/main/css-anchor-position-1/Overview.bs) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 55 result(s) found across 11 planned queries — **9 verified relevant**
-  - `"chromestatus.com/feature/5136123851571200" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (3 returned)
+- **Brave Search:** 73 result(s) found across 11 planned queries — **21 verified relevant**
+  - `"chromestatus.com/feature/5136123851571200" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (8 returned)
   - `"drafts.csswg.org/css-anchor-position-1" -site:drafts.csswg.org` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
-  - `"Ship anchor-visible and anchor-valid, and deprecate the plural versions" API` — *Core feature API query* (1 returned)
+  - `"Ship anchor-visible and anchor-valid, and deprecate the plural versions" API` — *Core feature API query* (8 returned)
   - `"Ship anchor-visible and anchor-valid, and deprecate the plural versions" (blog OR tutorial OR guide OR "how to use")` — *Community tutorials and developer blogs* (8 returned)
   - `"anchors-valid" OR "anchor-valid" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Ship anchor-visible and anchor-valid, and deprecate the plural versions" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"Ship anchor-visible and anchor-valid, and deprecate the plural versions" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"position-visibility" ("anchor-visible" OR "anchor-valid") (guide OR tutorial OR overview)` — *Finds developer guides and articles explaining how to use anchor-visible and anchor-valid in CSS Anchor Positioning.* (4 returned)
-  - `"position-visibility: anchor-visible" OR "position-visibility: anchor-valid" CSS` — *Locates real-world CSS code snippets and syntax demonstrations using the new singular anchor visibility keywords.* (8 returned)
-  - `Chrome ("anchor-visible" OR "anchor-valid") "deprecate" ("anchors-visible" OR "anchors-valid")` — *Surfaces browser release announcements and ecosystem notices regarding the renaming and deprecation of the plural values.* (8 returned)
-  - `site:github.com/w3c/csswg-drafts "anchors-visible" "anchor-visible" OR "anchor-valid"` — *Retrieves standards discussions, deliberations, and developer feedback within the CSSWG repository.* (0 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 14 result(s) found — **10 verified relevant**
-- **Twitter / X API v2:** *found 2 tweet(s)*
-- **Tweets found by web search:** 4 result(s) found — **0 verified relevant**
-- **Dev.to Community Blogs:** 0 result(s) found — **0 verified relevant**
+  - `"anchor-visible" OR "anchor-valid" "CSS anchor positioning" tutorial guide` — *Find blog posts and developer guides explaining the updated singular anchor visibility names in CSS Anchor Positioning.* (8 returned)
+  - `position-visibility "anchor-visible" OR "anchors-visible" css syntax` — *Locate code examples and syntax details for position-visibility using anchor-visible and its deprecated plural variant.* (8 returned)
+  - `"anchor-visible" "anchors-visible" site:github.com/w3c/csswg-drafts OR site:issues.chromium.org` — *Search for CSSWG spec discussions and Chromium issue tracker threads regarding the property renaming.* (6 returned)
+  - `"anchor-visible" OR "anchor-valid" "CSS Anchor Positioning" baseline OR chrome release` — *Track browser adoption, Web Platform Baseline status, and Chrome release announcements for the singular anchor properties.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 12 result(s) found — **11 verified relevant**
+- **Twitter / X API v2:** *found 0 tweet(s)*
+- **Tweets found by web search:** 6 result(s) found — **0 verified relevant**
+- **Dev.to Community Blogs:** 1 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 0 result(s) found — **0 verified relevant**
 - **Engine Bug Trackers:** 0 result(s) found — **0 verified relevant**
@@ -96,7 +133,6 @@ CSSWG resolved to rename, and to maintain baseline status for anchor positioning
 - **NPM Registry:** 0 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "anchor-positioning", shared with 8 other ChromeStatus feature(s)*
 - **Web Platform Tests (wpt.fyi):** *group "anchor-positioning": Chrome 95.6% passing (stable)*
-- **Sources cited by the AI synthesis:** 3 result(s) found — **2 verified relevant**
 
 ### Content Inspected
 
