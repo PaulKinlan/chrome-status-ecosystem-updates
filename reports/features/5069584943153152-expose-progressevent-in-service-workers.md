@@ -1,6 +1,6 @@
 # Expose ProgressEvent in service workers
 
-> **Report Week:** 2026-W47 | **Milestone:** Chrome 157 | **Category:** Enabled by default
+> **Report Week:** 2026-W49 | **Milestone:** Chrome 157 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ Blink exposes ProgressEvent in Window, DedicatedWorker, and SharedWorker context
 
 ## Ecosystem Status
 
-- **Momentum:** Emerging (+50 points since 2026-10-19; footprint 150 points)
+- **Momentum:** Emerging (+40 points since 2026-11-02; footprint 150 points)
 - **Standards Alignment:** Multi-Engine Consensus
 - **Sentiment:** Positive
-- **Executive Take:** Exposing ProgressEvent in service workers resolves a long-standing specification alignment gap in Chromium, making the constructor available across all Web Worker contexts. WebKit and Gecko already expose the interface in worker globals per the WHATWG XMLHttpRequest specification, and Chromium's rollout completes full cross-engine interoperability. The update carries minimal compatibility risk while enabling developers to write context-agnostic progress-tracking code across dedicated, shared, and service worker threads.
+- **Executive Take:** Chromium 157 enables \`ProgressEvent\` within \`ServiceWorkerGlobalScope\`, bringing Blink into alignment with the WHATWG XMLHttpRequest specification. Both Gecko (Firefox) and WebKit (Safari) had already implemented this exposure, making Chrome's release a catch-up change that achieves full cross-browser interoperability. Developers can now construct native progress events inside service workers using standard attributes like \`lengthComputable\`, \`loaded\`, and \`total\`.
 
 ### Recommendations
-- Actionable Advice: Development teams can begin using \`new ProgressEvent()\` inside service worker scripts today, implementing lightweight feature detection (\`typeof ProgressEvent !== 'undefined'\`) to fall back to plain object payloads on older Chromium releases. Teams should structure progress messaging around postMessage or BroadcastChannel channels, avoiding any reliance on legacy XMLHttpRequest patterns.
+- Actionable Advice: Web development teams can immediately start instantiating \`ProgressEvent\` within service worker scripts across modern browser versions. Teams should audit existing service worker codebases to remove redundant polyfills or custom global assignments that could conflict with the native browser global.
 - Shipping enabled by default in Chrome 157. Developers can begin adopting in production with progressive feature detection.
 - Strong multi-vendor alignment across Chromium, Gecko, and WebKit indicating high likelihood of eventual web baseline.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
@@ -27,12 +27,14 @@ Blink exposes ProgressEvent in Window, DedicatedWorker, and SharedWorker context
 
 *group-level data: web-features [`xhr`](https://webstatus.dev/features/xhr), shared with 6 other ChromeStatus features*
 
-- Share of tests passing in the web-features group `xhr` on [wpt.fyi](https://wpt.fyi/results?q=feature:xhr) (via webstatus.dev) — stable: Chrome 95.7% · Edge 95.7% · Firefox 97% · Safari 95.7%; experimental: Chrome 95.7% · Edge 95.5% · Firefox 97% · Safari 98%
+- Share of tests passing in the web-features group `xhr` on [wpt.fyi](https://wpt.fyi/results?q=feature:xhr) (via webstatus.dev) — stable: Chrome 95.7% · Edge 95.7% · Firefox 97% · Safari 95.9%; experimental: Chrome 95.7% · Edge 95% · Firefox 97% · Safari 98%
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [web.dev](https://web.dev/articles/two-way-communication-guide) *(web.dev)*
-  > Service workers handling complex background tasks—such as chunked file downloads, custom asset pre-caching, or IndexedDB data processing—can now construct standard \`ProgressEvent\` objects and stream or dispatch them back to client tabs using \`postMes...
+- [gendn.dev](http://gendn.dev/v157/expose-progressevent-in-service-workers/critique) *(gendn.dev)*
+  > The web platform feature \*\*"Expose ProgressEvent in service workers"\*\* brings the standard \[\`ProgressEvent\`\](https://developer.mozilla.org/en-US/docs/Web/API/ProgressEvent) constructor and interface into the \`ServiceWorkerGlobalScope\` \*\*Shipping & Sc...
+- [chrome-platform-showcase.com](https://chrome-platform-showcase.com/v157/expose-progressevent-in-service-workers/scope-probe) *(chrome-platform-showcase.com)*
+  > \*\*What it does:\*\* Developers can now directly instantiate and use \`ProgressEvent\` instances inside a Service Worker script It strictly makes the constructor and prototype available in the global scope so developers can manually construct and manage p...
 - [\[blink-dev\] Intent to Ship: Expose ProgressEvent in service workers](http://www.mail-archive.com/blink-dev@chromium.org/msg17635.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Ship: Expose ProgressEvent in service workers Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: Expose ProgressEvent in service workers Chromestatus Thu, 01 Oct 2026 06:11:26 -0700 Contact emails \[email&#160;prot...
 - [\[blink-dev\] Re: Intent to Ship: Expose ProgressEvent in service workers](http://www.mail-archive.com/blink-dev@chromium.org/msg17669.html) *(mail-archive.com)*
@@ -42,11 +44,7 @@ Blink exposes ProgressEvent in Window, DedicatedWorker, and SharedWorker context
 - [\[blink-dev\] Intent to Prototype: Expose ProgressEvent in service workers](http://www.mail-archive.com/blink-dev@chromium.org/msg17546.html) *(mail-archive.com)*
   > Specification https://xhr.spec.whatwg.org/#interface-progressevent Summary ProgressEvent is available in service workers, &lt;strong&gt;allowing developers to construct progress events with lengthComputable, loaded, and total attributes&lt;/strong&gt;. This alig...
 - [Re: \[blink-dev\] Re: Intent to Ship: Expose ProgressEvent in service workers](http://www.mail-archive.com/blink-dev@chromium.org/msg17671.html) *(mail-archive.com)*
-  > The expanded WPT is included in the CL: &gt;&gt;&gt; https://chromium-review.googlesource.com/c/chromium/src/+/8425503 &gt;&gt;&gt; &gt;&gt;&gt; \*Flag name on about://flags\* &gt;&gt;&gt; \*No information provided\* &gt;&gt;&gt; &gt;&gt;&gt; \*Finch feat...
-- [Chrome 157 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/157) *(chromestatus.com · 2026-11-03T00:00:00)*
-  > \[1\] https://github.com/w3c/css... ProgressEvent is available in service workers, &lt;strong&gt;allowing developers to construct progress events with lengthComputable, loaded, and total attributes&lt;/strong&gt;....
-- [進捗イベントとは？Service WorkerでProgressEventを生成](https://techinnovateit.com/service-worker-progressevent) *(techinnovateit.com)*
-  > 進捗イベントとは？Service WorkerでProgressEventを生成 本文へ移動 Tech Innovate IT 記事を検索 ゲーム 記事を検索 Menu AI・セキュリティ・Web開発の最新テック情報をわかりやすく解説するブログ。トレンド技術の仕組みから実務活用まで、エンジニア目線で徹底的に調べた記事を無料で公開しています。 コピーURL OK Err Web開発・DevTools 進捗イベントとは？Service WorkerでProgressEventを生成 AD 2026年...
+  > Please list open issues (e.g. links ... API in a non-backward-compatible way). &gt;&gt;&gt; None anticipated for this change. &lt;strong&gt;The XMLHttpRequest Standard already &gt;&gt;&gt; exposes ProgressEvent to Window and Worker&lt;/strong&gt;. This change im...
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -60,18 +58,19 @@ The following external publications and discussions explicitly link to or cite t
 ## 📚 Platform Documentation & Specifications
 
 - [mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/ProgressEvent/ProgressEvent) *(developer.mozilla.org)*
+- [mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/ProgressEvent) *(developer.mozilla.org)*
+- [github.com](https://github.com/GoogleChrome/workbox/issues/2498) *(github.com)*
 - [Expose ProgressEvent in service workers · Issue #1511 · GoogleChrome/modern-web-guidance-src · GitHub](https://github.com/GoogleChrome/modern-web-guidance-src/issues/1511) *(github.com)*
 - [Release merge\_pr\_63586 · web-platform-tests/wpt · GitHub](https://github.com/web-platform-tests/wpt/releases/tag/merge_pr_63586) *(github.com)*
 - [\[Blink\] Expose ProgressEvent in service workers by chromium-wpt-export-bot · Pull Request #63586 · web-platform-tests/wpt · GitHub](https://github.com/web-platform-tests/wpt/pull/63586) *(github.com)*
-- [\[Chromium\] Chromium Feature · Issue #50 · Yelihi/daily-ops · GitHub](https://github.com/Yelihi/daily-ops/issues/50) *(github.com)*
-- [\[chromium\] intent to ship 과정 1차 정리 · Issue #42 · Yelihi/daily-ops · GitHub](https://github.com/Yelihi/daily-ops/issues/42) *(github.com)*
-- [2081092 - \[wpt-sync\] Sync PR 63586 - \[Blink\] Expose ProgressEvent in service workers](https://bugzilla.mozilla.org/show_bug.cgi?id=2081092) *(bugzilla.mozilla.org)*
+- [\[332663431\] ProgressEvent should expose to Service Worker · Issue #485 · OSSCA-chromium/contributions · GitHub](https://github.com/OSSCA-chromium/contributions/issues/485) *(github.com)*
+- [Expose ProgressEvent to ServiceWorker · Issue #305 · whatwg/xhr · GitHub](https://github.com/whatwg/xhr/issues/305) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 63 result(s) found across 11 planned queries — **11 verified relevant**
+- **Brave Search:** 66 result(s) found across 11 planned queries — **10 verified relevant**
   - `"chromestatus.com/feature/5069584943153152" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (2 returned)
   - `"xhr.spec.whatwg.org" -site:xhr.spec.whatwg.org` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
   - `"Expose ProgressEvent in service workers" API` — *Core feature API query* (8 returned)
@@ -79,14 +78,14 @@ The following external publications and discussions explicitly link to or cite t
   - `"review.googlesource" OR "chromium-review" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Expose ProgressEvent in service workers" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"Expose ProgressEvent in service workers" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"ProgressEvent" "service worker" OR "ServiceWorker" tutorial OR guide OR example` — *Finds developer tutorials, guides, and practical examples demonstrating how to use ProgressEvent within service worker scripts.* (8 returned)
-  - `new ProgressEvent "ServiceWorkerGlobalScope" OR "service worker" lengthComputable loaded total` — *Searches for API usage patterns and JavaScript code snippets instantiating ProgressEvent inside service worker contexts.* (8 returned)
-  - `"ProgressEvent" "service worker" site:chromestatus.com OR "intent to ship" OR "chromium-review"` — *Tracks browser vendor intent to ship, platform tracking entries, and Chromium code review patches exposing ProgressEvent in service workers.* (2 returned)
-  - `"ProgressEvent" "service worker" site:github.com/whatwg OR site:github.com/w3c OR site:github.com/chromium` — *Discovers web standard discussions, spec issues, and bug reports regarding exposing ProgressEvent in service worker global scopes.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 7 result(s) found — **2 verified relevant**
+  - `"ProgressEvent" "ServiceWorkerGlobalScope" OR "service worker" code OR example` — *Finds code examples and API usage of ProgressEvent within Service Worker contexts.* (8 returned)
+  - `"ProgressEvent in service workers" OR "Expose ProgressEvent in service workers"` — *Discovers feature announcements, Intent to Ship posts, and tracking status for exposing ProgressEvent in service workers.* (8 returned)
+  - `"ProgressEvent" "service worker" tutorial OR guide "loaded" "total"` — *Searches for developer guides and tutorials demonstrating how to construct and use ProgressEvent in Service Workers.* (8 returned)
+  - `"ProgressEvent" ("ServiceWorker" OR "service worker") issue OR bug OR feature site:github.com OR site:issues.chromium.org` — *Tracks web standards discussions, browser engine bug reports, and issue threads about ProgressEvent availability in worker contexts.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 6 result(s) found — **5 verified relevant**
 - **Twitter / X API v2:** *found 0 tweet(s)*
-- **Tweets found by web search:** 2 result(s) found — **0 verified relevant**
-- **Dev.to Community Blogs:** 0 result(s) found — **0 verified relevant**
+- **Tweets found by web search:** 4 result(s) found — **0 verified relevant**
+- **Dev.to Community Blogs:** 4 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 0 result(s) found — **0 verified relevant**
 - **Engine Bug Trackers:** 0 result(s) found — **0 verified relevant**
@@ -94,14 +93,14 @@ The following external publications and discussions explicitly link to or cite t
 - **NPM Registry:** 5 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "xhr", shared with 6 other ChromeStatus feature(s)*
 - **Web Platform Tests (wpt.fyi):** *group "xhr": Chrome 95.7% passing (stable)*
-- **Sources cited by the AI synthesis:** 2 result(s) found — **2 verified relevant**
+- **Sources cited by the AI synthesis:** 1 result(s) found — **1 verified relevant**
 
 ### Content Inspected
 
 - **Specification:** ✔ Formally verified
 - **Explainers:** 0 document(s) analyzed
 - **Standards Discussion Comments:** 0 engineer comment(s) read
-- **Web Page Excerpts Ingested:** 8 page(s)
+- **Web Page Excerpts Ingested:** 5 page(s)
 
 ## Useful Links
 

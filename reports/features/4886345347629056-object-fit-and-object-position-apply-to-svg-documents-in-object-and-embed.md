@@ -1,6 +1,6 @@
 # object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;
 
-> **Report Week:** 2026-W47 | **Milestone:** Chrome 158 | **Category:** Enabled by default
+> **Report Week:** 2026-W49 | **Milestone:** Chrome 158 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ Authors use object-fit and object-position to control how replaced content is sc
 
 ## Ecosystem Status
 
-- **Momentum:** Moderate (+110 points since 2026-10-19; footprint 200 points)
+- **Momentum:** Moderate (+130 points since 2026-11-02; footprint 270 points)
 - **Standards Alignment:** Partial Multi-Engine Interest
 - **Sentiment:** Positive
-- **Executive Take:** Applying CSS \`object-fit\` and \`object-position\` to SVG documents inside \`&lt;object&gt;\` and \`&lt;embed&gt;\` elements aligns Chromium with CSS Images Module Level 3 and closes a major cross-browser rendering gap. Firefox has long treated embedded SVG documents as replaced elements, and Chrome's enablement in release 158 alongside WebKit's implementation achieves complete cross-engine consensus. This update ensures consistent layout, hit-testing, and coordinate mapping for vector assets regardless of the embedding tag.
+- **Executive Take:** Applying object-fit and object-position to SVG documents loaded via object and embed elements closes a long-standing rendering inconsistency in Chromium, bringing it in line with the HTML rendering and CSS Images specifications. Shipped by default in Chrome 158 following engineering contributions from Igalia and the Blink SVG team, this change ensures embedded SVG documents are consistently treated as replaced elements alongside standard img content.
 
 ### Recommendations
-- Actionable Advice: Development teams can now apply standard CSS \`object-fit\` properties directly to \`&lt;object&gt;\` and \`&lt;embed&gt;\` SVG elements across modern browsers without relying on wrapper elements or script-based sizing fixes. Teams updating legacy sites should audit existing embedded SVGs to confirm their layouts do not unintentionally rely on Chrome's previous auto-stretching bug.
+- Actionable Advice: Teams can confidently apply object-fit and object-position to embedded SVGs when targeting modern Chromium and Firefox releases, though visual testing on Safari remains recommended until WebKit completes its implementation.
 - Shipping enabled by default in Chrome 158. Developers can begin adopting in production with progressive feature detection.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
 
@@ -30,49 +30,62 @@ Authors use object-fit and object-position to control how replaced content is sc
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [Chrome 158 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/158) *(chromestatus.com)*
-  > \*\*Chrome 158 Release Notes & Chrome Platform Status (\*developer.chrome.com\* / \*chromestatus.com\*)\*\* \*\*Summary:\*\* Chrome formally announced shipping this feature
-- [webkit.org](https://bugs.webkit.org/show_bug.cgi?id=317804) *(bugs.webkit.org)*
-  > \*\*W3C CSSWG & WebKit Bugzilla (\`bugs.webkit.org\` / GitHub issue tracking)\*\* \*\*Summary:\*\* Developers and browser implementers tracked failing Web Platform Tests (\`/css/css-images/object-fit-scale-down-svg-\*\`) across Chromium, WebKit, and Gecko
+- [chromestatus.com](https://chromestatus.com) *(chromestatus.com)*
+  > \*\*Release Date:\*\* November 2026 \*\*Overview:\*\* Google Chrome and Microsoft Edge officially shipped \`object-fit\` and \`object-position\` support for embedded SVG documents by default in version 158
+- [microsoft.com](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/release-notes/158) *(learn.microsoft.com)*
+  > \*\*Overview:\*\* Google Chrome and Microsoft Edge officially shipped \`object-fit\` and \`object-position\` support for embedded SVG documents by default in version 158
+- [googlesource.com](https://chromium.googlesource.com/chromium/src/+/1a35091a29fe758b8d36fa1b7953cc78f5d26fb5) *(chromium.googlesource.com)*
+  > \*\*Authors/Contributors:\*\* Felipe Erias (Igalia) & Blink SVG team \*\*Technical Insights:\*\* Developer discussions in the Chromium bug tracker (\`crbug/41302806\`) and commit logs detail the underlying work required to treat embedded SVG frames as replaced...
 - [google.com](https://issuetracker.google.com/issues/41302806) *(issuetracker.google.com)*
-  > \*\*Key Takeaway:\*\* Firefox had already supported this behavior, while Chromium and WebKit suffered from inconsistent edge cases
+  > \*\*Authors/Contributors:\*\* Felipe Erias (Igalia) & Blink SVG team \*\*Technical Insights:\*\* Developer discussions in the Chromium bug tracker (\`crbug/41302806\`) and commit logs detail the underlying work required to treat embedded SVG frames as replaced...
+- [chromestatus.com](https://chromestatus.com/feature/4886345347629056/activity) *(chromestatus.com)*
+  > \*\*Flag:\*\* \`SVGEmbeddedAsReplacedElement\`
+- [google.com](https://issuetracker.google.com/issues/564190097) *(issuetracker.google.com)*
+  > \*\*MDN Updates:\*\* Documentation for CSS \`object-fit\` and \`object-position\` has been updated to explicitly state that \`&lt;object&gt;\` and \`&lt;embed&gt;\` elements embedding SVG documents are now valid targets for these properties \*\*Cross-Browser Consistency:\*\* By...
+- [webkit.org](https://bugs.webkit.org/show_bug.cgi?id=317804) *(bugs.webkit.org)*
+  > \*\*Interop & WebKit Bugzilla (#317804):\*\* Web Platform Tests (\`/css/css-images/object-fit-scale-down-svg-\*\`) track test pass rates across browser engines Firefox Nightly and Chromium (Chrome 158+) pass these tests, while Safari (WebKit) tracks the fea...
 - [stackoverflow.com](https://stackoverflow.com/questions/78594084/unable-to-use-object-fit-contain-with-svg-image) *(stackoverflow.com)*
-  > \*\*Key Takeaway:\*\* Previously, if a developer used \`&lt;object&gt;\` to render external SVGs (e.g., to retain CSS styling inside the SVG DOM), they had to resort to wrapper \`&lt;div&gt;\` flexbox/grid hacks or dynamic aspect-ratio CSS tricks
+  > \*\*Cleaner Layout Workarounds:\*\* Historically, developers embedding interactive or dynamic SVGs via \`&lt;object&gt;\` (to allow internal scripting or external CSS loading) had to rely on complex flexbox wrappers, SVG inline \`preserveAspectRatio\` attributes, ...
+- [Cropping & Scaling Images Using SVG Documents](https://www.sarasoueidan.com/blog/svg-object-fit) *(sarasoueidan.com)*
+  > \*\*Cleaner Layout Workarounds:\*\* Historically, developers embedding interactive or dynamic SVGs via \`&lt;object&gt;\` (to allow internal scripting or external CSS loading) had to rely on complex flexbox wrappers, SVG inline \`preserveAspectRatio\` attributes, ...
 - [\[blink-dev\] Intent to Ship: object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;](http://www.mail-archive.com/blink-dev@chromium.org/msg17499.html) *(mail-archive.com)*
   > Initial public proposal No information ... that do not set these properties render as before. &lt;strong&gt;Rendering changes where authors intentionally set object-fit / object-position on an &lt;object&gt;/&lt;embed&gt; hosting an SVG document&lt;/strong&gt;.....
-- [Re: \[blink-dev\] Intent to Ship: object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;](http://www.mail-archive.com/blink-dev@chromium.org/msg17601.html) *(mail-archive.com)*
-  > &gt;&gt;&gt; https://drafts.csswg.org/css-images-3/#the-object-fit &gt;&gt;&gt; https://drafts.csswg.org/css-images-3/#the-object-position Currently, &gt;&gt;&gt; Chrome applies them to images and videos but ignores them for SVG documents &gt;&gt;&gt...
-- [Re: \[blink-dev\] Intent to Ship: object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;](http://www.mail-archive.com/blink-dev@chromium.org/msg17515.html) *(mail-archive.com)*
-  > \*Web Feature ID\* object-fit ...-images-3/#the-object-position Currently, Chrome applies them to images and videos but &lt;strong&gt;ignores them for SVG documents loaded through &lt;object&gt; or &lt;embed&gt;&lt;/strong&gt;, which are always stretched to fill t...
 - [\[blink-dev\] Re: Intent to Ship: object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;](http://www.mail-archive.com/blink-dev@chromium.org/msg17511.html) *(mail-archive.com)*
   > &gt; https://drafts.csswg.org/css-images-3/#the-object-fit &gt; https://drafts.csswg.org/css-images-3/#the-object-position Currently, &gt; &lt;strong&gt;Chrome applies them to images and videos but ignores them for SVG documents &gt; loaded through &lt;obj...
+- [Re: \[blink-dev\] Intent to Ship: object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;](http://www.mail-archive.com/blink-dev@chromium.org/msg17517.html) *(mail-archive.com)*
+  > &gt; https://drafts.csswg.org/css-images-3/#the-object-fit &gt; https://drafts.csswg.org/css-images-3/#the-object-position Currently, &gt; &lt;strong&gt;Chrome applies them to images and videos but ignores them for SVG documents &gt; loaded through &lt;obj...
+- [Re: \[blink-dev\] Intent to Ship: object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;](http://www.mail-archive.com/blink-dev@chromium.org/msg17515.html) *(mail-archive.com)*
+  > \*Web Feature ID\* object-fit ...-images-3/#the-object-position Currently, Chrome applies them to images and videos but &lt;strong&gt;ignores them for SVG documents loaded through &lt;object&gt; or &lt;embed&gt;&lt;/strong&gt;, which are always stretched to fill t...
 - [Re: \[blink-dev\] Intent to Ship: object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;](http://www.mail-archive.com/blink-dev@chromium.org/msg17644.html) *(mail-archive.com)*
-  > This Intent was initially about ... is out-of-process frames. I am implementing the fix and will upload the CLs shortly. &lt;strong&gt;This feature only covers SVG documents in &lt;object&gt; and &lt;embed&gt;&lt;/strong&gt;. It will not apply to responsively-si...
-- [Re: \[blink-dev\] Intent to Ship: object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;](http://www.mail-archive.com/blink-dev@chromium.org/msg17663.html) *(mail-archive.com)*
-  > &gt;&gt; &gt;&gt; The remaining gap is out-of-process frames. I am implementing the fix and &gt;&gt; will upload the CLs shortly. &gt;&gt; &gt;&gt; &lt;strong&gt;This feature only covers SVG documents in &lt;object&gt; and &lt;embed&gt;&lt;/strong&gt;. It will &...
+  > This Intent was initially about ... frames. I am implementing the fix and will upload the CLs shortly. &lt;strong&gt;This feature only covers SVG documents in &lt;object&gt; and &lt;embed&gt;&lt;/strong&gt;. It will not apply to responsively-sized iframes, at le...
 - [Re: \[blink-dev\] Intent to Ship: object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;](http://www.mail-archive.com/blink-dev@chromium.org/msg17646.html) *(mail-archive.com)*
   > On Fri, Oct 2, 2026 at 9:34 AM ... out-of-process frames. I am implementing the fix and &gt; will upload the CLs shortly. &gt; &gt; &lt;strong&gt;This feature only covers SVG documents in &lt;object&gt; and &lt;embed&gt;&lt;/strong&gt;. It will &gt; not apply to...
+- [Re: \[blink-dev\] Intent to Ship: object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;](http://www.mail-archive.com/blink-dev@chromium.org/msg17663.html) *(mail-archive.com)*
+  > &gt;&gt; &gt;&gt; The remaining gap is out-of-process frames. I am implementing the fix and &gt;&gt; will upload the CLs shortly. &gt;&gt; &gt;&gt; &lt;strong&gt;This feature only covers SVG documents in &lt;object&gt; and &lt;embed&gt;&lt;/strong&gt;. It will &...
+- [Chrome 158 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/158) *(chromestatus.com · 2026-11-17T00:00:00)*
+  > &lt;strong&gt;SVG documents loaded through &lt;object&gt; or &lt;embed&gt; are sized and positioned inside the element&#x27;s content box according to the CSS object-fit and object-position properties&lt;/strong&gt;, the same way &lt;img&gt; content is.
+- [Re: \[blink-dev\] Intent to Ship: object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;](http://www.mail-archive.com/blink-dev@chromium.org/msg17601.html) *(mail-archive.com)*
+  > Skip to site navigation (Press enter) · Re: \[blink-dev\] Intent to Ship: object-fit and object-position apply to SVG documents in · Chris Harrelson Wed, 30 Sep 2026 08:20:08 -0700 · I think this needs to work for cross-origin objects before shipping, ...
 - [Re: \[blink-dev\] Intent to Ship: object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;](http://www.mail-archive.com/blink-dev@chromium.org/msg17575.html) *(mail-archive.com)*
   > Known limitation: SVG documents &gt; hosted in an out-of-process frame are not covered and keep the old &gt; behaviour. &gt; &gt; \*Gecko\*: Shipped/Shipping (https://wpt.fyi/results/css/css-images) See &gt; the related WPT tests in the css-images fold...
-- [Re: \[blink-dev\] Intent to Ship: object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;](http://www.mail-archive.com/blink-dev@chromium.org/msg17517.html) *(mail-archive.com)*
-  > &gt; &gt; \*Will this feature be supported on all six Blink platforms (Windows, Mac, &gt; Linux, ChromeOS, Android, and Android WebView)?\* &gt; Yes &gt; &gt; \*Is this feature fully tested by web-platform-tests &gt; &lt;https://chromium.googlesource.co...
 - [Re: \[blink-dev\] Intent to Ship: object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;](http://www.mail-archive.com/blink-dev@chromium.org/msg17577.html) *(mail-archive.com)*
-  > &gt;&gt; https://drafts.csswg.org/css-images-3/#the-object-fit &gt;&gt; https://drafts.csswg.org/css-images-3/#the-object-position Currently, &gt;&gt; Chrome applies them to images and videos but ignores them for SVG documents &gt;&gt; loaded through...
+  > Best, Felipe On Tuesday, 22 September ... object-fit and &gt;&gt; object-position properties, the same way &lt;img&gt; content is. Previously &gt;&gt; Chrome ignored both properties for embedded SVG documents and always &gt;&gt; stretched the documen...
 
 ## 📚 Platform Documentation & Specifications
 
-- [Exploring object-fit – Mozilla Hacks - the Web developer blog](https://hacks.mozilla.org/2015/02/exploring-object-fit) *(hacks.mozilla.org)*
-- [github.com](https://github.com/w3c/svgwg/issues/239) *(github.com)*
 - [github.com](https://github.com/WebKit/standards-positions/issues/726) *(github.com)*
+- [Exploring object-fit – Mozilla Hacks - the Web developer blog](https://hacks.mozilla.org/2015/02/exploring-object-fit) *(hacks.mozilla.org)*
 - [wpt/css/css-images/object-fit-contain-svg-001e.html at master · web-platform-tests/wpt · GitHub](https://github.com/web-platform-tests/wpt/blob/master/css/css-images/object-fit-contain-svg-001e.html) *(github.com)*
-- [wpt/css/css-images/object-fit-fill-svg-003e.html at master · web-platform-tests/wpt · GitHub](https://github.com/web-platform-tests/wpt/blob/master/css/css-images/object-fit-fill-svg-003e.html) *(github.com)*
+- [wpt/css/css-images/object-position-svg-002e.html at master · web-platform-tests/wpt · GitHub](https://github.com/web-platform-tests/wpt/blob/master/css/css-images/object-position-svg-002e.html) *(github.com)*
 - [\[svg\] Use the replaced content rect for embedded SVG documents by chromium-wpt-export-bot · Pull Request #64519 · web-platform-tests/wpt · GitHub](https://github.com/web-platform-tests/wpt/pull/64519) *(github.com)*
+- [object-fit and object-position are ignored for SVG embedded via &lt;object&gt; and &lt;embed&gt; by Ahmad-S792 · Pull Request #75745 · WebKit/WebKit · GitHub](https://github.com/WebKit/WebKit/pull/75745) *(github.com)*
+- [1565384 - object-fit for &lt;embed&gt; and &lt;object&gt; is unreliable when running over http](https://bugzilla.mozilla.org/show_bug.cgi?id=1565384) *(bugzilla.mozilla.org)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 63 result(s) found across 11 planned queries — **15 verified relevant**
+- **Brave Search:** 58 result(s) found across 11 planned queries — **18 verified relevant**
   - `"chromestatus.com/feature/4886345347629056" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (1 returned)
   - `"html.spec.whatwg.org/multipage/rendering.html" -site:html.spec.whatwg.org` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
   - `"object-fit and object-position apply to SVG documents in <object> and <embed>" API` — *Core feature API query* (8 returned)
@@ -80,14 +93,14 @@ Authors use object-fit and object-position to control how replaced content is sc
   - `"drafts.csswg" OR "object-fit" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"object-fit and object-position apply to SVG documents in <object> and <embed>" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"object-fit and object-position apply to SVG documents in <object> and <embed>" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"object-fit" "object-position" SVG object embed tutorial` — *Find developer tutorials and guides explaining how to use object-fit and object-position with embedded SVG elements.* (8 returned)
-  - `"object-fit" CSS SVG "<object>" OR "<embed>" code example` — *Discover code snippets and syntax examples applying object-fit to SVG documents inside HTML object and embed tags.* (8 returned)
-  - `"SVGEmbeddedAsReplacedElement" OR ("object-fit" SVG embed Chrome 141)` — *Track browser support, release notes, and feature flags related to object-fit support for embedded SVGs.* (8 returned)
-  - `site:issues.chromium.org "object-fit" SVG object OR embed` — *Find chromium bug reports and developer discussions regarding object-fit behavior on embedded SVG documents.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 13 result(s) found — **7 verified relevant**
+  - `"object-fit" "object-position" SVG <object> OR <embed> tutorial guide` — *Find tutorials and guides explaining how to use object-fit and object-position with embedded SVG elements.* (8 returned)
+  - `CSS "object-fit" "object-position" SVG embedded content rendering rules` — *Search for spec references and code snippets applying CSS object properties to embedded SVG documents.* (8 returned)
+  - `"SVGEmbeddedAsReplacedElement" OR ("object-fit" SVG ("<object>" OR "<embed>") chrome)` — *Track browser adoption, Chrome feature updates, and flag implementations for SVG object-fit rendering.* (8 returned)
+  - `"object-fit" SVG object embed bug OR issue OR chrome` — *Discover community discussions, bug reports, and developer feedback on SVG object-fit behavior in embed and object tags.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 12 result(s) found — **11 verified relevant**
 - **Twitter / X API v2:** *found 10 tweet(s)*
 - **Tweets found by web search:** 8 result(s) found — **0 verified relevant**
-- **Dev.to Community Blogs:** 0 result(s) found — **0 verified relevant**
+- **Dev.to Community Blogs:** 2 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 0 result(s) found — **0 verified relevant**
 - **Engine Bug Trackers:** 0 result(s) found — **0 verified relevant**

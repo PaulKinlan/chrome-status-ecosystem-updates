@@ -1,6 +1,6 @@
 # WebTransport reliability attributes
 
-> **Report Week:** 2026-W47 | **Milestone:** Chrome 158 (first listed in Chrome 155) | **Category:** Enabled by default
+> **Report Week:** 2026-W49 | **Milestone:** Chrome 158 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ WebTransport may operate over connections with different reliability capabilitie
 
 ## Ecosystem Status
 
-- **Momentum:** Emerging (+10 points since 2026-10-19; footprint 160 points)
+- **Momentum:** Quiet (-50 points since 2026-11-02; footprint 120 points)
 - **Standards Alignment:** Multi-Engine Consensus
-- **Sentiment:** Cautiously Optimistic
-- **Executive Take:** The WebTransport reliability attributes (\`WebTransport.reliability\` and \`WebTransport.supportsReliableOnly\`) introduce standardized feature detection to determine whether a WebTransport session or browser environment supports unreliable datagrams (HTTP/3 over QUIC) or operates exclusively in reliable mode (such as HTTP/2 fallback). Enabled by default in Chromium 158, these APIs resolve ambiguity for latency-critical applications needing to select appropriate transport strategies dynamically. Engine consensus is aligned around the W3C spec, though full utility across browsers relies on broader implementation of reliable fallback mechanisms.
+- **Sentiment:** Positive
+- **Executive Take:** The WebTransport reliability attributes (\`WebTransport.reliability\` and \`WebTransport.supportsReliableOnly\`) provide developers with direct programmatic visibility into whether a user agent or an established session supports unreliable datagrams versus exclusively reliable streams. Shipped by default in Chrome and Edge 158, this feature standardizes capability sniffing for real-time applications like games and media streaming without guesswork. Because Chromium currently operates exclusively over HTTP/3, \`supportsReliableOnly\` evaluates to false and active sessions cleanly transition from 'pending' to 'supports-unreliable'.
 
 ### Recommendations
-- Actionable Advice: Web development teams building low-latency or media-heavy applications should inspect \`WebTransport.reliability\` after the \`ready\` promise resolves to gate datagram transmission via progressive enhancement. Continue providing WebSockets or WebRTC fallbacks for legacy networks where UDP/QUIC is filtered.
+- Actionable Advice: Web development teams building low-latency communication layers can adopt these attributes immediately for progressive enhancement and telemetry. Use \`WebTransport.supportsReliableOnly\` for quick pre-flight capability checks and sample \`transport.reliability\` post-connection to dynamically optimize your streaming or fallback logic.
 - Shipping enabled by default in Chrome 158. Developers can begin adopting in production with progressive feature detection.
 - Strong multi-vendor alignment across Chromium, Gecko, and WebKit indicating high likelihood of eventual web baseline.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
@@ -27,17 +27,15 @@ WebTransport may operate over connections with different reliability capabilitie
 
 *group-level data: web-features [`webtransport`](https://webstatus.dev/features/webtransport), shared with 18 other ChromeStatus features*
 
-- Share of tests passing in the web-features group `webtransport` on [wpt.fyi](https://wpt.fyi/results?q=feature:webtransport) (via webstatus.dev) — stable: Chrome 50.4% · Edge 51.1% · Firefox 68.1% · Safari 41.8%; experimental: Chrome 87.9% · Edge 87.9% · Firefox 79.4% · Safari 73.8%
-- **Chrome usage:** 0.00022% of page loads ([use counter](https://chromestatus.com/metrics/webfeature/timeline/popularity/80))
+- Share of tests passing in the web-features group `webtransport` on [wpt.fyi](https://wpt.fyi/results?q=feature:webtransport) (via webstatus.dev) — stable: Chrome 56.4% · Edge 56.4% · Firefox 75.2% · Safari 39.6%; experimental: Chrome 83.2% · Edge 83.2% · Firefox 83.2% · Safari 69.8%
+- **Chrome usage:** 0.00029% of page loads ([use counter](https://chromestatus.com/metrics/webfeature/timeline/popularity/80))
 - **Mozilla:** positive ([standards position](https://github.com/mozilla/standards-positions/issues/167))
 - **WebKit:** support ([standards position](https://github.com/WebKit/standards-positions/issues/18))
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [chromium.org](https://issues.chromium.org/545636884) *(issues.chromium.org)*
-  > The feature shipped natively in Chrome 158 under the experimental Blink runtime flag \`WebTransportReliability\` \*\*Chromium Interop 2026 Issue Tracker\*\*
-- [WebTransport Explained: vs WebRTC, WHIP and MoQ in 2026](https://www.forasoft.com/learn/video-streaming/articles-streaming/webtransport-whip) *(forasoft.com)*
-  > \*\*Fora Soft Tech Blog ("WebTransport Explained: vs WebRTC, WHIP, and MoQ")\*\* This technical deep-dive examines how WebTransport reliability inspection fits into modern media ingestion (e.g., Media over QUIC / MoQ) and real-time AI audio/video streami...
+- [gendn.dev](https://gendn.dev/v158/webtransport-reliability-attributes) *(gendn.dev)*
+  > \*\*\`WebTransport.reliability\`\*\* (an instance attribute): Returns \`"pending"\` while the connection is opening, and shifts to either \`"supports-unreliable"\` (if features like HTTP/3 datagrams are supported) or \`"reliable-only"\` (if restricted to exclusi...
 - [\[blink-dev\] Intent to Prototype: WebTransport reliability attributes](http://www.mail-archive.com/blink-dev@chromium.org/msg17340.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Prototype: WebTransport reliability attributes Skip to site navigation (Press enter) \[blink-dev\] Intent to Prototype: WebTransport reliability attributes Chromestatus Tue, 01 Sep 2026 10:05:04 -0700 Contact emails \[email&#160;pr...
 - [\[blink-dev\] Intent to Ship: WebTransport reliability attributes](http://www.mail-archive.com/blink-dev@chromium.org/msg17682.html) *(mail-archive.com)*
@@ -46,8 +44,8 @@ WebTransport may operate over connections with different reliability capabilitie
   > \[blink-dev\] Re: Intent to Ship: WebTransport reliability attributes Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Ship: WebTransport reliability attributes Alex Russell Mon, 12 Oct 2026 11:57:46 -0700 LGTM1; thanks for closing this ...
 - [Re: \[blink-dev\] Re: Intent to Ship: WebTransport reliability attributes](http://www.mail-archive.com/blink-dev@chromium.org/msg17713.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Re: Intent to Ship: WebTransport reliability attributes Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: WebTransport reliability attributes Mike Taylor Mon, 12 Oct 2026 16:45:55 -0700 LGTM3 On 10/12/26 2:41 p...
-- [Microsoft Edge 158 web platform release notes (Nov. 19, 2026) - Microsoft Edge Developer documentation \| Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/release-notes/158) *(learn.microsoft.com · 2026-11-06T00:00:00)*
-  > WebTransport: reliability property at MDN.
+- [Chrome 158 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/158) *(chromestatus.com · 2026-11-17T00:00:00)*
+  > These APIs &lt;strong&gt;indicate whether the user agent supports WebTransport over exclusively reliable connections and whether an established session supports unreliable transport such as datagrams&lt;/strong&gt;.
 - [Chrome 155 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes) *(chromestatus.com)*
   > These APIs &lt;strong&gt;indicate whether the user agent supports WebTransport over exclusively reliable connections and whether an established session supports unreliable transport such as datagrams&lt;/strong&gt;.
 - [\[blink-dev\] Re: Intent to Ship: WebTransport reliability attributes](http://www.mail-archive.com/blink-dev@chromium.org/msg17711.html) *(mail-archive.com)*
@@ -63,26 +61,21 @@ The following external publications and discussions explicitly link to or cite t
   > \[blink-dev\] Intent to Ship: WebTransport reliability attributes Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: WebTransport reliability attributes Chromestatus Wed, 07 Oct 2026 10:23:32 -0700 Contact emails \[email&#160;pr...
 - [\[blink-dev\] Re: Intent to Ship: WebTransport reliability attributes](http://www.mail-archive.com/blink-dev@chromium.org/msg17710.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5094058497277952`)*
   > \[blink-dev\] Re: Intent to Ship: WebTransport reliability attributes Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Ship: WebTransport reliability attributes Alex Russell Mon, 12 Oct 2026 11:57:46 -0700 LGTM1; thanks for clo...
-- [\[pull\] master from web-platform-tests:master by pull\[bot\] · Pull Request #1656 · Ballalhossaintalukder/wpt · GitHub](https://github.com/Ballalhossaintalukder/wpt/pull/1656) *(github.com)* *(Cites: `https://chromestatus.com/feature/5094058497277952`)*
-  > Update the IDL harness, Web-exposed interface, and Android WebView expectations. chrome status entry - https://&lt;strong&gt;chromestatus.com/feature/5094058497277952&lt;/strong&gt; Bug: 545636884 Change-Id: I73f603e6d43506efe2a5e1de1e1c77fc90c12bad Re...
 - [Re: \[blink-dev\] Re: Intent to Ship: WebTransport reliability attributes](http://www.mail-archive.com/blink-dev@chromium.org/msg17713.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5094058497277952`)*
   > Re: \[blink-dev\] Re: Intent to Ship: WebTransport reliability attributes Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: WebTransport reliability attributes Mike Taylor Mon, 12 Oct 2026 16:45:55 -0700 LGTM3 On 10/12...
 
 ## 📚 Platform Documentation & Specifications
 
-- [github.com](https://github.com/mdn/content/blob/main/files/en-us/web/api/webtransport/supportsreliableonly_static/index.md?plain=1) *(github.com)*
 - [github.com](https://github.com/mdn/content/blob/main/files/en-us/web/api/webtransport/reliability/index.md?plain=1) *(github.com)*
-- [WebTransport: reliability property - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebTransport/reliability) *(developer.mozilla.org)*
+- [WebTransport: reliability property - Web APIs - MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/WebTransport/reliability) *(developer.mozilla.org)*
 - [WebTransport: supportsReliableOnly static property - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebTransport/supportsReliableOnly_static) *(developer.mozilla.org)*
-- [\[pull\] master from web-platform-tests:master by pull\[bot\] · Pull Request #1656 · Ballalhossaintalukder/wpt · GitHub](https://github.com/Ballalhossaintalukder/wpt/pull/1656) *(github.com)*
-- [WebTransport - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebTransport) *(developer.mozilla.org)*
-- [WebTransport](https://www.w3.org/TR/2023/WD-webtransport-20231220) *(w3.org)*
+- [WebTransport](https://www.w3.org/TR/2023/WD-webtransport-20230405) *(w3.org)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 59 result(s) found across 12 planned queries — **13 verified relevant**
+- **Brave Search:** 52 result(s) found across 12 planned queries — **10 verified relevant**
   - `"chromestatus.com/feature/5094058497277952" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (7 returned)
   - `"github.com/w3c/webtransport/blob/main/explainer.md" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (8 returned)
   - `"www.w3.org/TR/webtransport" -site:www.w3.org` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
@@ -91,11 +84,11 @@ The following external publications and discussions explicitly link to or cite t
   - `"webtransport.reliability" OR "webtransport.supportsreliableonly" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"WebTransport reliability attributes" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"WebTransport reliability attributes" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"WebTransport.reliability" OR "supportsReliableOnly" guide OR tutorial` — *Find developer tutorials and practical guides explaining how to check WebTransport connection reliability before sending datagrams.* (8 returned)
-  - `"WebTransport.reliability" AND ("supports-unreliable" OR "reliable-only") code OR example` — *Locate JavaScript code snippets and WebIDL API usage for handling WebTransport reliability states.* (8 returned)
-  - `"supportsReliableOnly" OR "WebTransport.reliability" site:chromestatus.com OR "Intent to Ship"` — *Track browser vendor implementation progress, standardization status, and Intent to Ship announcements.* (3 returned)
-  - `"WebTransport" "reliability" site:github.com/w3c/webtransport/issues OR site:issues.chromium.org` — *Discover specification discussions, standards working group issues, and developer feedback on WebTransport fallback strategies.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 8 result(s) found — **6 verified relevant**
+  - `"WebTransport.reliability" OR "supportsReliableOnly" tutorial OR guide` — *Tutorials and developer guides explaining how to inspect WebTransport reliability modes and handle transport fallback.* (8 returned)
+  - `"WebTransport.reliability" OR "supportsReliableOnly" code OR example OR WebIDL` — *JavaScript code snippets and API usage examples for checking WebTransport reliability attributes.* (8 returned)
+  - `"WebTransport" "supportsReliableOnly" OR "reliability" "intent to ship" OR "Chromium"` — *Browser vendor announcements, intent to ship threads, and implementation status for WebTransport reliability attributes.* (8 returned)
+  - `"WebTransport" "supports-unreliable" OR "reliable-only" datagrams OR webgame` — *Developer discussions on selecting real-time networking strategies based on WebTransport session reliability support.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 6 result(s) found — **2 verified relevant**
 - **Twitter / X API v2:** *found 0 tweet(s)*
 - **Tweets found by web search:** 4 result(s) found — **0 verified relevant**
 - **Dev.to Community Blogs:** 0 result(s) found — **0 verified relevant**
@@ -105,7 +98,7 @@ The following external publications and discussions explicitly link to or cite t
 - **Baseline (baseline.dev):** *newly*
 - **NPM Registry:** 5 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "webtransport", shared with 18 other ChromeStatus feature(s)*
-- **Web Platform Tests (wpt.fyi):** *group "webtransport": Chrome 50.4% passing (stable)*
+- **Web Platform Tests (wpt.fyi):** *group "webtransport": Chrome 56.4% passing (stable)*
 
 ### Content Inspected
 

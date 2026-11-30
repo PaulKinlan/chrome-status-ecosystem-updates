@@ -1,6 +1,6 @@
 # Avoid caching module failures
 
-> **Report Week:** 2026-W47 | **Milestone:** Chrome 156 | **Category:** Enabled by default
+> **Report Week:** 2026-W49 | **Milestone:** Chrome 156 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,49 +12,55 @@ This change enables developers to retry failed module loads (e.g. due to network
 
 ## Ecosystem Status
 
-- **Momentum:** Quiet (-40 points since 2026-10-19; footprint 300 points)
+- **Momentum:** High (+150 points since 2026-11-02; footprint 340 points)
 - **Standards Alignment:** Multi-Engine Consensus
 - **Sentiment:** Positive
-- **Executive Take:** This HTML specification update alters module map resolution so that failed module imports (such as transient network drops, MIME mismatches, or HTTP status errors) are no longer permanently cached for the document's lifecycle. Standardized in a WHATWG HTML specification pull request and shipped natively in Chromium, it resolves a long-standing architectural bottleneck by enabling failed dynamic \`import()\` calls to be cleanly retried. All major browser vendors share strong consensus on prioritizing network availability over permanent failure determinism.
+- **Executive Take:** This web platform change updates the WHATWG HTML standard so that failed module fetches are evicted from the browser's internal module map rather than permanently cached. Driven by strong developer demand, it allows failed dynamic imports to be retried over unstable networks without requiring full page reloads or cache-busting query parameter hacks. The feature achieves broad engine alignment, having shipped in Firefox 155, Chrome/Edge 156, and WebKit Safari Technology Preview.
 
 ### Recommendations
-- Actionable Advice: Teams should audit critical dynamic \`import()\` calls and wrap lazy loading boundaries in retry helper functions with bounded attempts and exponential backoff. Because calling \`import()\` again is inherently safe—retrying in updated engines and failing deterministically in older ones—developers can implement resilient module loading logic immediately.
+- Actionable Advice: Development teams should adopt simple retry wrappers around dynamic \`import()\` calls (or framework helpers like \`React.lazy()\`) to gracefully recover from transient network drops. Teams should complement this with CDN asset retention policies so old build chunks remain available during active user sessions after a production deploy.
 - Shipping enabled by default in Chrome 156. Developers can begin adopting in production with progressive feature detection.
 - Strong multi-vendor alignment across Chromium, Gecko, and WebKit indicating high likelihood of eventual web baseline.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [trade-assistance.com](https://trade-assistance.com/blog/chrome-stops-caching-failed-module-imports-retry-dynamic-import) *(trade-assistance.com)*
-  > Historically, web browsers cached module loading failures in the document's per-page module map If a dynamic \`import()\` or \`&lt;script type="module"&gt;\` request failed—such as due to a brief Wi-Fi drop, server timeout, or unstable mobile network—the brows...
-- [chromestatus.com](https://chromestatus.com/feature/5214647044145152?gate=6551884683935744) *(chromestatus.com)*
-  > If a module import fails, developers can manually retry loading it (e.g., by calling \`import()\` again or re-triggering script insertion)
+- [Chrome Stops Caching Failed Module Imports: How to Build Real Retry Logic for Lazy-Loaded Code \| Trade Assistance LLC](https://trade-assistance.com/blog/chrome-stops-caching-failed-module-imports-retry-dynamic-import) *(trade-assistance.com)*
+  > The \*\*"Avoid Caching Module Failures"\*\* feature addresses a long-standing issue in JavaScript module loading Historically, the HTML Standard specified that the browser's internal \*\*module map\*\* must cache every module load result
+- [chrome-platform-showcase.com](https://chrome-platform-showcase.com/v156/avoid-caching-module-failures) *(chrome-platform-showcase.com)*
+  > Historically, the HTML Standard specified that the browser's internal \*\*module map\*\* must cache every module load result While this prevented duplicate network requests for successful imports, it also meant that \*\*failed module loads were permanently...
 - [pixoptimo.com](https://pixoptimo.com/javascript-module-retry-chrome-156) *(pixoptimo.com)*
-  > If a module import fails, developers can manually retry loading it (e.g., by calling \`import()\` again or re-triggering script insertion) \*\*Highlights\*\*: The feature was formally proposed and specified under \`whatwg/html#10327\` and added to Chromium (...
-- [dev.to](https://dev.to/zeeshanali0704/a-practical-guide-to-browser-caching-for-web-apps-2n5c) *(dev.to)*
-  > Thus, the ecosystem recommends combining \*\*retriable module loading\*\* (for network resilience) with \*\*versioned asset caching / full-page reload triggers\*\* (for post-deployment chunk cleanup)
+  > \*\*Impact:\*\* Web developers can now build natural retry mechanisms (such as calling \`import()\` again inside a user-facing retry button or an exponential backoff loop) without relying on fragile hacks \*"JavaScript Module Retry: What Chrome 156 Changes"...
+- [netlify.app](https://alexanderburgos.netlify.app/blog/retryable-dynamic-imports-chrome-156) *(alexanderburgos.netlify.app)*
+  > \*"Retryable Dynamic Imports: Resilient Lazy-Loading"\* (Alexander Burgos)
+- [dev.to](https://dev.to/sachith1/handling-reactlazy-chunk-load-errors-after-deployment-185a) *(dev.to)*
+  > \*\*The Historical Pain:\*\* Modern Single-Page Applications (SPAs) rely heavily on code-splitting via \`import()\` or \`React.lazy()\` On mobile networks, transient connection drops caused "sticky" errors (e.g., \`TypeError: Failed to fetch dynamically impor...
+- [reddit.com](https://www.reddit.com/r/CodingHelp/comments/142b1vo/browser_caching_issue_when_codesplitting_failed) *(reddit.com)*
+  > On mobile networks, transient connection drops caused "sticky" errors (e.g., \`TypeError: Failed to fetch dynamically imported module\`), leaving UI routes permanently blank until the user performed a hard page refresh
+- [Retry dynamic imports with “React.lazy” \| by Alon Mizrahi \| Medium](https://medium.com/@alonmiz1234/retry-dynamic-imports-with-react-lazy-c7755a7d557a) *(medium.com)*
+  > \*\*Obsolete Workarounds:\*\* Previously, developers had to append cache-busting query parameters (\`import(\\\`./module.js?t=\\${Date.now()}\\\`)\`) or rely on specialized open-source libraries (like \`retry-dynamic-import\`) to force the browser to bypass the m...
 - [Re: \[blink-dev\] Intent to Ship: Avoid caching module failures](http://www.mail-archive.com/blink-dev@chromium.org/msg17429.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Mike Taylor Thu, 10 Sep 2026 07:33:43 -0700 LGTM - thanks! On 9/10/26 8:43 a.m., Yoav We...
 - [\[blink-dev\] Intent to Ship: Avoid caching module failures](http://www.mail-archive.com/blink-dev@chromium.org/msg17430.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Ship: Avoid caching module failures Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: Avoid caching module failures Yoav Weiss (@Shopify) Thu, 10 Sep 2026 08:43:49 -0700 \*Contact emails\* \[email&#160;protected\] \*E...
 - [Re: \[blink-dev\] Intent to Ship: Avoid caching module failures](http://www.mail-archive.com/blink-dev@chromium.org/msg17447.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Avoid caching module failures 'Dan Clark' via blink-dev Mon, 14 Sep 2026 14:00:15 -0700 LGTM3 On Thursday, September 1...
-- [Re: \[blink-dev\] Intent to Ship: Avoid caching module failures](http://www.mail-archive.com/blink-dev@chromium.org/msg17434.html) *(mail-archive.com)*
-  > Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Yoav Weiss (@Shopify) Thu, 10 Sep 2026 12:16:49 -0700 On Thu, Sep 10, 2026 at 7:07 PM Ch...
 - [Re: \[blink-dev\] Intent to Ship: Avoid caching module failures](http://www.mail-archive.com/blink-dev@chromium.org/msg17431.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Chris Harrelson Thu, 10 Sep 2026 10:08:03 -0700 LGTM2 On Thu, Sep 10, 2026 at 6:36 AM Mi...
+- [Re: \[blink-dev\] Intent to Ship: Avoid caching module failures](http://www.mail-archive.com/blink-dev@chromium.org/msg17434.html) *(mail-archive.com)*
+  > Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Yoav Weiss (@Shopify) Thu, 10 Sep 2026 12:16:49 -0700 On Thu, Sep 10, 2026 at 7:07 PM Ch...
 - [Dynamic import(): the browser already caches our modules \| Joan León](https://joanleon.dev/en/dynamic-import-module-map) *(joanleon.dev · 2026-10-05T00:00:00)*
   > &lt;strong&gt;Calling import() every time a feature is used doesn&#x27;t download or evaluate the module again&lt;/strong&gt;: the browser reuses it from its module map. What it guarantees, when the same module stops being the same, and what happens when the fir...
 - [Chrome 156 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/156) *(chromestatus.com · 2026-10-20T00:00:00)*
   > Currently web developers cannot retry failed module loads, as these failures are being cached (and retries just result in immediate failures). This change to the module loading behavior enables failed module loads to be manually retried (e.g.
-- [Retry dynamic imports with “React.lazy” \| by Alon Mizrahi \| Medium](https://medium.com/@alonmiz1234/retry-dynamic-imports-with-react-lazy-c7755a7d557a) *(medium.com · 2023-05-11T17:05:14)*
-  > We need some way to tell the browser that we want to retry fetching the module. We can do it &lt;strong&gt;using a mechanism called cache-busting&lt;/strong&gt;. We can add a dynamic search parameter for each network call.
 - [@fatso83/retry-dynamic-import - npm](https://www.npmjs.com/package/@fatso83/retry-dynamic-import) *(npmjs.com · 2025-09-07T00:00:00)*
   > While that works fine in Firefox, in Chromium based browsers (Edge, Chrome, ...) a failed module import is cached and that failure is sticky: it is not retried on reload or over browser restarts (per Chrome 113).
-- [Retry Dynamic Imports with “React.lazy” \| Logz.io](https://logz.io/blog/retry-dynamic-imports-react-lazy) *(logz.io · 2023-08-31T11:22:04)*
-  > We need some way to tell the browser that we want to retry fetching the module. We can do it &lt;strong&gt;using a mechanism called cache-busting&lt;/strong&gt;. We can add a dynamic search parameter for each network call.
-- [Retryable Dynamic Imports: Resilient Lazy-Loading in… \| Alexander Burgos](https://alexanderburgos.netlify.app/blog/retryable-dynamic-imports-chrome-156) *(alexanderburgos.netlify.app · 2026-10-30T06:20:30)*
-  > &lt;strong&gt;If import(&#x27;./heavy-component.js&#x27;) failed due to a network hiccup, the browser would cache that failure in its internal module map&lt;/strong&gt;. Any subsequent attempt to load that same file would reject immediately without even trying t...
+- [TypeError: Failed to fetch dynamically imported module](https://www.iloveblogs.blog/post/failed-to-fetch-dynamically-imported-module) *(iloveblogs.blog · 2026-10-15T00:00:00)*
+  > -- restore the v1 chunk on the server, click again in the same tab -- retry in same tab -&gt; TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:4173/assets/page-BzSjuU40.js \[server\] 200 /assets/index-Bbext02G.js \[server\] 200 /a...
+- [google.com](https://groups.google.com/a/chromium.org/d/msgid/blink-dev/CAOmohS%2ByokAFhVf66miVAqGqqO7Scps2GwrfqH3AO%2B0N72_Qeg%40mail.gmail.com) *(groups.google.com)*
+  > Intent to Ship: Avoid caching module failures Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Intent to Ship: Avoid caching module failures 218...
+- [Avoid caching module failures — Chrome 156 — gendn](http://gendn.dev/v156/avoid-caching-module-failures) *(gendn.dev)*
+  > Avoid caching module failures — Chrome 156 — gendn &larr; Chrome 156 reference &middot; All APIs v156 &middot; network &middot; enabled by default Avoid caching module failures Changes HTML&rsquo;s fetch a single module script algorithm so that faile...
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -66,51 +72,50 @@ The following external publications and discussions explicitly link to or cite t
   > Avoid caching module failures · Issue #33 · getsentry/browser-updates-radar · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refresh your sessi...
 - [Updates for Chrome 156 beta by Elchi3 · Pull Request #30754 · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/pull/30754) *(github.com)* *(Cites: `https://chromestatus.com/feature/5214647044145152`)*
   > Daniel has Add retriable module loading keys #30604 for https://&lt;strong&gt;chromestatus.com/feature/5214647044145152&lt;/strong&gt;
-- [fix(lazy): lazy-load resilience — editor retries, pack retry, capped debris wait, no title worker by brycejmurrin · Pull Request #1372 · brycejmurrin/f1-game · GitHub](https://github.com/brycejmurrin/f1-game/pull/1372) *(github.com)* *(Cites: `https://chromestatus.com/feature/5214647044145152`)*
-  > A retry asks for rapier.mjs?retry=N. &lt;strong&gt;Browsers older than Chrome 156 cache a failed module fetch, so retrying the same URL would fail at once&lt;/strong&gt; (https://chromestatus.com/feature/5214647044145152).
 - [\[blink-dev\] Intent to Ship: Avoid caching module failures](http://www.mail-archive.com/blink-dev@chromium.org/msg17430.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5214647044145152`)*
   > \[blink-dev\] Intent to Ship: Avoid caching module failures Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: Avoid caching module failures Yoav Weiss (@Shopify) Thu, 10 Sep 2026 08:43:49 -0700 \*Contact emails\* \[email&#160;pro...
 - [Re: \[blink-dev\] Intent to Ship: Avoid caching module failures](http://www.mail-archive.com/blink-dev@chromium.org/msg17447.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5214647044145152`)*
   > Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Avoid caching module failures 'Dan Clark' via blink-dev Mon, 14 Sep 2026 14:00:15 -0700 LGTM3 On Thursday, S...
-- [Re: \[blink-dev\] Intent to Ship: Avoid caching module failures](http://www.mail-archive.com/blink-dev@chromium.org/msg17434.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5214647044145152`)*
-  > Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Yoav Weiss (@Shopify) Thu, 10 Sep 2026 12:16:49 -0700 On Thu, Sep 10, 2026 at ...
 - [Re: \[blink-dev\] Intent to Ship: Avoid caching module failures](http://www.mail-archive.com/blink-dev@chromium.org/msg17431.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5214647044145152`)*
   > Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Chris Harrelson Thu, 10 Sep 2026 10:08:03 -0700 LGTM2 On Thu, Sep 10, 2026 at ...
+- [Re: \[blink-dev\] Intent to Ship: Avoid caching module failures](http://www.mail-archive.com/blink-dev@chromium.org/msg17434.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5214647044145152`)*
+  > Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Avoid caching module failures Yoav Weiss (@Shopify) Thu, 10 Sep 2026 12:16:49 -0700 On Thu, Sep 10, 2026 at ...
 - [2055211 - Don't cache HTTP errors in the module map](https://bugzilla.mozilla.org/show_bug.cgi?id=2055211) *(bugzilla.mozilla.org)* *(Cites: `https://github.com/whatwg/html/pull/10327`)*
   > 2055211 - Don't cache HTTP errors in the module map Mozilla Home Privacy Cookies Legal Bugzilla Log In Log In with GitHub or Remember me Create an Account &middot; Forgot Password Browse Advanced Search New Bug Reports Documentation Please ...
 - [Weekly github digest (HTML specs) from W3C Webmaster via GitHub API on 2026-08-03 (public-html@w3.org from August 2026)](https://lists.w3.org/Archives/Public/public-html/2026Aug/0000.html) *(lists.w3.org)* *(Cites: `https://github.com/whatwg/html/pull/10327`)*
   > (2 by josepharhar, tabatkins) ... - #12444 Add \`&lt;meta name=&quot;responsive-embedded-sizing&quot;&gt;\` (1 by zcorpan) https://github.com/whatwg/html/pull/12444 \[agenda+\] - #10327 Don&#x27;t cache HTTP errors in the module map (1 by hiros...
-- [Weekly github digest (HTML specs) from W3C Webmaster via GitHub API on 2026-07-20 (public-html@w3.org from July 2026)](https://lists.w3.org/Archives/Public/public-html/2026Jul/0002.html) *(lists.w3.org)* *(Cites: `https://github.com/whatwg/html/pull/10327`)*
-  > (1 by MicahZoltu) https://gith....com/whatwg/html/pull/12011 - #10995 Add reference target (1 by dandclark) https://github.com/whatwg/html/pull/10995 \[addition/proposal\] - #10327 Don&#x27;t cache HTTP errors in the module map (4 by guybedfo...
 - [Weekly github digest (HTML specs) from W3C Webmaster via GitHub API on 2026-07-13 (public-html@w3.org from July 2026)](https://lists.w3.org/Archives/Public/public-html/2026Jul/0001.html) *(lists.w3.org)* *(Cites: `https://github.com/whatwg/html/pull/10327`)*
   > parsing algorithm to match ... activation for same-origin navs and traversals (1 by foolip) https://github.com/whatwg/html/pull/11454 \[addition/proposal\] \[topic: user activation\] - #10327 Don&#x27;t cache HTTP errors in the module map (6 by...
+- [Weekly github digest (HTML specs) from W3C Webmaster via GitHub API on 2026-07-20 (public-html@w3.org from July 2026)](https://lists.w3.org/Archives/Public/public-html/2026Jul/0002.html) *(lists.w3.org)* *(Cites: `https://github.com/whatwg/html/pull/10327`)*
+  > (1 by MicahZoltu) https://gith....com/whatwg/html/pull/12011 - #10995 Add reference target (1 by dandclark) https://github.com/whatwg/html/pull/10995 \[addition/proposal\] - #10327 Don&#x27;t cache HTTP errors in the module map (4 by guybedfo...
 - [Weekly github digest (HTML specs) from W3C Webmaster via GitHub API on 2026-04-13 (public-html@w3.org from April 2026)](https://lists.w3.org/Archives/Public/public-html/2026Apr/0001.html) *(lists.w3.org)* *(Cites: `https://github.com/whatwg/html/pull/10327`)*
   > essing a manifest (1 by marcoscaceres) ... array buffer awareness to structuredClone (1 by bakkot) https://github.com/whatwg/html/pull/11033 \[do not merge yet\] \[topic: script\] \[integration\] - #10327 Don&#x27;t cache HTTP errors in the modul...
 
 ## 📚 Platform Documentation & Specifications
 
 - [Avoid caching module failures · Issue #4335 · web-platform-dx/web-features · GitHub](https://github.com/web-platform-dx/web-features/issues/4335) *(github.com)*
+- [GitHub - fatso83/retry-dynamic-import: Workaround for when failed dynamic import resolutions are cached in browsers · GitHub](https://github.com/fatso83/retry-dynamic-import) *(github.com)*
 - [Avoid caching module failures · Issue #33 · getsentry/browser-updates-radar · GitHub](https://github.com/getsentry/browser-updates-radar/issues/33) *(github.com)*
 - [Updates for Chrome 156 beta by Elchi3 · Pull Request #30754 · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/pull/30754) *(github.com)*
-- [fix(lazy): lazy-load resilience — editor retries, pack retry, capped debris wait, no title worker by brycejmurrin · Pull Request #1372 · brycejmurrin/f1-game · GitHub](https://github.com/brycejmurrin/f1-game/pull/1372) *(github.com)*
 - [2055211 - Don't cache HTTP errors in the module map](https://bugzilla.mozilla.org/show_bug.cgi?id=2055211) *(bugzilla.mozilla.org)*
 - [Weekly github digest (HTML specs) from W3C Webmaster via GitHub API on 2026-08-03 (public-html@w3.org from August 2026)](https://lists.w3.org/Archives/Public/public-html/2026Aug/0000.html) *(lists.w3.org)*
-- [Weekly github digest (HTML specs) from W3C Webmaster via GitHub API on 2026-07-20 (public-html@w3.org from July 2026)](https://lists.w3.org/Archives/Public/public-html/2026Jul/0002.html) *(lists.w3.org)*
 - [Weekly github digest (HTML specs) from W3C Webmaster via GitHub API on 2026-07-13 (public-html@w3.org from July 2026)](https://lists.w3.org/Archives/Public/public-html/2026Jul/0001.html) *(lists.w3.org)*
+- [Weekly github digest (HTML specs) from W3C Webmaster via GitHub API on 2026-07-20 (public-html@w3.org from July 2026)](https://lists.w3.org/Archives/Public/public-html/2026Jul/0002.html) *(lists.w3.org)*
 - [Weekly github digest (HTML specs) from W3C Webmaster via GitHub API on 2026-04-13 (public-html@w3.org from April 2026)](https://lists.w3.org/Archives/Public/public-html/2026Apr/0001.html) *(lists.w3.org)*
-- [GitHub - fatso83/retry-dynamic-import: Workaround for when failed dynamic import resolutions are cached in browsers · GitHub](https://github.com/fatso83/retry-dynamic-import) *(github.com)*
 - [GitHub - rcoopr/retry-dynamic-import: Workaround for when failed dynamic import resolutions are cached in browsers · GitHub](https://github.com/rcoopr/retry-dynamic-import) *(github.com)*
-- [React LazyWithRetry · GitHub](https://gist.github.com/raphael-leger/4d703dea6c845788ff9eb36142374bdb) *(gist.github.com)*
-- [GitHub - sadegh1379/react-dynamic-import-retry: This package allows you to retry dynamic imports in React applications · GitHub](https://github.com/sadegh1379/react-dynamic-import-retry) *(github.com)*
-- [fix: reload once when a script file fails to load after a deploy by atlesque · Pull Request #115 · atlesque/among-us-detective · GitHub](https://github.com/atlesque/among-us-detective/pull/115) *(github.com)*
-- [Add retriable module loading keys by ddbeck · Pull Request #30604 · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/pull/30604) *(github.com)*
+- [GitHub - cj0x39e/retrying-dynamic-import: It is possible retrying “dynamic import” · GitHub](https://github.com/cj0x39e/retrying-dynamic-import) *(github.com)*
+- [Don't cache HTTP errors in the module map · Issue #64517 · nodejs/node · GitHub](https://github.com/nodejs/node/issues/64517) *(github.com)*
+- [Improve user expeience in mobile phone on weekplan by FaezeMashreghi · Pull Request #17 · FaezeMashreghi/Foodly-Planner · GitHub](https://github.com/FaezeMashreghi/Foodly-Planner/pull/17) *(github.com)*
+- [fix(dispatch): a page chunk that fails to load shows the failed download (LEGION-259) by sjawhar-agent\[bot\] · Pull Request #1330 · sjawhar/legion · GitHub](https://github.com/sjawhar/legion/pull/1330) *(github.com)*
+- [\[pull\] master from web-platform-tests:master by pull\[bot\] · Pull Request #448 · Dustin4444/wpt · GitHub](https://github.com/Dustin4444/wpt/pull/448) *(github.com)*
+- [fix: restore Render imports — gemini-3.6-flash + lazy-chunk warm-up by ravenslight2010 · Pull Request #81 · ravenslight2010/Production-run-calculator · GitHub](https://github.com/ravenslight2010/Production-run-calculator/pull/81) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 65 result(s) found across 12 planned queries — **26 verified relevant**
-  - `"chromestatus.com/feature/5214647044145152" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (8 returned)
+- **Brave Search:** 67 result(s) found across 12 planned queries — **27 verified relevant**
+  - `"chromestatus.com/feature/5214647044145152" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (7 returned)
   - `"gist.github.com/yoavweiss/a54501545ab2ad22bfde0ebed02a115c" -site:gist.github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (5 returned)
   - `"github.com/whatwg/html/pull/10327" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Specification* (7 returned)
   - `"Avoid caching module failures" API` — *Core feature API query* (8 returned)
@@ -118,13 +123,13 @@ The following external publications and discussions explicitly link to or cite t
   - `"import()" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Avoid caching module failures" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"Avoid caching module failures" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"retry failed module" OR "retry dynamic import" javascript` — *Developer guides and blog posts showing strategies for retrying failed dynamic JavaScript module imports.* (8 returned)
-  - `"import()" retry "failed module load" OR "script error"` — *Code snippets and API usage patterns demonstrating how to catch dynamic import failures and trigger re-fetching.* (7 returned)
-  - `"avoid caching module failures" OR "whatwg/html/pull/10327"` — *Specification pull requests, browser implementation status, and standard updates for un-caching failed module script loads.* (6 returned)
-  - `"retry failed module loads" OR "cached module failures" web developer` — *Developer community discussions, bug reports, and feedback regarding module caching behavior over unstable networks.* (6 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 8 result(s) found — **5 verified relevant**
+  - `javascript retry failed "dynamic import" OR "import()"` — *Finds developer guides and blog posts explaining how to handle and retry failed dynamic module imports.* (8 returned)
+  - `"module map" "failed module" retry import() WHATWG` — *Searches for technical specifications and WebIDL/HTML spec details regarding non-caching of failed module loads in the module map.* (8 returned)
+  - `"avoid caching module failures" OR "retry failed module loads" browser support` — *Tracks browser vendor intent to ship, feature implementation status, and standards adoption across Chromium, Firefox, and WebKit.* (8 returned)
+  - `"retry dynamic import" OR "module loading failure" site:github.com OR site:news.ycombinator.com` — *Discovers developer discussions, issue trackers, and community feedback regarding network failures during JavaScript module loads.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 9 result(s) found — **9 verified relevant**
 - **Twitter / X API v2:** *found 0 tweet(s)*
-- **Tweets found by web search:** 7 result(s) found — **0 verified relevant**
+- **Tweets found by web search:** 6 result(s) found — **0 verified relevant**
 - **Dev.to Community Blogs:** 0 result(s) found — **1 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 0 result(s) found — **0 verified relevant**
@@ -133,13 +138,14 @@ The following external publications and discussions explicitly link to or cite t
 - **NPM Registry:** 5 result(s) found — **0 verified relevant**
 - **web-features mapping:** *not in a web-features group*
 - **Web Platform Tests (wpt.fyi):** *not in a web-features group*
+- **Sources cited by the AI synthesis:** 6 result(s) found — **4 verified relevant**
 
 ### Content Inspected
 
 - **Specification:** ✔ Formally verified
 - **Explainers:** 1 document(s) analyzed
 - **Standards Discussion Comments:** 0 engineer comment(s) read
-- **Web Page Excerpts Ingested:** 7 page(s)
+- **Web Page Excerpts Ingested:** 11 page(s)
 
 ## Useful Links
 
