@@ -6,118 +6,8 @@
     <atom:link href="https://chromestatuslite.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Weekly web intelligence on ChromeStatus features, web standards, and developer community pulse</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 22:50:25 GMT</lastBuildDate>
-    <generator>chrome-status-ecosystem-updates (2026-W49)</generator>
-    <item>
-      <title>Support for WebHID — Chrome 158 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5172464636133376</link>
-      <guid isPermaLink="false">chromestatus-feature-5172464636133376</guid>
-      <pubDate>Wed, 04 Nov 2026 16:28:02 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>Support for WebHID</strong> (Chrome 158, Enabled by default)</p><p>The [WebHID API](https://developer.chrome.com/docs/extensions/how-to/web-platform/webhid) enables web applications to interact with Human Interface Devices (HIDs) over USB and Bluetooth beyond standard system input mappings (such as mice, keyboards, touchscreens, and standard gamepads). Web applications can request user permission to connect to HID devices, send and receive input, output, and feature reports, and inspect report descriptors. WebHID shipped on [desktop platforms](https://developer.chrome.com/docs/capabilities/web-apis/hid-examples) (Windows, macOS, Linux, and ChromeOS) in Chrome 89. 
-
-Chrome 158 brings the existing WebHID API to Chrome on Android (relying on new OS support in Android 17 / API level 37 and later) with no changes to the web-exposed API surface.
-
-Popular uses today include customizing mechanical keyboards, keypads, and gaming mice, calibrating gamepads, and integrating hardware headset call controls in call centers. 
-
-WebView is not supported, as it does not have a device chooser UI or permissions UX controls.
-
-This feature can be controlled using the following enterprise policies: 
-* [DefaultWebHidGuardSetting](https://chromeenterprise.google/policies/#DefaultWebHidGuardSetting)
-* [WebHidAllowAllDevicesForUrls](https://chromeenterprise.google/policies/#WebHidAllowAllDevicesForUrls)
-* [WebHidAllowDevicesForUrls](https://chromeenterprise.google/policies/#WebHidAllowDevicesForUrls)
-* [WebHidAllowDevicesWithHidUsagesForUrls](https://chromeenterprise.google/policies/#WebHidAllowDevicesWithHidUsagesForUrls)
-* [WebHidAskForUrls](https://chromeenterprise.google/policies/#WebHidAskForUrls)
-* [WebHidBlockedForUrls](https://chromeenterprise.google/policies/#WebHidBlockedForUrls)
-
-For more details, see [Set ChromeOS devices policies](https://support.google.com/chrome/a/answer/1375678) in the Chrome Enterprise and Education Help Center.</p><p><strong>Ecosystem Analysis:</strong> WebHID has established itself as a vital foundation for browser-based hardware utilities such as mechanical keyboard configurators, macro pads, and peripheral control software, expanded to mobile endpoints in Chrome 158 on Android 17 without API surface changes. However, the ecosystem remains divided because Chromium engines are alone in driving adoption, while Safari and Firefox resist implementation due to hardware attack surface and privacy risks. Consequently, WebHID functions as a Chromium-exclusive capability that requires explicit fallback handling for other engines and embedded web views.</p>]]></description>
-    </item>
-    <item>
-      <title>HTML install element — Chrome 158 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5152834368700416</link>
-      <guid isPermaLink="false">chromestatus-feature-5152834368700416</guid>
-      <pubDate>Wed, 04 Nov 2026 18:29:44 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>HTML install element</strong> (Chrome 158, Enabled by default)</p><p>Chrome can now trigger a request for the browser to install a web app, given a manifest URL and optional manifest ID. The `&lt;install&gt;` element enables cross-origin web app installation without JavaScript and provides a better developer experience than handling `beforeinstallprompt` events. The element is launching in parallel with [Web Install API](https://chromeenterprise.google/resources/release-notes/?ver=158&amp;featId=5183481574850560), specifically the `navigator.install()` method, the imperative entry point to the same installation capability. 
-
-Admins can control this feature in either of two ways:
-1. With enterprise policy, [WebAppInstallByUserEnabled](https://chromeenterprise.google/policies/#WebAppInstallByUserEnabled), admins can disable user web app installs in general, including installs initiated via `navigator.install()` and &lt;install&gt;.  
-2. With permissions policy, [web-app-installation](https://www.w3.org/TR/permissions-policy/), admins can allow or disallow use of this feature on origins that the enterprise controls (for example, internal sites or iframes).</p><p><strong>Ecosystem Analysis:</strong> The `&lt;install&gt;` element, shipping alongside the `navigator.install()` Web Install API in Chrome 158, introduces a declarative, browser-controlled UI element for installing same-origin and cross-origin web applications without JavaScript. Co-developed by Google and Microsoft within Chromium, it relies on restricted permission-element styling to prevent spoofing. However, because the feature is unsupported outside Chromium, its broader web platform presence remains severely single-vendor.</p>]]></description>
-    </item>
-    <item>
-      <title>CSS text-decoration-inset — Chrome 157 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5178263526834176</link>
-      <guid isPermaLink="false">chromestatus-feature-5178263526834176</guid>
-      <pubDate>Thu, 15 Oct 2026 23:03:53 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>CSS text-decoration-inset</strong> (Chrome 157, Enabled by default)</p><p>CSS text-decoration-inset controls how far underlines, overlines, and line-through decorations are inset from or extended beyond text run edges. It supports auto, length, and percentage values, including one-value and two-value syntax for setting the start and end offsets. This lets developers adjust decoration spacing and create reveal effects with native text decorations instead of background gradients or additional elements.
-
-
-sampler: https://static.januschka.com/i-468928416/?asddsaasd
-MDN: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-decoration-inset
-
-CL: https://chromium-review.googlesource.com/c/chromium/src/+/7748204</p><p><strong>Ecosystem Analysis:</strong> CSS text-decoration-inset (part of CSS Text Decoration Level 4) gives authors native control over trimming or extending underlines, overlines, and line-throughs relative to inline text boundaries. With Chrome 157 enabling percentage and length support by default alongside earlier implementation in Firefox 146 and recent WebKit Safari Technology Preview builds, the feature has achieved broad multi-engine consensus. It eliminates legacy workarounds that relied on pseudo-elements or background gradients, offering robust support for multiline text wrapping.</p>]]></description>
-    </item>
-    <item>
-      <title>Avoid caching module failures — Chrome 156 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5214647044145152</link>
-      <guid isPermaLink="false">chromestatus-feature-5214647044145152</guid>
-      <pubDate>Sat, 19 Sep 2026 09:49:45 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>Avoid caching module failures</strong> (Chrome 156, Enabled by default)</p><p>Currently web developers cannot retry failed module loads, as these failures are being cached (and retries just result in immediate failures).
-This change to the module loading behavior enables failed module loads to be manually retried (e.g. by calling `import()` again), solving real developer (and user) pain when it comes to using modules over unstable networks.</p><p><strong>Ecosystem Analysis:</strong> This web platform change updates the WHATWG HTML standard so that failed module fetches are evicted from the browser&apos;s internal module map rather than permanently cached. Driven by strong developer demand, it allows failed dynamic imports to be retried over unstable networks without requiring full page reloads or cache-busting query parameter hacks. The feature achieves broad engine alignment, having shipped in Firefox 155, Chrome/Edge 156, and WebKit Safari Technology Preview.</p>]]></description>
-    </item>
-    <item>
-      <title>WebTransport Datagram readable stream type — Chrome 159 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5148774971342848</link>
-      <guid isPermaLink="false">chromestatus-feature-5148774971342848</guid>
-      <pubDate>Mon, 23 Nov 2026 17:07:58 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>WebTransport Datagram readable stream type</strong> (Chrome 159, Enabled by default)</p><p>Adds the  WebTransportOptions.datagramsReadableType  constructor option. By default, incoming WebTransport Datagrams are exposed through a default  ReadableStream. Applications that require BYOB reading can request a readable byte stream by setting datagramsReadableType: &quot;bytes&quot; .</p><p><strong>Ecosystem Analysis:</strong> The `datagramsReadableType` constructor option refines WebTransport by defaulting incoming datagram streams to non-byte `ReadableStream`s, thereby preserving discrete message boundaries and zero-length payloads by default. Applications requiring custom memory buffer management can explicitly opt into BYOB readers using `datagramsReadableType: &quot;bytes&quot;`. Browser engines have aligned around this specification change, with Chromium enabling it by default in release 159 alongside implementations progressing in WebKit and Gecko.</p>]]></description>
-    </item>
-    <item>
-      <title>Capability Elements Icon-only mode — Chrome 160 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5107682460696576</link>
-      <guid isPermaLink="false">chromestatus-feature-5107682460696576</guid>
-      <pubDate>Wed, 25 Nov 2026 16:03:11 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>Capability Elements Icon-only mode</strong> (Chrome 160, Enabled by default)</p><p>Introduces a new attribute to render Capability Elements(&lt;camera&gt;, &lt;microphone&gt; and &lt;geolocation&gt;) as compact icon buttons without text using a `displayhint` attribute. This gives developers flexible UI density for spatial layouts such as map controls and video floating trays while preserving native security guarantees and full screen reader accessibility.
-
-This is an extension to the recently released Capability Elements
-https://chromestatus.com/feature/5153829504024576</p><p><strong>Ecosystem Analysis:</strong> Capability Elements Icon-only mode introduces the declarative `displayhint=&quot;icon-only&quot;` attribute for single-capability HTML elements (`&lt;camera&gt;`, `&lt;microphone&gt;`, and `&lt;geolocation&gt;`), allowing web applications to render compact, textless icon buttons for space-constrained layouts like video call floating trays and map controls. Chromium leads ecosystem adoption with desktop and mobile shipping targeted for Chrome 160, while the specification is being developed under a W3C Media Capture Extensions pull request and TAG review. Other major engine vendors have not yet declared formal standard positions on this display modification.</p>]]></description>
-    </item>
-    <item>
-      <title>MediaSession: Return Promise&lt;undefined&gt; from setMicrophoneActive() and setCameraActive() — Chrome 159 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5188639100370944</link>
-      <guid isPermaLink="false">chromestatus-feature-5188639100370944</guid>
-      <pubDate>Mon, 23 Nov 2026 17:53:49 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>MediaSession: Return Promise&lt;undefined&gt; from setMicrophoneActive() and setCameraActive()</strong> (Chrome 159, Enabled by default)</p><p>Updates navigator.mediaSession.setMicrophoneActive() and navigator.mediaSession.setCameraActive() to return a Promise&lt;undefined&gt; instead of undefined, matching the W3C Media Session specification. In a fully active document, the returned promise resolves with undefined; if the associated document is not fully active, it returns a promise rejected with an InvalidStateError DOMException.</p><p><strong>Ecosystem Analysis:</strong> Updating `navigator.mediaSession.setMicrophoneActive()` and `navigator.mediaSession.setCameraActive()` to return `Promise&lt;undefined&gt;` aligns Chromium with the updated W3C Media Session specification. This change enables user agents to handle asynchronous capture pause policies and prompt user permissions while standardizing DOMException handling for inactive documents. Although video conferencing media actions remain in Limited Availability across engines, this promise-based refinement significantly improves reliability for web-based calling applications.</p>]]></description>
-    </item>
-    <item>
-      <title>Web Install API — Chrome 158 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5183481574850560</link>
-      <guid isPermaLink="false">chromestatus-feature-5183481574850560</guid>
-      <pubDate>Wed, 04 Nov 2026 18:30:15 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>Web Install API</strong> (Chrome 158, Enabled by default)</p><p>Starting in Chrome 158, the new Web Install API allows websites to prompt users to install a web app, given a manifest URL and optional manifest ID. The `navigator.install()` method enables cross-origin web app installation and provides a better developer experience than handling `beforeinstallprompt` events. This API is launching in parallel with the [HTML &lt;install&gt; element](https://chromeenterprise.google/resources/release-notes/?ver=158&amp;featId=5152834368700416), a declarative entry point to the same installation capability. 
-
-Admins can control this in either of two ways:
-1. With the enterprise policy, [WebAppInstallByUserEnabled](https://chromeenterprise.google/policies/#WebAppInstallByUserEnabled), to disable user web app installs in general, including installs initiated via `navigator.install()` and `&lt;install&gt;`.  
-2. With permissions policy, [web-app-installation](https://www.w3.org/TR/permissions-policy/), to allow or disallow use of this feature on origins that the enterprise controls (for example, internal sites or iframes).</p><p><strong>Ecosystem Analysis:</strong> The Web Install API (`navigator.install()`), launching in Chrome 158 alongside the declarative HTML `&lt;install&gt;` element, introduces a standardized programmatic mechanism to initiate PWA installation flows and web app catalog distribution. While PWA developers strongly favor this model over the legacy, fragile `beforeinstallprompt` event, cross-engine consensus remains heavily divided. Chromium and Edge lead implementation, whereas other major engine vendors and standards bodies harbor reservations regarding programmatic cross-origin app acquisition.</p>]]></description>
-    </item>
-    <item>
-      <title>WebTransport keying material export — Chrome 159 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/4860330806214656</link>
-      <guid isPermaLink="false">chromestatus-feature-4860330806214656</guid>
-      <pubDate>Mon, 23 Nov 2026 17:18:21 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>WebTransport keying material export</strong> (Chrome 159, Enabled by default)</p><p>Adds WebTransport.exportKeyingMaterial(), which allows an application to derive cryptographic keying material bound to an established WebTransport session.
-
-The method accepts application provided binary label and context values and a requested output length and returns a Promise&lt;Uint8Array&gt;. Chromium supports label and context values up to 255 bytes and output lengths from 1 through 4096 bytes.
-
-For WebTransport over HTTP/3, Chromium includes the WebTransport CONNECT stream ID in the TLS exporter context. This ensures that separate WebTransport sessions derive different keying material even when they share the same underlying HTTP/3 connection.</p><p><strong>Ecosystem Analysis:</strong> WebTransport.exportKeyingMaterial() exposes TLS keying material exporter functionality to web applications, allowing developers to derive cryptographically secure, session-bound secrets for channel binding and custom protocol security without extra network roundtrips. Enabled by default in Chrome 159, Chromium&apos;s implementation automatically incorporates the HTTP/3 CONNECT stream ID into the TLS exporter context to ensure session isolation even when sharing underlying connections. While specified in the W3C WebTransport Candidate Recommendation, engine alignment is ongoing as Firefox and WebKit update their implementations to match the standardized three-argument signature.</p>]]></description>
-    </item>
+    <lastBuildDate>Mon, 07 Dec 2026 09:53:11 GMT</lastBuildDate>
+    <generator>chrome-status-ecosystem-updates (2026-W50)</generator>
     <item>
       <title>Connection Allowlists - Embedded Enforcement — Chrome 157 Ecosystem Update</title>
       <link>https://chromestatus.com/feature/5657801797009408</link>
@@ -126,47 +16,19 @@ For WebTransport over HTTP/3, Chromium includes the WebTransport CONNECT stream 
       <category>Origin trial</category>
       <description><![CDATA[<p><strong>Connection Allowlists - Embedded Enforcement</strong> (Chrome 157, Origin trial)</p><p>Connection Allowlists (https://chromestatus.com/feature/5175745573945344) is a feature designed to provide explicit control over external endpoints by restricting connections initiated via the Fetch API or other web platform APIs from a document or worker. This aspect of the feature extends Connection Allowlists to support embedded enforcement on iFrames and nested documents/workers. This allows the parent document to enforce restrictions on embedded content where they can choose to opt in or not load.
 
-More details on the proposal can be found here: https://github.com/WICG/connection-allowlists</p><p><strong>Ecosystem Analysis:</strong> Connection Allowlists provide an in-browser network sandbox via HTTP response headers to control outgoing connection destinations, serving as a streamlined alternative to CSP&apos;s connect-src. The core feature shipped in Chromium 152, while the newer &apos;Embedded Enforcement&apos; extension (targeting iframes and nested contexts) is progressing through early origin trials in Chrome 157.</p>]]></description>
+More details on the proposal can be found here: https://github.com/WICG/connection-allowlists</p><p><strong>Ecosystem Analysis:</strong> Connection Allowlists — Embedded Enforcement extends Chromium&apos;s network egress firewall to nested contexts like iframes and workers, allowing parent contexts to enforce strict outbound request limits on embedded content. While base Connection Allowlists shipped in Chromium 152, Embedded Enforcement is currently in Chrome 157 Origin Trials. Broader engine consensus is promising, with Mozilla holding a positive standards position, though non-Chromium browsers have not yet shipped an implementation.</p>]]></description>
     </item>
     <item>
-      <title>Add javascriptURLs option to SanitizerConfig and Sanitizer — Chrome 159 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5169798320357376</link>
-      <guid isPermaLink="false">chromestatus-feature-5169798320357376</guid>
-      <pubDate>Mon, 09 Nov 2026 12:54:56 GMT</pubDate>
+      <title>Compression dictionary transport Updates — Chrome 156 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/4895435813683200</link>
+      <guid isPermaLink="false">chromestatus-feature-4895435813683200</guid>
+      <pubDate>Fri, 16 Oct 2026 12:59:19 GMT</pubDate>
       <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>Add javascriptURLs option to SanitizerConfig and Sanitizer</strong> (Chrome 159, Enabled by default)</p><p>https://github.com/whatwg/html/pull/12898
+      <description><![CDATA[<p><strong>Compression dictionary transport Updates</strong> (Chrome 156, Enabled by default)</p><p>When fetching rel=compression-dictionary links:
 
-Sanitizer API also sanitizes javascript:-URLs, when they are used for navigation. This was originally done as a side effect of any &quot;safe&quot; method that uses Sanitizer, and omittted for any &quot;unsafe&quot; method. The HTML standard recently regularized this and made this a developer-selectable option, instead of a side-effect of a particular method.
-
-Behaviour when the option is not used remains the same.</p><p><strong>Ecosystem Analysis:</strong> The addition of the explicit `javascriptURLs` configuration option to `SanitizerConfig` regularizes `javascript:` navigation URL handling across both safe and unsafe Sanitizer API methods. Moving from implicit method-level side-effects to a developer-selectable property gives applications fine-grained control without breaking backward compatibility. The updated specification enjoys strong cross-engine consensus and is rolling out across major browser engines.</p>]]></description>
-    </item>
-    <item>
-      <title>WebRTC Diagnostic Logging API — Chrome 156 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5091582546149376</link>
-      <guid isPermaLink="false">chromestatus-feature-5091582546149376</guid>
-      <pubDate>Wed, 21 Oct 2026 15:18:17 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>WebRTC Diagnostic Logging API</strong> (Chrome 156, Enabled by default)</p><p>The Real-time Communication for the Web ([WebRTC](https://webrtc.org/)) Diagnostic Logging API allows authorized web applications to trigger the collection of WebRTC diagnostic data so that it can be used for local debugging. It also allows an application to share the WebRTC diagnostic data with the user agent vendor, subject to user authorization, with the purpose of providing information that can help fix bugs in or improve the user agent.
-
-Admins can enable diagnostic logs with the enterprise policy [WebRtcDiagnosticLogCollectionAllowedForOrigins](https://chromeenterprise.google/policies/#WebRtcDiagnosticLogCollectionAllowedForOrigins).</p><p><strong>Ecosystem Analysis:</strong> The WebRTC Diagnostic Logging API enables web applications to trigger low-level user agent WebRTC diagnostic collection for local and vendor-level debugging. Enabled by default on desktop in Chrome 156, the feature strictly isolates raw diagnostic data from the JavaScript runtime to prevent fingerprinting, providing only a random session UUID to the origin. Despite incubation in the W3C WebRTC Working Group and TAG design review approval, cross-browser consensus remains low, with non-Chromium vendors questioning its web API surface.</p>]]></description>
-    </item>
-    <item>
-      <title>CSS pseudo-class for navigation source element — Chrome 156 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/6327898878377984</link>
-      <guid isPermaLink="false">chromestatus-feature-6327898878377984</guid>
-      <pubDate>Wed, 09 Sep 2026 10:47:20 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>CSS pseudo-class for navigation source element</strong> (Chrome 156, Enabled by default)</p><p>Selects the element that initiated the navigation, whether it&apos;s a link/button/form. The element stays selected throughout the navigation.</p><p><strong>Ecosystem Analysis:</strong> The `:navigation-source` CSS pseudo-class, defined in the W3C CSS Navigation Matching specification, allows authors to target and style the HTML element (such as a link, button, or form) that initiated an outgoing navigation throughout its active duration. Shipped by default in Chromium 156, the feature addresses key pain points around cross-document View Transitions and zero-JavaScript pending loading indicators. However, overall ecosystem interoperability remains limited as WebKit and Gecko have not yet implemented the standard.</p>]]></description>
-    </item>
-    <item>
-      <title>object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt; — Chrome 158 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/4886345347629056</link>
-      <guid isPermaLink="false">chromestatus-feature-4886345347629056</guid>
-      <pubDate>Tue, 20 Oct 2026 13:25:22 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>object-fit and object-position apply to SVG documents in &lt;object&gt; and &lt;embed&gt;</strong> (Chrome 158, Enabled by default)</p><p>SVG documents loaded through &lt;object&gt; or &lt;embed&gt; are sized and positioned inside the element&apos;s content box according to the CSS object-fit and object-position properties, the same way &lt;img&gt; content is.
-
-Previously Chrome ignored both properties for embedded SVG documents and always stretched the document viewport to the whole content box.</p><p><strong>Ecosystem Analysis:</strong> Applying object-fit and object-position to SVG documents loaded via object and embed elements closes a long-standing rendering inconsistency in Chromium, bringing it in line with the HTML rendering and CSS Images specifications. Shipped by default in Chrome 158 following engineering contributions from Igalia and the Blink SVG team, this change ensures embedded SVG documents are consistently treated as replaced elements alongside standard img content.</p>]]></description>
+- Use &quot;compression-dictionary&quot; as request destination.
+- Properly set request&apos;s mode, credentials, referrer and referrerpolicy.
+- Take into account crossorigin and referrer attributes form &lt;link rel=&quot;compression-dictionary&quot;&gt;.</p><p><strong>Ecosystem Analysis:</strong> Compression Dictionary Transport (standardized under RFC 9842) has rapidly evolved into a major cross-browser web performance standard, with Chrome shipping initial support in version 130 and Firefox enabling it by default in version 161. The Chrome 156 update aligns implementation details for `&lt;link rel=&quot;compression-dictionary&quot;&gt;` with recent WHATWG HTML and Fetch specification updates, establishing the dedicated `compression-dictionary` request destination and honoring element-level CORS, referrer, and credential attributes. Real-world deployments by major web properties demonstrate dramatic payload reductions—often between 23% and 70% on repeat visits—solidifying strong engine and ecosystem consensus.</p>]]></description>
     </item>
     <item>
       <title>Deprecate and remove XSLT — Chrome 158 Ecosystem Update</title>
@@ -182,7 +44,7 @@ For these reasons, Chromium (along with both other browser engines, Gecko and We
 
 For more details, see this [Chrome for Developers article](https://developer.chrome.com/docs/web-platform/deprecating-xslt).
 
-From Chrome 158, XSLT will stop functioning on Stable releases.</p><p><strong>Ecosystem Analysis:</strong> Client-side XSLT 1.0 (encompassing both the XSLTProcessor JavaScript API and XML stylesheet processing instructions) is being deprecated and removed across all major browser engines, starting with Chromium in Chrome 158. The removal is motivated by serious security vulnerabilities inherent to aging C/C++ libraries (such as libxslt) balanced against very low web usage (hovering around 0.02% to 0.05% of page loads). Browser vendors unanimously agree that mitigating high-severity memory safety risks outweighs the maintenance costs of legacy XML transformations.</p>]]></description>
+From Chrome 158, XSLT will stop functioning on Stable releases.</p><p><strong>Ecosystem Analysis:</strong> Client-side XSLT v1.0, frozen in browsers since 1999, is being systematically removed across all major browser engines to eliminate high-risk memory safety attack surfaces in underlying libraries like libxslt. Chromium disabled native XSLT in Chrome 158, with Mozilla Firefox and Apple WebKit aligned on deprecation and planned removal. Although usage hovers between 0.01% and 0.05% of page loads, browser vendors reached consensus that eliminating the persistent security vulnerability outweighs the maintenance burden and niche web breakage.</p>]]></description>
     </item>
     <item>
       <title>Remove FencedFrame element and window.fence APIs — Chrome 156 Ecosystem Update</title>
@@ -213,15 +75,46 @@ At this point we are requesting approvals for all of the above steps.
 
 [1]https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/html/fenced_frame/fenced_frame_config.idl
 [2]https://groups.google.com/a/chromium.org/g/blink-dev/c/k_nubsMb97g/m/awPD4IGLBAAJ
-[3]https://groups.google.com/a/chromium.org/g/blink-dev/c/uh5Ke6qyegc/m/WFTFnhyJBAAJ</p><p><strong>Ecosystem Analysis:</strong> Originally introduced as an isolated embedding environment for Privacy Sandbox ad auctions and shared storage, `&lt;fencedframe&gt;` became functionally non-navigable following the deprecation of its underlying configuration generation APIs. Chromium is executing a phased removal starting in Chrome 156 by stubbing the element and `window.fence` interfaces to prevent runtime crashes, preceding total element removal in Chrome 157. Because competing browser engines never adopted the specification, deprecating fenced frames eliminates Chrome-specific code complexity and returns ad-embedding primitives to standard cross-browser patterns.</p>]]></description>
+[3]https://groups.google.com/a/chromium.org/g/blink-dev/c/uh5Ke6qyegc/m/WFTFnhyJBAAJ</p><p><strong>Ecosystem Analysis:</strong> Following Chrome&apos;s decision to maintain third-party cookies and retire Privacy Sandbox ad APIs like Protected Audience, Chromium is systematically deprecating and removing the `&lt;fencedframe&gt;` element and `window.fence` APIs. The deprecation plan executes via an initial API stubbing phase in Chrome 156 to avoid runtime JavaScript exceptions, followed by a full removal in Chrome 157 where `&lt;fencedframe&gt;` elements resolve to `HTMLUnknownElement`. Since Gecko and WebKit never shipped fenced frames, this removal restores full cross-browser convergence around standard partitioned `&lt;iframe&gt;` elements.</p>]]></description>
     </item>
     <item>
-      <title>WebTransport congestion control — Chrome 159 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5180947573112832</link>
-      <guid isPermaLink="false">chromestatus-feature-5180947573112832</guid>
-      <pubDate>Mon, 23 Nov 2026 17:07:35 GMT</pubDate>
+      <title>Capability Elements Icon-only mode — Chrome 160 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5107682460696576</link>
+      <guid isPermaLink="false">chromestatus-feature-5107682460696576</guid>
+      <pubDate>Wed, 25 Nov 2026 16:03:11 GMT</pubDate>
       <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>WebTransport congestion control</strong> (Chrome 159, Enabled by default)</p><p>Adds the congestionControl constructor option and read-only attribute to WebTransport. Applications can request &quot;default&quot;, &quot;throughput&quot;, or &quot;low-latency&quot; behavior, allowing the user agent to select suitable congestion-control behavior for each session.</p><p><strong>Ecosystem Analysis:</strong> WebTransport congestion control standardizes a high-level `congestionControl` hint (`&apos;default&apos;`, `&apos;throughput&apos;`, or `&apos;low-latency&apos;`) on the `WebTransport` constructor and instance, shipping by default in Chrome 159. While Chromium maps non-default hints to BBRv2 under the hood, the W3C specification treats these options as non-binding hints that safely fall back to `&apos;default&apos;` on platforms without custom algorithms. Ecosystem perception is strong among real-time media, streaming, and telemetry developers, even though full underlying network algorithm selection currently varies across browser engines.</p>]]></description>
+      <description><![CDATA[<p><strong>Capability Elements Icon-only mode</strong> (Chrome 160, Enabled by default)</p><p>Introduces a new attribute to render Capability Elements(&lt;camera&gt;, &lt;microphone&gt; and &lt;geolocation&gt;) as compact icon buttons without text using a `displayhint` attribute. This gives developers flexible UI density for spatial layouts such as map controls and video floating trays while preserving native security guarantees and full screen reader accessibility.
+
+This is an extension to the recently released Capability Elements
+https://chromestatus.com/feature/5153829504024576</p><p><strong>Ecosystem Analysis:</strong> The Capability Elements Icon-only mode feature introduces the declarative `displayhint=&quot;icon-only&quot;` attribute for native capability elements like `&lt;camera&gt;`, `&lt;microphone&gt;`, and `&lt;geolocation&gt;`, allowing them to render as compact icon buttons without text. Pushed by Chrome with default enablement in Chrome 160, it solves space constraints in interactive map toolbars and floating video conferencing trays while maintaining browser-mediated anti-spoofing and screen-reader accessibility guarantees. However, cross-browser consensus remains low, with implementation isolated to Chromium while other engine vendors evaluate the broader Page-Embedded Permission Control (PEPC) model.</p>]]></description>
+    </item>
+    <item>
+      <title>SVG textPath side attribute — Chrome 158 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5422782593761280</link>
+      <guid isPermaLink="false">chromestatus-feature-5422782593761280</guid>
+      <pubDate>Tue, 03 Nov 2026 00:45:12 GMT</pubDate>
+      <category>Enabled by default</category>
+      <description><![CDATA[<p><strong>SVG textPath side attribute</strong> (Chrome 158, Enabled by default)</p><p>Allows authors to choose which side of a path SVG text follows using the side attribute on the textPath element. Setting side=&quot;right&quot; effectively reverses the path direction for text layout, making it easy to place text inside or outside a circular path without duplicating or manually reversing the path data.</p><p><strong>Ecosystem Analysis:</strong> The SVG `&lt;textPath&gt;` `side` attribute is an SVG 2 specification feature that allows developers to toggle text placement along path geometry via `side=&quot;right&quot;`, resolving a long-standing pain point for rendering text along curved shapes without duplicating or manually inverting path data. Firefox has supported path rendering for `side` since version 61 alongside recent DOM additions, Chromium is shipping support in Chrome 158, and WebKit is actively pursuing implementation. This momentum signals that full baseline cross-browser interoperability for modern SVG text positioning is near.</p>]]></description>
+    </item>
+    <item>
+      <title>Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget — Chrome 157 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5138797158334464</link>
+      <guid isPermaLink="false">chromestatus-feature-5138797158334464</guid>
+      <pubDate>Wed, 07 Oct 2026 15:03:01 GMT</pubDate>
+      <category>Enabled by default</category>
+      <description><![CDATA[<p><strong>Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget</strong> (Chrome 157, Enabled by default)</p><p>BluetoothRemoteGATTServer inherits from EventTarget, exposing the standard addEventListener(), removeEventListener(), and dispatchEvent() methods. This enables connection-level events to be dispatched directly on the GATT server.</p><p><strong>Ecosystem Analysis:</strong> Making BluetoothRemoteGATTServer an EventTarget is an IDL refinement enabled in Chrome 157 that allows web applications to attach standard event listeners directly to GATT server connections. While this enhances event handling for connection-level state changes like maximum write size adjustments, Web Bluetooth overall remains an exclusively Chromium-driven capability. Both WebKit and Mozilla maintain firm opposition to the underlying API due to persistent security, privacy, and hardware independence concerns.</p>]]></description>
+    </item>
+    <item>
+      <title>Opening links in a split tab — Chrome 160 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5136319775899648</link>
+      <guid isPermaLink="false">chromestatus-feature-5136319775899648</guid>
+      <pubDate>Thu, 19 Nov 2026 18:49:35 GMT</pubDate>
+      <category>Origin trial</category>
+      <description><![CDATA[<p><strong>Opening links in a split tab</strong> (Chrome 160, Origin trial)</p><p>Split screen scenarios are increasingly common. In addition to dual screen devices (i.e. physical split screen), many browsers have a split tab (i.e. virtual split screen) feature, where two tabs are tiled side-by-side within a single browser window. When using a split tab, there are multiple cases in which users want to open a link and view it side-by-side with the source page.
+
+Today there is no way for a web author to request that a navigation open into a split tab. The existing navigation targets (_blank, _self, _parent, _top) cannot express this, and windowFeatures only offers popup, which opens a separate, detached browser window. Without popup, window.open() opens the content as a new full-size tab in the current window, which is the only other option available.
+
+This feature provides methods (imperative and declarative) for web authors to request that a link open in a split tab, alongside the current page.</p><p><strong>Ecosystem Analysis:</strong> The &apos;Opening links in a split tab&apos; feature is currently undergoing an Origin Trial in Chrome 160, led by Google and Microsoft Edge engineers to give web authors native declarative and imperative controls for side-by-side tab navigation. Developer interest is high as split-tab productivity workflows have become standard across modern desktop browsers. However, official cross-engine standardization remains in early stages within WHATWG discussions.</p>]]></description>
     </item>
     <item>
       <title>CSS text-overflow: &lt;string&gt; value — Chrome 157 Ecosystem Update</title>
@@ -231,23 +124,7 @@ At this point we are requesting approvals for all of the above steps.
       <category>Enabled by default</category>
       <description><![CDATA[<p><strong>CSS text-overflow: &lt;string&gt; value</strong> (Chrome 157, Enabled by default)</p><p>Adds a &lt;string&gt; value to the text-overflow property.
 
-This allows web authors to specify a custom string (e.g., &quot;(more)&quot;) to indicate that text has been clipped. This provides more design flexibility and can be used to create more user-friendly and context-aware overflow indicators.</p><p><strong>Ecosystem Analysis:</strong> The CSS text-overflow &lt;string&gt; value feature allows developers to specify custom strings like &quot;(more)&quot; or &quot;→&quot; directly as truncation indicators instead of being limited to clip or ellipsis. Backed by the CSS Overflow Module Level 4 specification, it eliminates the performance overhead of manual JavaScript slicing or hacky pseudo-element overlays. With Chromium implementations landing and WebKit progress underway alongside historical Firefox support, it is significantly improving cross-browser typography standards.</p>]]></description>
-    </item>
-    <item>
-      <title>WebTransportError API alignment and serialization — Chrome 160 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5158277221580800</link>
-      <guid isPermaLink="false">chromestatus-feature-5158277221580800</guid>
-      <pubDate>Mon, 23 Nov 2026 17:26:57 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>WebTransportError API alignment and serialization</strong> (Chrome 160, Enabled by default)</p><p>Updates Chromium WebTransportError to match the current WebTransport specification. Adds the standard (message, options) constructor while preserving the shipped dictionary constructor for compatibility; carries the full unsigned-long stream error code end to end; and makes WebTransportError structured-clonable while preserving its message, source, and nullable error code. Serialization is enabled by default behind a writer-side runtime kill switch, while decoding remains permanently enabled for persisted values.</p><p><strong>Ecosystem Analysis:</strong> Chromium&apos;s update to the WebTransportError API aligns its implementation with the W3C WebTransport specification by expanding streamErrorCode to a 32-bit unsigned long, supporting the standard (message, options) constructor, and enabling structured serialization. This patch eliminates historical friction where passing error instances across web workers via postMessage() triggered a DataCloneError or truncated error codes to an 8-bit octet. Supported by Mozilla and WebKit as part of broader Interop 2026 targets, the feature achieves strong cross-engine consensus.</p>]]></description>
-    </item>
-    <item>
-      <title>Language Detector API on Android — Chrome 157 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5087964794322944</link>
-      <guid isPermaLink="false">chromestatus-feature-5087964794322944</guid>
-      <pubDate>Fri, 16 Oct 2026 19:14:49 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>Language Detector API on Android</strong> (Chrome 157, Enabled by default)</p><p>Exposes the LanguageDetector JavaScript Web API on Chrome for Android (Clank). This allows web applications to detect text languages locally on mobile devices using fast, privacy-preserving, and offline-capable on-device machine learning models and not rely on cloud endpoints.</p><p><strong>Ecosystem Analysis:</strong> The Language Detector API has expanded to Chrome for Android, letting web applications execute fast, offline text identification natively via on-device models. While developers appreciate eliminating heavy third-party JavaScript libraries or cloud calls, cross-engine alignment remains fractured due to Mozilla&apos;s negative standards position and slow progress from WebKit.</p>]]></description>
+This allows web authors to specify a custom string (e.g., &quot;(more)&quot;) to indicate that text has been clipped. This provides more design flexibility and can be used to create more user-friendly and context-aware overflow indicators.</p><p><strong>Ecosystem Analysis:</strong> The CSS `text-overflow: &lt;string&gt;` feature allows developers to replace standard ellipses or hard clips with custom text indicators (such as &quot;(more)&quot; or &quot; →&quot;) for single-line inline text truncation. Firefox has supported custom strings since version 9 (2011), Chrome enabled support by default in version 157, and WebKit has merged implementation in recent Safari previews. This broad vendor adoption replaces complex JavaScript DOM-measuring hacks and pseudo-element overlays with clean, native CSS.</p>]]></description>
     </item>
     <item>
       <title>Disconnect WebSockets on BFCache entry — Chrome 157 Ecosystem Update</title>
@@ -259,15 +136,52 @@ This allows web authors to specify a custom string (e.g., &quot;(more)&quot;) to
 
 To revert to the previous behavior (preventing pages with active WebSockets from entering BFCache), we previously provided a [BackForwardCacheForWebSocketsAllowed](https://chromeenterprise.google/policies/#BackForwardCacheForWebSocketsAllowed) policy. Admins can set this policy to _Disabled_ , which will prevent breakage in legacy apps that lack WebSocket reconnection logic. This policy will be deprecated in Chrome 157. 
 
-For more information on BFCache, see [Test back/forward cache](https://developer.chrome.com/docs/devtools/application/back-forward-cache).</p><p><strong>Ecosystem Analysis:</strong> Disconnecting active WebSockets upon Back/Forward Cache (BFCache) entry represents a major optimization shift that permits real-time web applications to participate in instant back and forward navigation. Chromium&apos;s rollout aligns its implementation with WebKit&apos;s existing behavior and ongoing standardization efforts within a WHATWG HTML specification pull request. Engine consensus across browser vendors is strong, as this design mirrors established BFCache teardown patterns previously defined for WebTransport.</p>]]></description>
+For more information on BFCache, see [Test back/forward cache](https://developer.chrome.com/docs/devtools/application/back-forward-cache).</p><p><strong>Ecosystem Analysis:</strong> The web ecosystem is unifying around unblocking Back/Forward Cache (BFCache) eligibility for pages with active WebSockets by automatically closing open socket connections upon cache entry. Historically, active WebSockets forced browsers to discard cached pages, but standardizing automatic disconnection aligns WebSockets with WebTransport and enables instant back-and-forward navigation. With Chrome and Edge executing a phased rollout and deprecating legacy enterprise override policies by version 157, cross-browser consensus has reached full alignment.</p>]]></description>
     </item>
     <item>
-      <title>SpeechRecognitionResult Timestamps (WebSpeech API) — Chrome 159 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5811907077472256</link>
-      <guid isPermaLink="false">chromestatus-feature-5811907077472256</guid>
-      <pubDate>Mon, 23 Nov 2026 19:48:48 GMT</pubDate>
+      <title>WebTransport Datagram writable streams and prioritization — Chrome 159 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5183354944225280</link>
+      <guid isPermaLink="false">chromestatus-feature-5183354944225280</guid>
+      <pubDate>Mon, 23 Nov 2026 17:07:19 GMT</pubDate>
       <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>SpeechRecognitionResult Timestamps (WebSpeech API)</strong> (Chrome 159, Enabled by default)</p><p>The Web Speech API currently does not expose the acoustic timing bounds of recognized speech segments, making it difficult to associate transcribed text with media timelines or generate synchronized subtitle cues. We propose adding speechStartTime and speechEndTime (double, in seconds relative to stream start) attributes on the SpeechRecognitionResult interface.</p><p><strong>Ecosystem Analysis:</strong> The SpeechRecognitionResult Timestamps proposal for the Web Speech API addresses a long-standing developer pain point by adding acoustic boundary attributes to match media timelines. The feature is moving forward with positive multi-engine reception, notably landing in Chrome 159 and gaining supportive standards positioning from Mozilla.</p>]]></description>
+      <description><![CDATA[<p><strong>WebTransport Datagram writable streams and prioritization</strong> (Chrome 159, Enabled by default)</p><p>Adds the modern WebTransport Datagram sending API.
+
+WebTransportDatagramDuplexStream.createWritable() creates independent WebTransportDatagramsWritable streams. Each writable has mutable sendGroup and sendOrder attributes for expressing relative priority among queued WebTransport data in the same send group. Chromium currently applies this ordering among Datagram writables.
+
+The implementation also reports the negotiated maximum outgoing Datagram payload size and discards oversized writes as required by the WebTransport specification.</p><p><strong>Ecosystem Analysis:</strong> The WebTransport Datagram writable streams and prioritization feature modernizes unreliable data sending by replacing the legacy single shared writable stream with independent WebTransportDatagramsWritable instances. This allows applications to assign mutable sendGroup and sendOrder priority levels across queued datagrams while enforcing negotiated maximum payload sizes. Enabled by default in Chrome 159 and shipped in Firefox 160, this specification update directly addresses key Interop 2026 criteria for real-time web platform capabilities.</p>]]></description>
+    </item>
+    <item>
+      <title>Avoid caching module failures — Chrome 156 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5214647044145152</link>
+      <guid isPermaLink="false">chromestatus-feature-5214647044145152</guid>
+      <pubDate>Sat, 19 Sep 2026 09:49:45 GMT</pubDate>
+      <category>Enabled by default</category>
+      <description><![CDATA[<p><strong>Avoid caching module failures</strong> (Chrome 156, Enabled by default)</p><p>Currently web developers cannot retry failed module loads, as these failures are being cached (and retries just result in immediate failures).
+This change to the module loading behavior enables failed module loads to be manually retried (e.g. by calling `import()` again), solving real developer (and user) pain when it comes to using modules over unstable networks.</p><p><strong>Ecosystem Analysis:</strong> The &apos;Avoid caching module failures&apos; specification update—adopted in WHATWG HTML pull request #10327—revises the module map loading model so that network and HTTP fetch failures are no longer permanently cached. Enabled by default starting in Chrome 156 and backed by implementation commitments in WebKit and Gecko, the change eliminates a long-standing web platform flaw where dropped connections permanently broke module loading. Developers can now programmatically retry dynamic module requests without resorting to manual URL cache-busting hacks.</p>]]></description>
+    </item>
+    <item>
+      <title>WebTransport connection statistics — Chrome 160 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5120203192139776</link>
+      <guid isPermaLink="false">chromestatus-feature-5120203192139776</guid>
+      <pubDate>Mon, 16 Nov 2026 18:50:28 GMT</pubDate>
+      <category>Enabled by default</category>
+      <description><![CDATA[<p><strong>WebTransport connection statistics</strong> (Chrome 160, Enabled by default)</p><p>WebTransport.getStats() provides asynchronous statistics for an existing connection: round-trip time measurements when available, an estimated sending rate when available, and counts of expired, lost, and dropped datagrams. Statistics remain accessible after the connection closes. Chromium does not currently expose connection byte or packet totals.</p><p><strong>Ecosystem Analysis:</strong> WebTransport connection statistics (`WebTransport.getStats()`) provides developers with asynchronous diagnostics—such as round-trip time, estimated sending rate, and datagram loss or expiration counts—to monitor transport layer health. Enabled by default in Chrome 160 and backed by positive standards positions from Mozilla and WebKit, the API resolves a longstanding observability gap for low-latency web applications. Ecosystem alignment is strong, with W3C specification work addressing connection privacy and browser engines moving toward interoperable support.</p>]]></description>
+    </item>
+    <item>
+      <title>CSS pseudo-class for navigation source element — Chrome 156 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/6327898878377984</link>
+      <guid isPermaLink="false">chromestatus-feature-6327898878377984</guid>
+      <pubDate>Wed, 09 Sep 2026 10:47:20 GMT</pubDate>
+      <category>Enabled by default</category>
+      <description><![CDATA[<p><strong>CSS pseudo-class for navigation source element</strong> (Chrome 156, Enabled by default)</p><p>Selects the element that initiated the navigation, whether it&apos;s a link/button/form. The element stays selected throughout the navigation.</p><p><strong>Ecosystem Analysis:</strong> The `:navigation-source` CSS pseudo-class allows developers to select and style the specific DOM element—such as a link, button, or form submit—that initiated a page navigation while that navigation is active. Driven primarily by cross-document View Transitions, it simplifies contextual styling and view transition snapshot matching without requiring manual JavaScript state tracking. Chrome enabled the feature by default in Chrome 156, though ecosystem implementation remains in its early stages while other browser engines review the specification.</p>]]></description>
+    </item>
+    <item>
+      <title>MediaSession: Return Promise&lt;undefined&gt; from setMicrophoneActive() and setCameraActive() — Chrome 159 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5188639100370944</link>
+      <guid isPermaLink="false">chromestatus-feature-5188639100370944</guid>
+      <pubDate>Mon, 23 Nov 2026 17:53:49 GMT</pubDate>
+      <category>Enabled by default</category>
+      <description><![CDATA[<p><strong>MediaSession: Return Promise&lt;undefined&gt; from setMicrophoneActive() and setCameraActive()</strong> (Chrome 159, Enabled by default)</p><p>Updates navigator.mediaSession.setMicrophoneActive() and navigator.mediaSession.setCameraActive() to return a Promise&lt;undefined&gt; instead of undefined, matching the W3C Media Session specification. In a fully active document, the returned promise resolves with undefined; if the associated document is not fully active, it returns a promise rejected with an InvalidStateError DOMException.</p><p><strong>Ecosystem Analysis:</strong> The transition of `navigator.mediaSession.setMicrophoneActive()` and `navigator.mediaSession.setCameraActive()` from returning `void` to returning `Promise&lt;undefined&gt;` aligns Chromium with the W3C Media Session specification and Web Platform Tests. This change allows browsers to asynchronously handle capture-pause policies or hardware toggles, resolving with `undefined` in active documents or rejecting with an `InvalidStateError` DOMException if the document is not fully active. The ecosystem views this as a low-risk spec-alignment fix that improves error semantics for video conferencing applications.</p>]]></description>
     </item>
     <item>
       <title>CSS random() function — Chrome 156 Ecosystem Update</title>
@@ -285,65 +199,41 @@ For example, web authors can use random() to scatter elements randomly within th
   left: random(0%, 100%);
 }
 
-This feature also includes caching controls. By default, each random() function resolves to a new, distinct value. Web authors can override this default by passing a &lt;random-key&gt; value as the function&apos;s first argument to control how random values are shared across properties and elements.</p><p><strong>Ecosystem Analysis:</strong> The CSS `random()` function (CSS Values and Units Module Level 5) is achieving rapid multi-engine adoption, having shipped in Safari and Chrome 156, with Firefox 161 completing near-universal engine availability. Front-end developers widely celebrate native generative randomness as an elegant replacement for heavy JavaScript scripts and static, compile-time preprocessor loops. Backed by solid CSS Working Group consensus and built-in caching control options, the feature establishes declarative presentational randomness directly in the browser styling layer.</p>]]></description>
+This feature also includes caching controls. By default, each random() function resolves to a new, distinct value. Web authors can override this default by passing a &lt;random-key&gt; value as the function&apos;s first argument to control how random values are shared across properties and elements.</p><p><strong>Ecosystem Analysis:</strong> The CSS random() function from the CSS Values and Units Module Level 5 brings native numeric randomness directly into stylesheets, eliminating the need for JavaScript Math.random() inline style mutations or preprocessor build scripts. Following WebKit&apos;s early implementation, Chrome 156 enabled the feature by default, with Firefox 161 completing cross-browser availability across major engines. Browser vendors have reached full consensus on the syntax, per-element default scoping, and key-based caching controls.</p>]]></description>
     </item>
     <item>
-      <title>HTML-in-canvas — Chrome 157 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5172548013916160</link>
-      <guid isPermaLink="false">chromestatus-feature-5172548013916160</guid>
-      <pubDate>Fri, 30 Oct 2026 10:06:16 GMT</pubDate>
+      <title>HTML install element — Chrome 158 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5152834368700416</link>
+      <guid isPermaLink="false">chromestatus-feature-5152834368700416</guid>
+      <pubDate>Wed, 04 Nov 2026 18:29:44 GMT</pubDate>
       <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>HTML-in-canvas</strong> (Chrome 157, Enabled by default)</p><p>HTML-in-canvas enables customizing the rendering of html using canvas with new primitives to manage canvas layout, drawing capabilities, rendering events for DOM-to-canvas synchronization, and geometry update capabilities for canvas-to-DOM synchronization.</p><p><strong>Ecosystem Analysis:</strong> The HTML-in-Canvas feature has reached Chrome 157 with default enablement, aiming to bridge the gap between high-performance WebGL/WebGPU rendering and native DOM features like accessibility and text selection. While it has sparked creative community demos such as 3D bar chart races and furniture configurators, it currently exhibits limited cross-browser availability with a baseline status of limited availability.</p>]]></description>
-    </item>
-    <item>
-      <title>Compression dictionary transport Updates — Chrome 156 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/4895435813683200</link>
-      <guid isPermaLink="false">chromestatus-feature-4895435813683200</guid>
-      <pubDate>Fri, 16 Oct 2026 12:59:19 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>Compression dictionary transport Updates</strong> (Chrome 156, Enabled by default)</p><p>When fetching rel=compression-dictionary links:
+      <description><![CDATA[<p><strong>HTML install element</strong> (Chrome 158, Enabled by default)</p><p>Chrome can now trigger a request for the browser to install a web app, given a manifest URL and optional manifest ID. The `&lt;install&gt;` element enables cross-origin web app installation without JavaScript and provides a better developer experience than handling `beforeinstallprompt` events. The element is launching in parallel with [Web Install API](https://chromeenterprise.google/resources/release-notes/?ver=158&amp;featId=5183481574850560), specifically the `navigator.install()` method, the imperative entry point to the same installation capability. 
 
-- Use &quot;compression-dictionary&quot; as request destination.
-- Properly set request&apos;s mode, credentials, referrer and referrerpolicy.
-- Take into account crossorigin and referrer attributes form &lt;link rel=&quot;compression-dictionary&quot;&gt;.</p><p><strong>Ecosystem Analysis:</strong> Compression Dictionary Transport updates in Chrome 156 refine the fetching behavior of declarative dictionary links, following multi-stakeholder standard improvements led alongside Mozilla and Igalia. With Firefox recently implementing support and multi-browser consensus solidifying, the feature has transitioned from its initial Chrome 130 rollout into a broadly aligned web optimization tool.</p>]]></description>
+Admins can control this feature in either of two ways:
+1. With enterprise policy, [WebAppInstallByUserEnabled](https://chromeenterprise.google/policies/#WebAppInstallByUserEnabled), admins can disable user web app installs in general, including installs initiated via `navigator.install()` and &lt;install&gt;.  
+2. With permissions policy, [web-app-installation](https://www.w3.org/TR/permissions-policy/), admins can allow or disallow use of this feature on origins that the enterprise controls (for example, internal sites or iframes).</p><p><strong>Ecosystem Analysis:</strong> The HTML `&lt;install&gt;` element and accompanying Web Install API (`navigator.install()`), co-developed by Google Chrome and Microsoft Edge, launched enabled by default in Chrome 158 to offer a browser-managed, declarative trigger for web app installation across same-origin and cross-origin manifests. While Chromium engines position it to streamline web app distribution and simplify enterprise app hubs without relying on `beforeinstallprompt` JavaScript ceremonies, cross-browser interoperability remains non-existent [7d19f1547058eb94]. WebKit formally opposes the specification, while Gecko has not signaled support, keeping the feature confined to Chromium platforms.</p>]]></description>
     </item>
     <item>
-      <title>Prerendering cross-origin iframes — Chrome 159 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5112398709129216</link>
-      <guid isPermaLink="false">chromestatus-feature-5112398709129216</guid>
-      <pubDate>Wed, 04 Nov 2026 04:12:00 GMT</pubDate>
+      <title>CSS text-decoration-inset — Chrome 157 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5178263526834176</link>
+      <guid isPermaLink="false">chromestatus-feature-5178263526834176</guid>
+      <pubDate>Thu, 15 Oct 2026 23:03:53 GMT</pubDate>
       <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>Prerendering cross-origin iframes</strong> (Chrome 159, Enabled by default)</p><p>Prerenders cross-origin iframes with an opt-in response header.  
+      <description><![CDATA[<p><strong>CSS text-decoration-inset</strong> (Chrome 157, Enabled by default)</p><p>CSS text-decoration-inset controls how far underlines, overlines, and line-through decorations are inset from or extended beyond text run edges. It supports auto, length, and percentage values, including one-value and two-value syntax for setting the start and end offsets. This lets developers adjust decoration spacing and create reveal effects with native text decorations instead of background gradients or additional elements.
 
-Browsers will now prerender all cross-origin frames if the top-level frame&apos;s HTTP response includes the Supports-Loading-Mode: prerender-cross-origin-frames.</p><p><strong>Ecosystem Analysis:</strong> Prerendering cross-origin iframes extends the Speculation Rules API by allowing top-level prerendered pages to explicitly opt in—via the HTTP &apos;Supports-Loading-Mode: prerender-cross-origin-frames&apos; header—to load critical embedded frames prior to user activation. Enabled by default in Chrome 159, this mechanism solves performance bottlenecks for iframe-heavy application architectures like payment checkouts and embedded widgets without sacrificing default privacy protections against unrequested third-party tracking. However, broader cross-browser adoption remains limited, with non-Chromium engines taking a cautious approach to the larger speculation rules ecosystem.</p>]]></description>
-    </item>
-    <item>
-      <title>OfflineAudioContext incremental rendering — Chrome 158 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5109900936085504</link>
-      <guid isPermaLink="false">chromestatus-feature-5109900936085504</guid>
-      <pubDate>Wed, 21 Oct 2026 17:49:02 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>OfflineAudioContext incremental rendering</strong> (Chrome 158, Enabled by default)</p><p>This feature adds an incremental rendering mechanism to OfflineAudioContext so that the audio graph data can be incrementally processed rather than allocating the whole audio buffer up front. By incrementally delivering the data using data chunks, there is no need to have high memory requirements for the user&apos;s machine when processing high amounts of data.</p><p><strong>Ecosystem Analysis:</strong> OfflineAudioContext incremental rendering addresses a long-standing Web Audio API memory constraint by allowing audio graphs to be rendered frame-by-frame in configurable chunk sizes rather than pre-allocating large output buffers upfront. Driven by collaboration between Microsoft and Google engineers, the feature shipped in Chromium 158, enabling web-based video and audio workstations to process multi-hour audio projects without triggering out-of-memory tab crashes. While non-Chromium engines have signaled strong official support for the specification update, full cross-browser interoperability is still pending.</p>]]></description>
-    </item>
-    <item>
-      <title>WebTransport headers and responseHeaders — Chrome 156 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5194104408506368</link>
-      <guid isPermaLink="false">chromestatus-feature-5194104408506368</guid>
-      <pubDate>Wed, 23 Sep 2026 02:02:01 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>WebTransport headers and responseHeaders</strong> (Chrome 156, Enabled by default)</p><p>Adds support for passing custom HTTP request headers via WebTransportOptions and inspecting server response headers through the WebTransport instance. This allows web applications to supply metadata, authentication tokens, and custom parameters during the initial CONNECT handshake and access server-provided headers once the connection is established.</p><p><strong>Ecosystem Analysis:</strong> The WebTransport headers and responseHeaders feature addresses a major operational bottleneck by enabling clean authentication metadata and capability negotiation during the initial CONNECT handshake. Developers have widely welcomed it as a secure replacement for passing credentials via URL query parameters, aligning WebTransport&apos;s setup mechanism closer to standard `fetch` workflows.</p>]]></description>
-    </item>
-    <item>
-      <title>Scroll snap for single-axis scroll containers — Chrome 159 Ecosystem Update</title>
-      <link>https://chromestatus.com/feature/5086608215900160</link>
-      <guid isPermaLink="false">chromestatus-feature-5086608215900160</guid>
-      <pubDate>Mon, 02 Nov 2026 16:49:08 GMT</pubDate>
-      <category>Enabled by default</category>
-      <description><![CDATA[<p><strong>Scroll snap for single-axis scroll containers</strong> (Chrome 159, Enabled by default)</p><p>This feature lets a single-axis scroll container (for example, one with overflow: auto clip) handle scroll snap area propagation and alignment separately for each axis.
 
-Single-axis scroll containers are now supported (https://chromestatus.com/feature/5067363861004288). Without this feature, such a container captures a snap area on both axes, even the axis it can&apos;t scroll. The snap area then can&apos;t align on that axis.
+sampler: https://static.januschka.com/i-468928416/?asddsaasd
+MDN: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-decoration-inset
 
-With this feature, if a snap area sets alignment on both axes, the single-axis container handles only the axis it scrolls. The other axis goes up to the nearest ancestor scroll container that scrolls in that direction.</p><p><strong>Ecosystem Analysis:</strong> Scroll snap for single-axis scroll containers refines CSS scroll snap so single-axis scrollers (e.g., overflow: auto clip) handle alignment only along their active scrolling dimension, allowing the clipped axis to propagate to ancestor containers. Shipping enabled by default in Chrome 159, this update aligns scroll snapping with per-axis sticky positioning behavior. While core CSS scroll snap is widely available across browsers, this single-axis snap propagation enhancement is currently led by Chromium while standards positions remain under open discussion in Gecko and WebKit.</p>]]></description>
+CL: https://chromium-review.googlesource.com/c/chromium/src/+/7748204</p><p><strong>Ecosystem Analysis:</strong> CSS text-decoration-inset (from CSS Text Decoration Module Level 4) provides native, fine-grained control over trimming or extending the start and end bounds of underlines, overlines, and line-throughs. With Chromium enabling full support by default in Chrome 157 and active implementation efforts maturing in both Gecko and WebKit, the feature is swiftly establishing cross-engine consensus. It eliminates complex pseudo-element and background gradient workarounds while maintaining line-wrapping integrity, native typography metrics, and ink-skipping accessibility.</p>]]></description>
+    </item>
+    <item>
+      <title>SpeechRecognitionResult Timestamps (WebSpeech API) — Chrome 159 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5811907077472256</link>
+      <guid isPermaLink="false">chromestatus-feature-5811907077472256</guid>
+      <pubDate>Mon, 23 Nov 2026 19:48:48 GMT</pubDate>
+      <category>Enabled by default</category>
+      <description><![CDATA[<p><strong>SpeechRecognitionResult Timestamps (WebSpeech API)</strong> (Chrome 159, Enabled by default)</p><p>The Web Speech API currently does not expose the acoustic timing bounds of recognized speech segments, making it difficult to associate transcribed text with media timelines or generate synchronized subtitle cues. We propose adding speechStartTime and speechEndTime (double, in seconds relative to stream start) attributes on the SpeechRecognitionResult interface.</p><p><strong>Ecosystem Analysis:</strong> The SpeechRecognitionResult Timestamps feature extends the Web Speech API by introducing speechStartTime and speechEndTime attributes to accurately align transcribed text with source audio streams. Chrome has enabled this feature by default starting in version 159 following developer trials, while Mozilla has confirmed implementation plans for Gecko. This addition directly resolves long-standing limitations in building native interactive transcripts, frame-accurate VTTCue subtitles, and live WebRTC caption synchronization.</p>]]></description>
     </item>
     <item>
       <title>Deprecate and stop firing events during subframe removal — Chrome 156 Ecosystem Update</title>
@@ -351,7 +241,129 @@ With this feature, if a snap area sets alignment on both axes, the single-axis c
       <guid isPermaLink="false">chromestatus-feature-5754395122860032</guid>
       <pubDate>Wed, 18 Nov 2026 16:26:53 GMT</pubDate>
       <category>In developer trial (Behind a flag)</category>
-      <description><![CDATA[<p><strong>Deprecate and stop firing events during subframe removal</strong> (Chrome 156, In developer trial (Behind a flag))</p><p>Stop synchronously firing pagehide, visibilitychange, and unload events when a subframe that has script access to an ancestor frame&apos;s DOM is removed from the DOM. Per the HTML Standard, destroying a child navigable on DOM removal does not fire these events, and firing them synchronously enables ancestor DOM re-entrancy during node removal.</p><p><strong>Ecosystem Analysis:</strong> Chromium is running a deprecation trial in Chrome 156 to stop synchronously firing pagehide, visibilitychange, and unload events when script-accessible subframes are removed from the DOM. This aligns engine behavior with the WHATWG HTML standard and resolves long-standing re-entrancy and architecture bugs caused by synchronous modification during node removal.</p>]]></description>
+      <description><![CDATA[<p><strong>Deprecate and stop firing events during subframe removal</strong> (Chrome 156, In developer trial (Behind a flag))</p><p>Stop synchronously firing pagehide, visibilitychange, and unload events when a subframe that has script access to an ancestor frame&apos;s DOM is removed from the DOM. Per the HTML Standard, destroying a child navigable on DOM removal does not fire these events, and firing them synchronously enables ancestor DOM re-entrancy during node removal.</p><p><strong>Ecosystem Analysis:</strong> Chromium is actively aligning with the WHATWG HTML Standard by deprecating synchronous `pagehide`, `visibilitychange`, and `unload` events when subframes are detached from the DOM, guarded behind the `OmitSubframeDetachmentEventsOnRemoval` feature flag. This shift addresses long-standing platform brittleness and DOM re-entrancy vulnerabilities during node removal, with Chrome compatibility studies showing negligible user-facing impact. Formal cross-browser consensus is currently pending while Chromium gathers empirical web-compat telemetry from developer trials.</p>]]></description>
+    </item>
+    <item>
+      <title>AccentColor &amp; AccentColorText follows accent-color value — Chrome 159 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/6207138742534144</link>
+      <guid isPermaLink="false">chromestatus-feature-6207138742534144</guid>
+      <pubDate>Mon, 16 Nov 2026 17:45:05 GMT</pubDate>
+      <category>Enabled by default</category>
+      <description><![CDATA[<p><strong>AccentColor &amp; AccentColorText follows accent-color value</strong> (Chrome 159, Enabled by default)</p><p>`AccentColor` and `AccentColorText` reflect the element&apos;s effective `accent-color` value instead of only platform-provided system accent colors.
+
+This allows CSS to reference the same colors used by `accent-color` styling, making it easier to keep custom styling consistent with form controls and other accented UI. It aligns Chromium&apos;s behavior with the CSS Color Module Level 4 specification.</p><p><strong>Ecosystem Analysis:</strong> The alignment of `AccentColor` and `AccentColorText` keywords with the computed `accent-color` property resolves a longstanding usability limitation in the CSS Color Module Level 4 specification. Previously restricted by fingerprinting protections to static browser or OS fallbacks, these system keywords can now dynamically reflect author-defined accent colors. Strong CSS Working Group consensus and active engine implementations make this a significant win for cross-component web theming.</p>]]></description>
+    </item>
+    <item>
+      <title>Regular Expression Buffer Boundaries — Chrome 160 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5187917373898752</link>
+      <guid isPermaLink="false">chromestatus-feature-5187917373898752</guid>
+      <pubDate>Wed, 18 Nov 2026 15:36:43 GMT</pubDate>
+      <category>Enabled by default</category>
+      <description><![CDATA[<p><strong>Regular Expression Buffer Boundaries</strong> (Chrome 160, Enabled by default)</p><p>A TC39 proposal introducing `\A`, `\z` and `\Z` character escapes to Unicode-mode regular expressions as synonyms for `(?-m:^)`, `(?-m:$)` and `(?=(?:\r\n|\n|\r|\u2028|\u2029)?(?-m:$))`, respectively.</p><p><strong>Ecosystem Analysis:</strong> The TC39 Stage 3 Regular Expression Buffer Boundaries proposal introduces `\A`, `\z`, and `\Z` character escapes into Unicode-mode regular expressions, providing clean syntax to match absolute buffer boundaries regardless of the multiline (`m`) flag. Chromium and Firefox (Gecko/SpiderMonkey) are actively shipping or trailing experimental support in modern releases, while WebKit/Safari has not yet published an official position. The feature brings JavaScript regex functionality into parity with long-standing defaults in Python, Ruby, and .NET.</p>]]></description>
+    </item>
+    <item>
+      <title>Web haptics JavaScript API — Chrome 156 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5167864517623808</link>
+      <guid isPermaLink="false">chromestatus-feature-5167864517623808</guid>
+      <pubDate>Mon, 02 Nov 2026 13:17:36 GMT</pubDate>
+      <category>In developer trial (Behind a flag)</category>
+      <description><![CDATA[<p><strong>Web haptics JavaScript API</strong> (Chrome 156, In developer trial (Behind a flag))</p><p>Provides a JavaScript API for triggering semantic haptic feedback, such as hints, ticks, alignment confirmations, and boundary signals. User agents translate these semantic effects into platform-appropriate haptic feedback based on the available hardware and operating system.</p><p><strong>Ecosystem Analysis:</strong> The Web Haptics JavaScript API (featuring methods like navigator.playHaptics()) is currently available for developer trial behind experimental flags starting in Chrome and Edge 156, championed by Microsoft and Google within the WICG. The API replaces raw, pattern-based vibration calls with high-level semantic intents—such as ticks, boundary signals, and alignment snaps—that map directly to native operating system haptic hardware. Engine consensus is currently limited to Chromium, as neither WebKit nor Gecko has committed to implementation signals.</p>]]></description>
+    </item>
+    <item>
+      <title>Renewed HTML insertion&amp;streaming methods — Chrome 157 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5054329641893888</link>
+      <guid isPermaLink="false">chromestatus-feature-5054329641893888</guid>
+      <pubDate>Mon, 19 Oct 2026 09:02:56 GMT</pubDate>
+      <category>Enabled by default</category>
+      <description><![CDATA[<p><strong>Renewed HTML insertion&amp;streaming methods</strong> (Chrome 157, Enabled by default)</p><p>Expose multiple HTML setting methods that provide a coherent story for dynamically inserting markup into an existing document.
+
+- Positional methods (before/after/append/prepend/replaceWith) that take HTML as argument, effectively replacing insertAdjacentHTML.
+- Streaming methods (stream{Append}HTML{Unsafe}) which return a WritableStream, receiving text as input and parsing HMHL.
+- Passing {runScripts} as part of SetHTMLUnsafeOptions, mimicking createContextualFragment behavior.
+- Supporting createParserOptions in trusted types, allowing trusted types to override scripting mode and sanitizer.</p><p><strong>Ecosystem Analysis:</strong> The Renewed HTML Insertion &amp; Streaming Methods feature—part of the broader Declarative Partial Updates initiative—consolidates dynamic markup manipulation into a single, orthogonal suite of static and streaming DOM APIs (including `appendHTML`, `beforeHTML`, `streamAppendHTML`, and unsafe/sanitized variants). By replacing legacy, disjointed mechanisms like `insertAdjacentHTML` and `innerHTML` with native WritableStreams, explicit script execution options, and Trusted Types support, it streamlines client-side DOM updating. While shipped and enabled by default in Chrome 157, the feature is progressing through the WHATWG HTML specification process with strong cross-vendor backing.</p>]]></description>
+    </item>
+    <item>
+      <title>Overscroll Areas — Chrome 157 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5261280285949952</link>
+      <guid isPermaLink="false">chromestatus-feature-5261280285949952</guid>
+      <pubDate>Wed, 14 Oct 2026 08:02:52 GMT</pubDate>
+      <category>Origin trial</category>
+      <description><![CDATA[<p><strong>Overscroll Areas</strong> (Chrome 157, Origin trial)</p><p>This feature adds a set of primitives to allow elements to anchor to overscroll areas of other elements. It further allows these elements to be revealed with swipe gestures, similar to scrollers.</p><p><strong>Ecosystem Analysis:</strong> Overscroll Areas is an emerging specification incubated within Open UI and the W3C CSS Working Group that introduces declarative primitives (`overscrollcontainer` and `overscrollarea`) for building swipe-revealed UI like side drawers and bottom sheets. Currently led by Chromium engineers with an Origin Trial slated for Chrome 157, the feature offloads gesture momentum and animations directly to the browser compositor thread. However, cross-browser standard alignment remains in its infancy as neither Gecko nor WebKit have established formal positions.</p>]]></description>
+    </item>
+    <item>
+      <title>Local network access restrictions — Chrome 156 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5152728072060928</link>
+      <guid isPermaLink="false">chromestatus-feature-5152728072060928</guid>
+      <pubDate>Wed, 15 Jul 2026 12:31:13 GMT</pubDate>
+      <category>Stepped rollout</category>
+      <description><![CDATA[<p><strong>Local network access restrictions</strong> (Chrome 156, Stepped rollout)</p><p>Chrome 142 restricted the ability to make requests to the user&apos;s local network, gated behind a permission prompt. A local network request is any request from a public website to a local IP address or loopback, or from a local website (for example, intranet) to loopback. 
+
+Gating the ability for websites to perform these requests behind a permission mitigates the risk of cross-site request forgery attacks against local network devices such as routers, and reduces the ability of sites to use these requests to fingerprint the user&apos;s local network.
+
+This permission is restricted to secure contexts. If granted, the permissions additionally relax mixed content blocking for local network requests (since many local devices are not able to obtain publicly trusted TLS certificates for various reasons).
+
+This work supersedes a prior effort called [Private Network Access](https://chromestatus.com/feature/5737414355058688), which used preflight requests to have local devices opt in. For more information on this feature, see [Adapting your website for new Local Network Access restrictions in Chrome](https://docs.google.com/document/d/1QQkqehw8umtAgz5z0um7THx-aoU251p705FbIQjDuGs/edit?usp=sharing).
+
+Chrome 145 introduced more granular permissions for websites requesting access to a user&apos;s local network. The previous single `local-network-access permission` is being split into two distinct permissions:
+
+* `local-network`: Grants access to IP addresses in the local network space (for example, intranets, internal devices).
+* `loopback-network`: Grants access to loopback IP addresses (for example, `localhost`, `127.0.0.1`).
+
+The old `local-network` permission will remain as an alias, ensuring existing configurations and permissions policies continue to function as expected. 
+
+This change provides both users and Admins with more precise control over how websites interact with internal network resources. Current enterprise policies managing local network access will not be affected by this change.
+
+Chrome 146 introduces two new enterprise policies for managing local network access restrictions:  [LocalNetworkAccessIpAddressSpaceOverrides](https://chromeenterprise.google/policies/#LocalNetworkAccessIpAddressSpaceOverrides) and  [LocalNetworkAccessPermissionsPolicyDefaultEnabled](https://chromeenterprise.google/policies/#LocalNetworkAccessPermissionsPolicyDefaultEnabled). These policies can be set using [custom configurations](https://support.google.com/chrome/a/answer/14749672).
+
+Chrome 147 expands Local Network Access restrictions to include WebSocket and WebTransport connections.
+
+In Chrome 156, the [LocalNetworkAccessRestrictionsTemporaryOptOut](https://chromeenterprise.google/policies/#LocalNetworkAccessRestrictionsTemporaryOptOut) policy will be removed.</p><p><strong>Ecosystem Analysis:</strong> Local Network Access (LNA) restrictions supersede the earlier Private Network Access preflight proposal by requiring HTTPS secure contexts and explicit user permission prompts before public websites can reach local or loopback address spaces. Chromium is actively deploying this security posture through granular permissions (`local-network` and `loopback-network`), while Mozilla Gecko and Apple WebKit express broad consensus on the core security objectives.</p>]]></description>
+    </item>
+    <item>
+      <title>IndexedDB: SQLite backend — Chrome 156 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5161589557821440</link>
+      <guid isPermaLink="false">chromestatus-feature-5161589557821440</guid>
+      <pubDate>Mon, 17 Aug 2026 10:14:13 GMT</pubDate>
+      <category>Enabled by default</category>
+      <description><![CDATA[<p><strong>IndexedDB: SQLite backend</strong> (Chrome 156, Enabled by default)</p><p>Chromium&apos;s IndexedDB implementation is rewritten on top of SQLite, to replace the previous implementation that uses a hybrid of LevelDB and flat files. There is no change to the Web API.
+
+This is expected to improve reliability and, to a lesser extent, performance.
+
+For now this is applied to *new data stores*. This is step 2 of a multi-phase rollout. See https://chromestatus.com/feature/5126896685809664 which tracks step 1, the rollout for in-memory i.e. incognito contexts. Step 3 will consist of migrating existing data from LevelDB stores to SQLite stores.
+
+In this step, the first time a user visits a site, or after clearing site data, new IDB data will be stored in a backend that makes use of SQLite, but existing data stored in LevelDB is unimpacted.
+
+See Documentation link below for a list of differences to be aware of.</p><p><strong>Ecosystem Analysis:</strong> Chromium&apos;s internal rewrite of IndexedDB onto a SQLite backend replaces its legacy LevelDB and flat-file architecture to eliminate long-standing reliability and data corruption issues in offline-first web applications. The web-visible IndexedDB JavaScript API remains entirely unchanged while bringing internal behavior into alignment with Firefox and Safari. Chrome 156 enables SQLite by default for newly created data stores, leaving existing LevelDB stores untouched until a future migration phase.</p>]]></description>
+    </item>
+    <item>
+      <title>CORS enforcement for Background Fetch — Chrome 157 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/6210300985606144</link>
+      <guid isPermaLink="false">chromestatus-feature-6210300985606144</guid>
+      <pubDate>Wed, 21 Oct 2026 10:45:08 GMT</pubDate>
+      <category>Enabled by default</category>
+      <description><![CDATA[<p><strong>CORS enforcement for Background Fetch</strong> (Chrome 157, Enabled by default)</p><p>Starting in Chrome 157, the Background Fetch API now enforces Cross-Origin Resource Sharing (CORS). 
+This update aligns Chromium&apos;s implementation with the intent of the [Background Fetch spec](https://wicg.github.io/background-fetch/). This ensures that Background Fetch requests are subject to the same security policies as regular Fetch requests, such as Local Network Access checks. 
+
+This update prevents sites from bypassing CORS (and other security policy checks) by using Background Fetch instead of regular [Fetch](https://fetch.spec.whatwg.org/).</p><p><strong>Ecosystem Analysis:</strong> The Background Fetch API remains a Chromium-exclusive feature, with Chrome 157 enforcing strict Cross-Origin Resource Sharing (CORS) and Local Network Access (LNA) checks to eliminate security policy bypasses. This update aligns Chromium&apos;s implementation with the WICG specification, ensuring background downloads adhere to the same security boundaries as standard Fetch requests. While Safari/WebKit and Firefox/Gecko show no posture toward adopting Background Fetch, this update standardizes request security across Chromium engines.</p>]]></description>
+    </item>
+    <item>
+      <title>Expose ProgressEvent in service workers — Chrome 157 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5069584943153152</link>
+      <guid isPermaLink="false">chromestatus-feature-5069584943153152</guid>
+      <pubDate>Sun, 15 Nov 2026 12:31:58 GMT</pubDate>
+      <category>Enabled by default</category>
+      <description><![CDATA[<p><strong>Expose ProgressEvent in service workers</strong> (Chrome 157, Enabled by default)</p><p>ProgressEvent is available in service workers, allowing developers to construct progress events with lengthComputable, loaded, and total attributes.
+This aligns service workers with other worker contexts and the XMLHttpRequest Standard.</p><p><strong>Ecosystem Analysis:</strong> Exposing `ProgressEvent` in `ServiceWorkerGlobalScope` resolves a Web IDL discrepancy across worker contexts, aligning Chromium in Chrome 157 with the WHATWG XMLHttpRequest specification. The update allows developers to construct `ProgressEvent` objects with `lengthComputable`, `loaded`, and `total` properties inside service workers without introducing `XMLHttpRequest` or automatic fetch progress events. This change completes global scope consistency so utility code can be shared seamlessly across window and worker contexts.</p>]]></description>
+    </item>
+    <item>
+      <title>Enhanced Canvas TextMetrics — Chrome 160 Ecosystem Update</title>
+      <link>https://chromestatus.com/feature/5075532483657728</link>
+      <guid isPermaLink="false">chromestatus-feature-5075532483657728</guid>
+      <pubDate>Mon, 23 Nov 2026 19:00:10 GMT</pubDate>
+      <category>Enabled by default</category>
+      <description><![CDATA[<p><strong>Enhanced Canvas TextMetrics</strong> (Chrome 160, Enabled by default)</p><p>Expand the Canvas 2D text API to support text shaping inspection, selection rectangles, bounding box queries, and glyph run/cluster rendering.
+
+This new functionality should enable complex text editing applications with accurate selection, caret positioning, and hit testing.  Additionally, cluster-based rendering facilitates sophisticated text effects such as independent character animations and styling.</p><p><strong>Ecosystem Analysis:</strong> Enhanced Canvas TextMetrics expands Canvas 2D text APIs with granular text shaping inspection, selection bounding boxes, and glyph cluster operations, targeting shipping in Chrome 160 following extensive origin trials. Spearheaded by Google and Igalia, the proposal eliminates reliance on heavy WebAssembly text-shaping libraries and offscreen DOM measurement workarounds. Platform enthusiasm is strong, though complete cross-browser consensus across WebKit and Gecko remains in active discussion.</p>]]></description>
     </item>
   </channel>
 </rss>

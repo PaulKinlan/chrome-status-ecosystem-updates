@@ -1,6 +1,6 @@
 # WebTransport Datagram readable stream type
 
-> **Report Week:** 2026-W49 | **Milestone:** Chrome 159 | **Category:** Enabled by default
+> **Report Week:** 2026-W50 | **Milestone:** Chrome 159 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ WebTransport Datagrams are discrete messages rather than an undifferentiated byt
 
 ## Ecosystem Status
 
-- **Momentum:** High (+150 points since 2026-10-26; footprint 290 points)
+- **Momentum:** Emerging (+40 points since 2026-11-09; footprint 240 points)
 - **Standards Alignment:** Multi-Engine Consensus
-- **Sentiment:** Cautiously Optimistic
-- **Executive Take:** The \`datagramsReadableType\` constructor option refines WebTransport by defaulting incoming datagram streams to non-byte \`ReadableStream\`s, thereby preserving discrete message boundaries and zero-length payloads by default. Applications requiring custom memory buffer management can explicitly opt into BYOB readers using \`datagramsReadableType: "bytes"\`. Browser engines have aligned around this specification change, with Chromium enabling it by default in release 159 alongside implementations progressing in WebKit and Gecko.
+- **Sentiment:** Positive
+- **Executive Take:** The \`datagramsReadableType\` constructor option standardizes stream configuration for WebTransport datagrams, making a standard \`ReadableStream\` the default while requiring an explicit \`"bytes"\` setting for Bring Your Own Buffer (BYOB) byte streams. This default protects packet boundary integrity and empty datagrams for standard readers, while still giving high-performance applications allocation control. Browser consensus is firmly unified, with Chromium, Gecko, and WebKit standardizing the API syntax across modern releases.
 
 ### Recommendations
-- Actionable Advice: Development teams utilizing WebTransport with BYOB readers (\`getReader({ mode: "byob" })\`) must immediately add \`datagramsReadableType: "bytes"\` to their \`WebTransport\` constructor calls to avoid runtime errors. Teams using standard readers should audit their message-parsing logic to take advantage of preserved datagram boundaries without requiring extra code changes.
+- Actionable Advice: Teams currently using BYOB readers with WebTransport datagrams must update their \`WebTransport\` constructor calls to explicitly specify \`datagramsReadableType: "bytes"\` to prevent runtime \`TypeError\` errors in updated engines. For default datagram readers, standard message-oriented reading remains fully backward-compatible.
 - Shipping enabled by default in Chrome 159. Developers can begin adopting in production with progressive feature detection.
 - Strong multi-vendor alignment across Chromium, Gecko, and WebKit indicating high likelihood of eventual web baseline.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
@@ -27,21 +27,19 @@ WebTransport Datagrams are discrete messages rather than an undifferentiated byt
 
 *group-level data: web-features [`webtransport`](https://webstatus.dev/features/webtransport), shared with 18 other ChromeStatus features*
 
-- Share of tests passing in the web-features group `webtransport` on [wpt.fyi](https://wpt.fyi/results?q=feature:webtransport) (via webstatus.dev) — stable: Chrome 56.4% · Edge 56.4% · Firefox 75.2% · Safari 39.6%; experimental: Chrome 83.2% · Edge 83.2% · Firefox 83.2% · Safari 69.8%
-- **Chrome usage:** 0.00029% of page loads ([use counter](https://chromestatus.com/metrics/webfeature/timeline/popularity/80))
+- Share of tests passing in the web-features group `webtransport` on [wpt.fyi](https://wpt.fyi/results?q=feature:webtransport) (via webstatus.dev) — stable: Chrome 52.3% · Edge 52.3% · Firefox 75.8% · Safari 38.6%; experimental: Chrome 83.7% · Edge 83% · Firefox 83.7% · Safari 68%
+- **Chrome usage:** 0.00039% of page loads ([use counter](https://chromestatus.com/metrics/webfeature/timeline/popularity/80))
 - **Mozilla:** positive ([standards position](https://github.com/mozilla/standards-positions/issues/167))
 - **WebKit:** support ([standards position](https://github.com/WebKit/standards-positions/issues/18))
 
 ## 📰 Ecosystem Blogs & Articles
 
 - [chromestatus.com](https://chromestatus.com/feature/5148774971342848?gate=6221308500246528) *(chromestatus.com)*
-  > The \*\*WebTransport Datagram readable stream type\*\* update introduces the \`datagramsReadableType\` option to the \`WebTransportOptions\` dictionary Because datagrams are discrete messages rather than continuous byte streams, the default stream preserves ...
-- [chromestatus.com](https://chromestatus.com/feature/5148774971342848/activity) *(chromestatus.com)*
-  > \*\*Developer Breaking Change Alert:\*\* Codebases that previously attempted to open a BYOB reader (\`getReader({ mode: "byob" })\`) without explicitly configuring the transport constructor will now throw a \`TypeError\` Developers migrating existing WebTran...
-- [appspot.com](https://cr-status.appspot.com/feature/5148774971342848) *(cr-status.appspot.com)*
-  > \*\*Firefox:\*\* Positive stance; resolving reader updates via Bug 2007755 \*\*WebKit (Safari):\*\* Implemented in the main branch codebase
+  > The \*\*\`WebTransportOptions.datagramsReadableType\`\*\* constructor option allows web developers to explicitly specify the type of \`ReadableStream\` used for incoming WebTransport datagrams \*\*Default Behavior (\`datagramsReadableType: "default"\`)\*\*: Incomi...
 - [google.com](https://groups.google.com/a/chromium.org/d/msgid/blink-dev/6aa86417.edf999b6.71d4e.0a07.GAE%40google.com) *(groups.google.com)*
-  > \*\*WebKit (Safari):\*\* Implemented in the main branch codebase
+  > \*\*Resource\*\*: \*Chrome Platform Status\* & \*Blink Intent to Prototype/Ship\* \*\*Rationale\*\*: WebTransport datagrams are discrete messages rather than raw byte sequences
+- [chromestatus.com](https://chromestatus.com/feature/5148774971342848/activity) *(chromestatus.com)*
+  > \*\*Compatibility Notice\*\*: Existing Chromium applications that previously acquired BYOB readers without passing constructor options will receive a \`TypeError\` once the feature ships unless updated to pass \`datagramsReadableType: "bytes"\` Standardized ...
 - [\[blink-dev\] Intent to Ship: WebTransport Datagram readable stream type](http://www.mail-archive.com/blink-dev@chromium.org/msg17839.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Ship: WebTransport Datagram readable stream type Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: WebTransport Datagram readable stream type Chromestatus Wed, 21 Oct 2026 13:52:50 -0700 Contact emails \[email&#16...
 - [\[blink-dev\] Re: Intent to Ship: WebTransport Datagram readable stream type](http://www.mail-archive.com/blink-dev@chromium.org/msg17891.html) *(mail-archive.com)*
@@ -52,24 +50,20 @@ WebTransport Datagrams are discrete messages rather than an undifferentiated byt
   > Re: \[blink-dev\] Re: Intent to Ship: WebTransport Datagram readable stream type Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: WebTransport Datagram readable stream type Alex Russell Sun, 08 Nov 2026 14:42:05 -0800 Thanks fo...
 - [Re: \[blink-dev\] Re: Intent to Ship: WebTransport Datagram readable stream type](http://www.mail-archive.com/blink-dev@chromium.org/msg17926.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Re: Intent to Ship: WebTransport Datagram readable stream type Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: WebTransport Datagram readable stream type Chris Harrelson Wed, 04 Nov 2026 08:24:23 -0800 LGTM1 ...
-- [Microsoft Edge 159 web platform release notes (Dec. 10, 2026) - Microsoft Edge Developer documentation \| Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/release-notes/159) *(learn.microsoft.com · 2026-11-18T00:00:00)*
-  > Update SpeechRecognitionResult ... web-speech-api repo. The WebTransport() constructor now accepts the datagramsReadableType option. &lt;strong&gt;By default, incoming datagrams are exposed through a default ReadableStream&lt;/strong&gt;.
-- [\[blink-dev\] Intent to Prototype: WebTransport Datagram readable stream type](http://www.mail-archive.com/blink-dev@chromium.org/msg17452.html) *(mail-archive.com)*
-  > Explainer https://github.com/w... ReadableStream . Applications that require BYOB reading can request a readable byte stream by setting &lt;strong&gt;datagramsReadableType: &quot;bytes&quot;&lt;/strong&gt; ....
-- [Chrome 159 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/159) *(chromestatus.com)*
-  > Applications that require BYOB reading can request a readable byte stream by setting &lt;strong&gt;datagramsReadableType: &quot;bytes&quot;&lt;/strong&gt; . Tracking bug #547572475 ↗ (opens in new window) \| ChromeStatus.com entry \| Spec ↗ (opens in new window) \|...
 - [\[blink-dev\] Re: Intent to Ship: WebTransport Datagram readable stream type](http://www.mail-archive.com/blink-dev@chromium.org/msg17861.html) *(mail-archive.com)*
-  > Best, Alex On Wednesday, October ... Adds the WebTransportOptions.datagramsReadableType constructor option. &gt; &lt;strong&gt;By default, incoming WebTransport Datagrams are exposed through a default &gt; ReadableStream&lt;/strong&gt; . Applications that requir...
-- [\[blink-dev\] Re: Intent to Ship: WebTransport Datagram readable stream type](http://www.mail-archive.com/blink-dev@chromium.org/msg17882.html) *(mail-archive.com)*
-  > Most &gt;&gt; applications using ordinary readers require no code changes. &gt;&gt; &gt;&gt; \*Adoption plan\* &gt;&gt; Adoption is expected through WebTransport documentation and Interop 2026 &gt;&gt; visibility. Existing Chromium applications using B...
+  > &lt;strong&gt;Chromium &gt; historically exposed the Datagram readable as a byte stream&lt;/strong&gt;, so enabling &gt; the feature changes the default behavior: existing applications using a &gt; BYOB reader without…
+- [Microsoft Edge 159 web platform release notes (Dec. 10, 2026) - Microsoft Edge Developer documentation \| Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/release-notes/159) *(learn.microsoft.com · 2026-11-21T00:00:00)*
+  > The &lt;strong&gt;WebTransport&lt;/strong&gt;() constructor now accepts the datagramsReadableType option.
+- [\[blink-dev\] Intent to Prototype: WebTransport Datagram readable stream type](http://www.mail-archive.com/blink-dev@chromium.org/msg17452.html) *(mail-archive.com)*
+  > …can request a readable byte stream by setting &lt;strong&gt;datagramsReadableType: &quot;bytes&lt;/strong&gt;&quot; . Blink component Blink&gt;Network&gt;WebTransport Web Feature ID webtransport Motivation WebTransport Datagrams are…
+- [Chrome 159 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/159) *(chromestatus.com)*
+  > &lt;strong&gt;Adds the WebTransportOptions.datagramsReadableType constructor option&lt;/strong&gt;. Applications that require BYOB reading can request a readable byte stream by…
 - [Re: \[blink-dev\] Re: Intent to Ship: WebTransport Datagram readable stream type](http://www.mail-archive.com/blink-dev@chromium.org/msg17956.html) *(mail-archive.com)*
-  > &gt;&gt;&gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt;&gt; \*Adoption plan\* &gt;&gt;&gt;&gt;&gt;&gt; Adoption is expected through WebTransport documentation and Interop &gt;&gt;&gt;&gt;&gt;&gt; 2026 visibility. Existing Chromium applications using BYOB readers...
-- [WebTransport](https://w3c.github.io/webtransport/index.html) *(w3c.github.io)*
-  > Let view be datagrams.\[\[Readable\]\]’s current BYOB request view.
-- [WebTransport（日本語訳）](https://triple-underscore.github.io/webtransport-ja.html) *(triple-underscore.github.io · 2026-04-01T00:00:00)*
-  > \`Datagrams$sl ~SET \`WebTranspo... WebTransportDatagramDuplexStream, with transport, incomingDatagrams and datagramsReadableType. &lt;strong&gt;%流入~datagram群 を %~datagram可読~stream種別 に応じて［ \`bytes^l ならば\`~byte読取り~support付きで設定しておく$RS ／ ~NULL&lt;/strong&gt; ...
-- [Chrome 159 Beta: New Features & How to Test It (2026)](https://swrice.com/chrome-159-beta) *(swrice.com · 2026-11-18T14:54:22)*
-  > Here is a short example that combines the new options: &lt;strong&gt;const wt = new WebTransport(&quot;https://example.com:4433/live&quot;, { congestionControl: &quot;low-latency&quot;, datagramsReadableType: &quot;bytes&quot; });&lt;/strong&gt; await wt.ready; ...
+  > …are exposed through a &gt;&gt;&gt;&gt;&gt;&gt; default ReadableStream . Applications that require BYOB reading can &gt;&gt;&gt;&gt;&gt;&gt; &lt;strong&gt;request a readable byte stream by setting datagramsReadableType: &gt;&gt;&gt;&gt;&gt;&gt; &quot;bytes...
+- [\[blink-dev\] Re: Intent to Ship: WebTransport Datagram readable stream type](http://www.mail-archive.com/blink-dev@chromium.org/msg17882.html) *(mail-archive.com)*
+  > &lt;strong&gt;Adoption is expected through WebTransport documentation and Interop 2026&lt;/strong&gt; · visibility. Existing Chromium applications using BYOB readers will need to
+- [Chrome 155 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes) *(chromestatus.com)*
+  > &lt;strong&gt;Adds the WebTransportOptions.datagramsReadableType constructor option&lt;/strong&gt;. By default, incoming WebTransport Datagrams are exposed through a default…
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -88,23 +82,21 @@ The following external publications and discussions explicitly link to or cite t
 
 ## 📚 Platform Documentation & Specifications
 
-- [mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/WebTransportDatagramDuplexStream/readable) *(developer.mozilla.org)*
-- [WebTransport: WebTransport() constructor - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebTransport/WebTransport) *(developer.mozilla.org)*
 - [WebTransport: datagrams property - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebTransport/datagrams) *(developer.mozilla.org)*
+- [WebTransport: WebTransport() constructor - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebTransport/WebTransport) *(developer.mozilla.org)*
+- [github.com](https://github.com/vmeansdev/webtransport-bun) *(github.com)*
+- [mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/WebTransport) *(developer.mozilla.org)*
+- [github.com](https://github.com/zoharbabin/webrtc-inspector/issues/95) *(github.com)*
 - [WebTransport API - MDN Web Docs - Mozilla](https://developer.mozilla.org/en-US/docs/Web/API/WebTransport_API) *(developer.mozilla.org)*
-- [WebTransport](https://www.w3.org/TR/2024/WD-webtransport-20240531) *(w3.org)*
 - [\`pullDatagrams\` errors \`datagrams.readable\` on a zero-length datagram when \`datagramsReadableType\` is \`"bytes"\` · Issue #795 · w3c/webtransport · GitHub](https://github.com/w3c/webtransport/issues/795) *(github.com)*
 - [FF160 WebTransport BYOB datagram readers and datagramsReadableType option by hamishwillee · Pull Request #31030 · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/pull/31030) *(github.com)*
 - [FF160 WebTransport() datagramsReadableType option and BYOB by hamishwillee · Pull Request #46307 · mdn/content · GitHub](https://github.com/mdn/content/pull/46307) *(github.com)*
-- [FF160 Relnote: WebTransport BYOB reader by hamishwillee · Pull Request #46306 · mdn/content · GitHub](https://github.com/mdn/content/pull/46306) *(github.com)*
-- [GitHub - vmeansdev/webtransport-bun: Production-focused WebTransport for Bun, powered by a Rust napi-rs addon (wtransport). In-process server and client, datagrams + uni/bidi streams, Chromium interop, bounded queues/backpressure defaults, and runnable examples (local, Docker, and Compose) for real-time systems beyond WebSockets. · GitHub](https://github.com/vmeansdev/webtransport-bun) *(github.com)*
-- [Releases · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/releases) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 58 result(s) found across 12 planned queries — **24 verified relevant**
+- **Brave Search:** 60 result(s) found across 12 planned queries — **18 verified relevant**
   - `"chromestatus.com/feature/5148774971342848" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (5 returned)
   - `"github.com/w3c/webtransport/blob/main/explainer.md" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (8 returned)
   - `"www.w3.org/TR/webtransport" -site:www.w3.org` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
@@ -113,21 +105,21 @@ The following external publications and discussions explicitly link to or cite t
   - `"webtransportoptions.datagramsreadabletype" OR "byte-stream" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"WebTransport Datagram readable stream type" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"WebTransport Datagram readable stream type" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"datagramsReadableType" OR "WebTransportOptions" tutorial OR guide BYOB` — *Find developer tutorials and blogs explaining WebTransport datagram readable stream types and BYOB reading.* (8 returned)
-  - `"datagramsReadableType" "bytes" code example OR WebIDL` — *Discover code snippets, API usage examples, and WebIDL definitions for configuring WebTransport datagram readable byte streams.* (8 returned)
-  - `"datagramsReadableType" "Intent to" OR "Chrome Status" OR "caniuse"` — *Track browser vendor implementation plans, intent-to-ship signals, and web platform adoption metrics.* (8 returned)
-  - `"datagramsReadableType" site:github.com OR site:issues.chromium.org OR site:w3.org` — *Search standard issue trackers, W3C spec discussions, and browser engine bug reports regarding datagram stream behavior.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 6 result(s) found — **6 verified relevant**
-- **Twitter / X API v2:** *found 0 tweet(s)*
+  - `"datagramsReadableType" "WebTransport" tutorial OR guide` — *Find developer guides and tutorials demonstrating how to set datagramsReadableType on WebTransport.* (8 returned)
+  - `"datagramsReadableType" "ReadableStream" BYOB "WebTransportOptions"` — *Search for code examples using BYOB readers with WebTransport datagramsReadableType set to bytes.* (8 returned)
+  - `"datagramsReadableType" site:github.com/w3c/webtransport OR site:chromestatus.com` — *Track browser implementation status, spec updates, and intent-to-ship threads for the feature.* (8 returned)
+  - `"datagramsReadableType" OR "datagrams" "ReadableStream" WebTransport discussion OR issue` — *Discover developer feedback and web standards discussions around datagram message boundaries vs readable byte streams.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 10 result(s) found — **8 verified relevant**
+- **Twitter / X API v2:** *HTTP 402*
 - **Tweets found by web search:** 4 result(s) found — **0 verified relevant**
-- **Dev.to Community Blogs:** 2 result(s) found — **0 verified relevant**
+- **Dev.to Community Blogs:** 1 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 0 result(s) found — **0 verified relevant**
 - **Engine Bug Trackers:** 2 result(s) found — **0 verified relevant**
 - **Baseline (baseline.dev):** *newly*
 - **NPM Registry:** 6 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "webtransport", shared with 18 other ChromeStatus feature(s)*
-- **Web Platform Tests (wpt.fyi):** *group "webtransport": Chrome 56.4% passing (stable)*
+- **Web Platform Tests (wpt.fyi):** *group "webtransport": Chrome 52.3% passing (stable)*
 
 ### Content Inspected
 

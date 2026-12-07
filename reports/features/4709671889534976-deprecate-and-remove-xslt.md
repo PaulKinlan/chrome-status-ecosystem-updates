@@ -1,6 +1,6 @@
 # Deprecate and remove XSLT
 
-> **Report Week:** 2026-W49 | **Milestone:** Chrome 158 | **Category:** Stepped rollout
+> **Report Week:** 2026-W50 | **Milestone:** Chrome 158 | **Category:** Stepped rollout
 
 ## Overview
 
@@ -12,13 +12,13 @@ Security risks for all users outweigh the very small usage of this feature on th
 
 ## Ecosystem Status
 
-- **Momentum:** Moderate (+120 points since 2026-11-02; footprint 973 points)
+- **Momentum:** High (+210 points since 2026-11-09; footprint 1013 points)
 - **Standards Alignment:** Multi-Engine Consensus
 - **Sentiment:** Mixed / Skeptical
-- **Executive Take:** Client-side XSLT 1.0 (encompassing both the XSLTProcessor JavaScript API and XML stylesheet processing instructions) is being deprecated and removed across all major browser engines, starting with Chromium in Chrome 158. The removal is motivated by serious security vulnerabilities inherent to aging C/C++ libraries (such as libxslt) balanced against very low web usage (hovering around 0.02% to 0.05% of page loads). Browser vendors unanimously agree that mitigating high-severity memory safety risks outweighs the maintenance costs of legacy XML transformations.
+- **Executive Take:** Client-side XSLT v1.0, frozen in browsers since 1999, is being systematically removed across all major browser engines to eliminate high-risk memory safety attack surfaces in underlying libraries like libxslt. Chromium disabled native XSLT in Chrome 158, with Mozilla Firefox and Apple WebKit aligned on deprecation and planned removal. Although usage hovers between 0.01% and 0.05% of page loads, browser vendors reached consensus that eliminating the persistent security vulnerability outweighs the maintenance burden and niche web breakage.
 
 ### Recommendations
-- Actionable Advice: Development teams should audit their sites for XSLTProcessor invocations and XML stylesheet processing instructions via DevTools deprecation warnings. Teams should immediately migrate to server-side transformation, build-time compilation, or client-side JavaScript polyfills, while leveraging browser enterprise policies for temporary extended testing.
+- Actionable Advice: Development teams should migrate client-side XSLT stylesheets immediately to server-side pre-rendering (transforming XML to HTML before delivery) or adopt WebAssembly-based XSLT polyfills. Organization administrators can temporarily leverage enterprise control policies or browser extension polyfills to maintain legacy intranet tools while completing site migrations.
 - Standards Activity (WebKit): Latest discussion from @annevk: "WebKit is cautiously supportive. We'd probably wait for one implementation to fully remove support, though if there's a known list of origins that par..."
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
 - Verified community discussion on Hacker News: "Intent to Deprecate and Remove XSLT" (87 points, 149 comments).
@@ -31,7 +31,7 @@ Security risks for all users outweigh the very small usage of this feature on th
 
 *group-level data: web-features [`xslt`](https://webstatus.dev/features/xslt), shared with 1 other ChromeStatus feature*
 
-- Share of tests passing in the web-features group `xslt` on [wpt.fyi](https://wpt.fyi/results?q=feature:xslt) (via webstatus.dev) — stable: Chrome 60% · Edge 80% · Firefox 90% · Safari 95%; experimental: Chrome 65% · Edge 60% · Firefox 90% · Safari 100%
+- Share of tests passing in the web-features group `xslt` on [wpt.fyi](https://wpt.fyi/results?q=feature:xslt) (via webstatus.dev) — stable: Chrome 57.1% · Edge 76.2% · Firefox 85.7% · Safari 90.5%; experimental: Chrome 61.9% · Edge 57.1% · Firefox 85.7% · Safari 95.2%
 
 ## Community Discussions & Social Pulse
 
@@ -44,90 +44,104 @@ Security risks for all users outweigh the very small usage of this feature on th
 - [Intent to Deprecate and Remove XSLT](https://groups.google.com/a/chromium.org/g/blink-dev/c/CxL4gYZeSJA/m/yNs4EsD5AQAJ) *(groups.google.com · 2025-11-01T04:31:52Z)*
   > Good riddance. The web needs to shed all the old baggages like this to move forward. Looking forward to MCP becoming part of the browser.
 - [Intent to Deprecate and Remove: XSLT](https://groups.google.com/a/chromium.org/forum) *(groups.google.com · 2013-07-25T13:40:31Z)*
-- [stacklumen.com](https://www.stacklumen.com/blog/chrome-158-ends-xslt) *(stacklumen.com)*
-  > Extensible Stylesheet Language Transformations (\*\*XSLT 1.0\*\*), standardized by the W3C in 1999, allowed browsers to transform XML documents into styled HTML directly on the client side \*\*Low Usage:\*\* Client-side XSLT accounts for roughly \*\*0.02% of p...
 - [Removing XSLT for a more secure browser  \|  Web Platform  \|  Chrome for Developers](https://developer.chrome.com/docs/web-platform/deprecating-xslt) *(developer.chrome.com)*
-  > The deprecation and removal of XSLT across \*\*Chromium (Blink)\*\*, \*\*Firefox (Gecko)\*\*, and \*\*Safari (WebKit)\*\* is driven primarily by \*\*security risks\*\* and \*\*lack of maintenance\*\* \*\*Security & Attack Surface:\*\* Chromium relies on \`libxslt\` (a complex...
+  > Client-side XSLT v1.0 was standardized in 1999 While the spec evolved to v2.0 and v3.0 outside the browser, browser-native support remained frozen at v1.0
 - [Chrome is removing XSLT on November 17, 2026: what breaks and what to do \| XSLT Playground](https://xsltplayground.com/blog/posts/chrome-removing-xslt-what-to-do) *(xsltplayground.com)*
-  > Aging C libraries processing untrusted XML on the web are prone to memory-safety vulnerabilities (e.g., use-after-free, buffer overflows) \*\*Low Usage:\*\* Client-side XSLT accounts for roughly \*\*0.02% of page loads\*\* for JavaScript transformations and ...
-- [tradik.com](https://xslt-processor.tradik.com/blog/chrome-is-turning-off-xslt) *(xslt-processor.tradik.com)*
-  > \*\*What is \*not\* affected:\*\* Plain XML parsing (\`DOMParser\`, \`XMLSerializer\`), XPath (\`document.evaluate\`), XML styled with CSS (\`type="text/css"\`), or server-side XSLT (e.g., \`xsltproc\`, Saxon, PHP \`ext-xsl\`) \*\*August 17, 2027 (Chrome 176 / Firefox):...
-- [iso.org](https://committee.iso.org/sites/tc81/home/news/content-left-area/news-and-updates/news-12.html) *(committee.iso.org)*
-  > \*\*November 17, 2026 (Chrome 158):\*\* XSLT officially disabled by default on Stable releases for Chrome, Microsoft Edge, and Chromium-based browsers \*\*August 17, 2027 (Chrome 176 / Firefox):\*\* Final end-of-life date for all Enterprise Policy and Origin...
+  > The primary driver for removal is \*\*security\*\* Browser engines rely on complex C codebases—primarily \`libxslt\`—to parse transformations. \`libxslt\` went unmaintained for a period in 2025 and has a history of memory-safety vulnerabilities (e.g., buffer...
+- [minervawebdevelopment.com](https://minervawebdevelopment.com/blog/chrome-xslt-removal-sitemap) *(minervawebdevelopment.com)*
+  > The primary driver for removal is \*\*security\*\* Given that client-side XSLT accounts for only ~0.02% of page loads, maintaining this large attack surface in browser engines is no longer justified
 - [browsers.to](https://browsers.to/news/chrome-xslt-removal-feeds) *(browsers.to)*
-  > \*\*November 17, 2026 (Chrome 158):\*\* XSLT officially disabled by default on Stable releases for Chrome, Microsoft Edge, and Chromium-based browsers WebKit (Safari) has also expressed support for removal
-- [Removing XSLT from browsers was long overdue and I'm saying that as ex-maintaine... \| Hacker News](https://news.ycombinator.com/item?id=45955183) *(news.ycombinator.com)*
-  > It details how Chromium is hardening its attack surface by removing \`libxslt\` and transitioning core XML parsing to Rust (\`xml-rs\`) Former \`libxslt\` maintainers and browser security engineers on Hacker News welcomed the move, noting that keeping a co...
-- [intersystems.com](https://community.intersystems.com/post/test-your-site-against-chromes-xslt-removal-today) *(community.intersystems.com)*
-  > Performing XSLT transformations on the server prior to sending HTML to the client Converting APIs to output JSON and rendering using client-side JavaScript
+  > Chromium, Mozilla (Gecko), and Apple (WebKit) aligned on removing client-side XSLT \*\*Server-Side Transformation (Recommended):\*\* Transform XML into standard HTML using server-side runtimes (Node.js, Python, PHP, or Java) prior to sending content to t...
 - [medium.com](https://medium.com/@tangweikun123/stop-shipping-client-side-xslt-chrome-158-turns-it-off-today-333f069d73dc) *(medium.com)*
-  > \*"Stop Shipping Client-Side XSLT"\* (Medium / Neo Tang)
-- [Chrome 158 Removes XSLT on Nov 17. Here's What Breaks and How to Fix It - DEV Community](https://dev.to/alanwest/chrome-158-removes-xslt-on-nov-17-heres-what-breaks-and-how-to-fix-it-206c) *(dev.to)*
-  > \*\*Local Testing:\*\* Guides developers on testing their applications by turning off flags (\`chrome://flags/#xslt\`) or setting OS policy values (\`defaults write com.google.Chrome XSLTEnabled -bool false\`)
-- [trade-assistance.com](https://trade-assistance.com/blog/chrome-158-removes-xslt-feeds-sitemaps-xsltprocessor) *(trade-assistance.com)*
-  > \*\*Impact Analysis:\*\* Points out silent failures in the wild, such as human-readable XML sitemaps rendering as plain unformatted XML text, styled RSS/Atom feeds failing to display, and legacy intranet/reporting dashboards throwing uncaught \`ReferenceE...
-- [microsoft.com](https://learn.microsoft.com/en-us/answers/questions/6020480/xslt-that-functionality-is-being-removed-browser-m) *(learn.microsoft.com)*
-  > \*\*Vulnerable Platforms:\*\* Legacy enterprise systems (such as \*Aras Innovator\*, \*Nintex K2\*, \*HCL Connections\*, \*Microsoft Remote Desktop Web Access\*, and ISO Standard publication views) heavily relied on client-side XSLT to render UI data grids and d...
-- [xlmsolutions.com](https://xlmsolutions.com/blog/chrome-is-removing-xslt-support-what-aras-innovator-customers-need-to-do-before-november-2026) *(xlmsolutions.com)*
-  > \*\*Vulnerable Platforms:\*\* Legacy enterprise systems (such as \*Aras Innovator\*, \*Nintex K2\*, \*HCL Connections\*, \*Microsoft Remote Desktop Web Access\*, and ISO Standard publication views) heavily relied on client-side XSLT to render UI data grids and d...
-- [brandlrainer.info](https://brandlrainer.info/2026/11/12/google-chrome-removes-xslt-support-and-the-impact-on-hcl-connections) *(brandlrainer.info)*
-  > \*\*Vulnerable Platforms:\*\* Legacy enterprise systems (such as \*Aras Innovator\*, \*Nintex K2\*, \*HCL Connections\*, \*Microsoft Remote Desktop Web Access\*, and ISO Standard publication views) heavily relied on client-side XSLT to render UI data grids and d...
+  > Native XSLT support was phased out across pre-stable channels and reached hard end-of-life on Chrome 158 Stable (November 17, 2026) Enterprise policies (\`XSLTEnabled\`) and Origin Trials allow temporary extensions for enterprise systems until Chrome 1...
+- [doctor-seo.net](https://doctor-seo.net/en/blog/news/chrome-edge-removing-xslt) *(doctor-seo.net)*
+  > \*\*Chrome for Developers / web.dev\*\*: \*"Removing XSLT for a more secure browser"\* (by Mason Freed & Dominik Röttsches) \*\*SEO & WordPress Community (e.g., Doctor SEO)\*\*: \*"Chrome XSLT Removal: What It Means for Your WordPress Sitemap"\*
+- [stacklumen.com](https://www.stacklumen.com/blog/chrome-158-ends-xslt) *(stacklumen.com)*
+  > \*\*What Remains:\*\* Raw XML rendering is untouched, CSS styling for XML (\`type="text/css"\`) continues to work, and Chromium is transitioning XML parsing itself to Rust to eliminate remaining memory-safety risks from \`libxml2\` He highlighted that the mo...
+- [chromeenterprise.google](https://chromeenterprise.google/intl/en_ca/policies/xslt-enabled) *(chromeenterprise.google)*
+  > Enterprise policies (\`XSLTEnabled\`) and Origin Trials allow temporary extensions for enterprise systems until Chrome 176 (August 2027)
+- [simonwillison.net](https://simonwillison.net/2025/Nov/5/removing-xslt) *(simonwillison.net)*
+  > \*\*Simon Willison’s Weblog\*\*: \*"Removing XSLT for a more secure browser"\* Discussed the tension between security hygiene and breaking low-traffic legacy infrastructure
 - [nintex.com](https://community.nintex.com/nintex-automation-k2-3/xslt-deprecation-in-google-chrome-browser-74072) *(community.nintex.com)*
-  > \*\*Vendor Action:\*\* Vendors published urgent advisories directing enterprise administrators to deploy temporary Group Policies (\`XSLTEnabled\`) or update to hotfixed builds that render server-side or via JS polyfills before the late-2026/2027 hard cuto...
+  > \*\*Enterprise & Public Sector Standards (OASIS, ISO, Nintex, HCL)\*\* Raised alarms over legacy XML ecosystems including Common Alerting Protocol (CAP) emergency alerts, clinical document architecture (HL7 CDA), ISO standard dataset previews (e.g., ISO ...
+- [collab.cloud](https://docs.st.collab.cloud/help/chrome-2026) *(docs.st.collab.cloud)*
+  > \*\*Enterprise & Public Sector Standards (OASIS, ISO, Nintex, HCL)\*\* Raised alarms over legacy XML ecosystems including Common Alerting Protocol (CAP) emergency alerts, clinical document architecture (HL7 CDA), ISO standard dataset previews (e.g., ISO ...
+- [iso.org](https://committee.iso.org/sites/tc81/home/news/content-left-area/news-and-updates/news-12.html) *(committee.iso.org)*
+  > \*\*Enterprise & Public Sector Standards (OASIS, ISO, Nintex, HCL)\*\* Raised alarms over legacy XML ecosystems including Common Alerting Protocol (CAP) emergency alerts, clinical document architecture (HL7 CDA), ISO standard dataset previews (e.g., ISO ...
+- [oasis-open.org](https://groups.oasis-open.org/discussion/removal-of-xslt-from-browsers-on-november-16-2026) *(groups.oasis-open.org)*
+  > \*\*Enterprise & Public Sector Standards (OASIS, ISO, Nintex, HCL)\*\* Raised alarms over legacy XML ecosystems including Common Alerting Protocol (CAP) emergency alerts, clinical document architecture (HL7 CDA), ISO standard dataset previews (e.g., ISO ...
+- [georgejames.com](https://georgejames.com/news/xslt-removal) *(georgejames.com)*
+  > Most vendor blogs advised admins to deploy the temporary \`XSLTEnabled\` group policy while updating underlying software
 - [Deprecate and remove XSLT \[435623334\] - Chromium](https://issues.chromium.org/issues/435623334) *(issues.chromium.org)*
   > Chromium Sign in
 - [\[blink-dev\] Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg14983.html) *(mail-archive.com · 2025-10-24T00:00:00)*
   > \[blink-dev\] Intent to Deprecate and Remove: Deprecate and remove XSLT Skip to site navigation (Press enter) \[blink-dev\] Intent to Deprecate and Remove: Deprecate and remove XSLT Mason Freed Fri, 24 Oct 2025 14:58:43 -0700 Contact emails \[email&#160;p...
+- [\[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg17583.html) *(mail-archive.com)*
+  > \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Mason Freed Tue, 29 Sep 2026 14:09:29 -0700 I'm following up on ...
 - [\[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg17362.html) *(mail-archive.com)*
   > \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Mason Freed Thu, 03 Sep 2026 11:12:46 -0700 On Thu, Sep 3, 2026 ...
+- [Re: \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg17612.html) *(mail-archive.com)*
+  > Re: \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Mason Freed Wed, 30 Sep 2026 08:45:43 -0700 Thank you al...
 - [Chromium base browsers removing support for XSLT view \| InterSystems DC](https://community.intersystems.com/post/chromium-base-browsers-removing-support-xslt-view) *(community.intersystems.com · 2026-09-28T00:00:00)*
   > Chromium base browsers removing support for XSLT view \| InterSystems DC Skip to main content Learning Documentation Community Open Exchange Ideas Portal Global Masters Certification Partner Directory Startup Hub Ask DC AI Language EN \| EN JP ES PT FR...
 - [Re: \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg17587.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Mike Taylor Tue, 29 Sep 2026 15:20:34 -0700 LGTM2. +1 - ...
-- [Intent to Deprecate and Remove: Deprecate and remove XSLT](https://groups.google.com/a/chromium.org/g/blink-dev/c/CxL4gYZeSJA/m/yNs4EsD5AQAJ?pli=1) *(groups.google.com)*
-  > Intent to Deprecate and Remove: Deprecate and remove XSLT Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Intent to Deprecate and Remove: Depre...
-- [Re: \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg17584.html) *(mail-archive.com)*
-  > &gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt; Deprecation/Removal Plan &gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt; The tentative deprecation/removal plan would be as follows: &gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt; - M142 (Oct 28, 2025): Early warning console m...
-- [\[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg17376.html) *(mail-archive.com)*
-  > &gt; &gt; &gt; Deprecation/Removal Plan &gt; &gt; The tentative deprecation/removal plan would be as follows: &gt; &gt; - M142 (Oct 28, 2025): Early warning console messages added to Chrome. &gt; &gt; - M143 (Dec 2, 2025): Official deprecation of the...
-- [Intent to Deprecate and Remove: XSLT](https://groups.google.com/a/chromium.org/g/blink-dev/c/zIg2KC7PyH0/m/0p9roEs6eBEJ) *(groups.google.com)*
-  > Web sites that rely on XSLT will break entirely without XSLT support in the browser and will need to be updated to perform their XSL transform on the server or to use a polyfill. To mitigate this risk, I plan to remove support gradually. My first ste...
-- [Chrome 158 Removes XSLT on Nov 17. Here's What Breaks and How to Fix It \| Authon Blog](https://blog.authon.dev/chrome-removing-xslt-what-breaks-how-to-fix) *(blog.authon.dev · 2026-10-18T16:20:02)*
-  > reg add &quot;HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge&quot; /v XSLTEnabled /t REG\_DWORD /d 1 /f reg add &quot;HKLM\\SOFTWARE\\Policies\\Google\\Chrome&quot; /v XSLTEnabled /t REG\_DWORD /d 1 /f · That gets you roughly nine more months, so put the migration ...
-- [Intent to Deprecate and Remove: Deprecate and remove XSLT \| Lobsters](https://lobste.rs/s/r3ckga/intent_deprecate_remove_deprecate) *(lobste.rs · 2025-10-31T00:00:00)*
-  > There are also ways to style Atom/RSS with CSS that don’t require all of xslt. ... There are many web standards and APIs that were deprecated in the past: just from the top of my head: Appcache, Mutation Events, orientation API.
-- [Chrome XSLT deprecation: Your Fix Guide - CloudMinister](https://cloudminister.com/blog/chrome-xslt-deprecation-guide) *(cloudminister.com · 2026-11-03T07:51:49)*
-  > Enterprise admins can use Chrome’s Legacy Technology Report to collect deprecated feature usage from managed browsers. Test in Chrome Canary, Dev or Beta, where Chrome says XSLT is disabled by default as an early warning. ... Keep a simple inventory ...
 - [Intent to Deprecate and Remove: Deprecate and remove XSLT](https://groups.google.com/a/chromium.org/g/blink-dev/c/CxL4gYZeSJA) *(groups.google.com · 2025-10-24T00:00:00)*
-  > I&#x27;ve added console warnings starting in M142 (Oct, 2025), and disabled XSLT completely in all pre-stable channels (Canary/Dev/Beta) starting in M145 (Dec, 2025). I also published a blog post, added XSLT to the enterprise release notes, and proac...
-- [Chrome is Removing XSLT: dates, impact and what to do](https://xmlvalidators.com/guides/chrome-is-removing-xslt) *(xmlvalidators.com)*
-  > Then open the affected pages in Chrome and read the console, where the warning has been printed since Chrome 142. To see the actual post-removal behaviour today, open them in Canary or Dev, where XSLT has been off by default since Chrome 145. Chrome&...
-- [Michael Tsai - Blog - Removing XSLT From the Web Platform](https://mjtsai.com/blog/2025/08/21/removing-xslt-from-the-web-platform) *(mjtsai.com · 2025-08-21T00:00:00)*
-  > &lt;strong&gt;Chromium has officially deprecated XSLT, including the XSLTProcessor JavaScript API and the XML stylesheet processing instruction&lt;/strong&gt;. We intend to remove support from version 155 (November 17, 2026). The Firefox and WebKit projects have...
-- [Removing XSLT for a more secure browser](https://simonwillison.net/2025/Nov/5/removing-xslt) *(simonwillison.net · 2025-11-05T22:24:57)*
-  > Sponsored by: Dynatrace — Your coding agent can read your code but can’t see how it runs in production. Read the blog to see how Dynatrace MCP closes that gap. ... Removing XSLT for a more secure browser (via) Previously discussed back in August, it ...
-- [The tangled web of XSLT browser support \[LWN.net\]](https://lwn.net/Articles/1034560) *(lwn.net · 2025-08-27T00:00:00)*
-  > Barring a sudden reversal, the Chrome team looks poised to ship that prototype before too long. &lt;strong&gt;The Chrome Platform Status page for the &quot;feature&quot; to deprecate XSLT lists 2026 as the estimated shipping year&lt;/strong&gt;, though many of t...
+  > The proposed timeline for Chromium is to &lt;strong&gt;deprecate in M143, remove in M155&lt;/strong&gt; (except for Origin Trial and Enterprise Policy users), and discontinue the Origin Trial and…
+- [Intent to Deprecate and Remove: XSLT](https://archive.is/Rtb9A) *(archive.is · 2025-11-10T12:13:18)*
+  > …I plan to remove support gradually. My first step will be to remove the API entry points (&lt;strong&gt;i.e., the XSLT processing instruction&lt;/strong&gt; and the
+- [\[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg17376.html) *(mail-archive.com)*
+  > …warning messages begin to show in the console and in lighthouse. &gt; &gt; - M148 (March 10, 2026 Canary): Canary, Dev, and Beta releases begin &gt; &lt;strong&gt;disabling XSLT by default&lt;/strong&gt;, as an early-warning.
 - [Explore New Chrome Enterprise Browser, Core, Premium Features](https://chromeenterprise.google/intl/en_us/resources/release-notes/?ver=152&featId=5148353408139264) *(chromeenterprise.google · 2026-11-04T13:09:25)*
-  > Indeed, XSLT is the source of several ... at risk. For these reasons, &lt;strong&gt;Chromium (along with both other browser engines, Gecko and WebKit) plans to deprecate and remove XSLT from the web platform&lt;/strong&gt;....
-- [\[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg17583.html) *(mail-archive.com)*
-  > The plan &lt;https://chromestatus.com/feature/4709671889534976&gt; is to disable XSLT by default starting in M158, so I have flipped the API owners review bit for this removal. Here are some updates related to this deprecation: - XSLT was disabled by...
-- [CVE-2026-125350: Inside the XSLT Pattern Cache and Chrome's Use-After-Free Flaw - Safe Security](https://safe.security/resources/blog/cve-2026-125350-inside-the-xslt-pattern-cache-and-chromes-use-after-free-flaw) *(safe.security · 2026-11-16T17:12:52)*
-  > &lt;strong&gt;The vulnerable path only executes when a page performs an XSLT transform&lt;/strong&gt;. Google is actively deprecating XSLT (Chrome shows an in-browser deprecation banner), and Chrome for Testing builds already ship it disabled – only stable build...
-- [Intent to Deprecate and Remove XSLT \| Hacker News](https://news.ycombinator.com/item?id=45779261) *(news.ycombinator.com · 2025-11-03T07:09:21)*
-  > There have been other removals, but few of them were of even specified features, and I don’t think any of them have been universally available. One of the closest might be showModalDialog &lt;https://web.archive.org/web/20140401014356/http://dev.oper...
-- [Google did not unilaterally decide to kill XSLT \| Hacker News](https://news.ycombinator.com/item?id=44987239) *(news.ycombinator.com · 2025-08-26T01:59:53)*
-  > The second part was basically the author saying &quot;calm down guys, relax, there is a process.&quot; - and then speculating what that process might be · If there is an orderly, public process that is being followed here, that includes a time and pl...
-- [Removing XSLT for a more secure browser \| Hacker News](https://news.ycombinator.com/item?id=45823059) *(news.ycombinator.com · 2025-11-07T23:04:05)*
-  > I realize that not that many feeds are actually doing this, but that&#x27;s because feed authors are tech-savvy and know what to do with an RSS/Atom link · But someone who hasn&#x27;t seen/used an RSS reader will see a wall of plain-text gibberish (o...
-- ["Remove mentions of XSLT from the html spec" \| Hacker News](https://news.ycombinator.com/item?id=44952185) *(news.ycombinator.com · 2025-08-29T12:36:44)*
-  > It&#x27;s an issue open on the HTML spec for the HTML spec maintainers to consider. It was opened by a Chrome engineer after at least two meetings where a Mozilla engineer raised the topic, and where there was apparently vendor support for it · This ...
-- [Chrome and Edge are removing XSLT: what breaks and what does not \| Hacker News](https://news.ycombinator.com/item?id=50134617) *(news.ycombinator.com · 2026-10-19T16:41:43)*
-  > I lost any enthusiasm for XML after my experience with WDDX and XML-RPC, but as a foundation for HTML it was the best thing going. And maybe still is, given the absence of cross-toolchain contenders? Ditto for XSLT, at least if disregarding the choic...
+  > &lt;strong&gt;Chrome has already begun to deprecate and remove XSLT&lt;/strong&gt;. DOMParser Web API. · Accessing responseXML of XMLHttpRequest.
+- [Chrome 158 Removes XSLT on Nov 17. Here's What Breaks and How to Fix It \| Authon Blog](https://blog.authon.dev/chrome-removing-xslt-what-breaks-how-to-fix) *(blog.authon.dev · 2026-10-18T16:20:02)*
+  > Set window.xsltUsePolyfillOnlyIfNeeded = true before it loads to skip it in browsers that still have native support.
+- [Intent to Deprecate and Remove: Deprecate and remove XSLT \| Lobsters](https://lobste.rs/s/r3ckga/intent_deprecate_remove_deprecate) *(lobste.rs · 2025-10-31T00:00:00)*
+  > 7 AndrewO 2025-11-01 18:27:52 The last time I used &lt;strong&gt;XSLT&lt;/strong&gt; was 2005, when the company I worked for had moved an entire reference book series…
+- [Chrome is Removing XSLT: dates, impact and what to do](https://xmlvalidators.com/guides/chrome-is-removing-xslt) *(xmlvalidators.com)*
+  > …JavaScript class and the &lt;?xml-stylesheet type=&quot;text/xsl&quot;?&gt; processing instruction, and &lt;strong&gt;both stop working on Chrome stable on 17 November 2026&lt;/strong&gt;.
+- [Chrome 158 Removes XSLT on Nov 17. Here's What Breaks and How to Fix It - DEV Community](https://dev.to/alanwest/chrome-158-removes-xslt-on-nov-17-heres-what-breaks-and-how-to-fix-it-206c) *(dev.to · 2026-10-18T16:20:03)*
+  > Most already have the data as front matter, so &lt;strong&gt;you can skip XSLT and render an HTML archive page from the same list of posts&lt;/strong&gt;.
+- [Michael Tsai - Blog - Removing XSLT From the Web Platform](https://mjtsai.com/blog/2025/08/21/removing-xslt-from-the-web-platform) *(mjtsai.com · 2025-08-21T00:00:00)*
+  > …the XML stylesheet processing instruction. &lt;strong&gt;We intend to remove support from version 155 (November 17, 2026)&lt;/strong&gt;.
+- [Chrome XSLT deprecation: Your Fix Guide - CloudMinister](https://cloudminister.com/blog/chrome-xslt-deprecation-guide) *(cloudminister.com · 2026-11-03T07:51:49)*
+  > This &lt;strong&gt;guide&lt;/strong&gt; covers Chrome &lt;strong&gt;XSLT removal&lt;/strong&gt; for website owners, developers and server admins: what changes, who is affected, how to check your own site, three ways to fix it and how…
+- [The tangled web of XSLT browser support \[LWN.net\]](https://lwn.net/Articles/1034560) *(lwn.net · 2025-08-27T00:00:00)*
+  > The Chrome Platform Status page for the &quot;feature&quot; to deprecate XSLT &lt;strong&gt;lists 2026 as the estimated shipping year&lt;/strong&gt;, though many of the details for the deprecation plan are still…
+- [Chrome 153 beta \| Chrome for Developers (@ChromiumDev) on X](https://x.com/ChromiumDev/article/2093424350036660456) *(x.com · 2026-08-28T19:43:15)*
+  > Chrome has &lt;strong&gt;already begun to deprecate and remove XSLT&lt;/strong&gt;. To improve browser security and protect users against memory-related…
+- [Chrome XSLT removal: migrate before Chrome 158](https://ecorpit.com/chrome-xslt-removal-november-2026-migration-guide) *(ecorpit.com · 2026-08-03T00:00:00)*
+  > …browser XSLT entry points go: the &lt;strong&gt;XSLTProcessor JavaScript class&lt;/strong&gt; and the &lt;?xml-stylesheet type=&quot;text/xsl&quot; ?&gt; processing instruction.
+- [Chrome removes XSLT on November 17: how to audit your site and replace in-browser transforms \| Mintec Blog](https://mintec.co/blog/xslt-remocion-chrome-158) *(mintec.co · 2026-10-15T00:00:00)*
+  > On November 17, 2026, with version 158, Chrome &lt;strong&gt;stops running XSLT: both the JavaScript XSLTProcessor API&lt;/strong&gt; and the &lt;?xml-stylesheet?&gt;…
+- [Chrome XSLT Removal 2026 Explained: What Breaks, What to Do \| SevyDevy](https://www.sevydevy.com/learn/chrome-november-2026-xslt-removal-explained-migration) *(sevydevy.com · 2026-10-23T00:00:00)*
+  > Two things go: the &lt;strong&gt;XSLTProcessor JavaScript class&lt;/strong&gt;, and the xml-stylesheet line at the top of an XML file that points to an XSLT file.
+- [@tradik/xslt-processor: XSLT 1.0, 2.0 and 3.0 in JavaScript](https://xslt-processor.tradik.com) *(xslt-processor.tradik.com)*
+  > This package provides a complete implementation of the W3C XSLTProcessor API that can be &lt;strong&gt;used as a drop-in replacement for the native browser&lt;/strong&gt;…
+- [Chrome Removes XSLT: What Breaks and How to Detect It](https://ortamarco.me/en/blog/chrome-removes-xslt-what-breaks) *(ortamarco.me · 2026-09-13T00:00:00)*
+  > …produced, so the seal cannot be verified · Server-side ext-xsl, &lt;strong&gt;xslt-polyfill with a flattened stylesheet, or SaxonJS&lt;/strong&gt; (details below)
+- [Chrome 158 Drops XSLT on 17 November: Fix RSS and Sitemaps - DEV Community](https://dev.to/akaranjkar08/chrome-158-drops-xslt-on-17-november-fix-rss-and-sitemaps-4moc) *(dev.to · 2026-10-18T13:16:42)*
+  > &lt;strong&gt;A WebAssembly-based polyfill, xslt-polyfill.min.js, that replaces XSLTProcessor&lt;/strong&gt; so existing code keeps working.
+- [Chrome 152 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/152) *(chromestatus.com · 2026-08-25T00:00:00)*
+  > For these reasons, Chromium (along with both other browser engines, Gecko and WebKit) &lt;strong&gt;plans to deprecate and remove XSLT from the web&lt;/strong&gt;…
+- [Chrome 153 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/153) *(chromestatus.com · 2026-09-08T00:00:00)*
+  > &lt;strong&gt;Chrome has already begun to deprecate and remove XSLT&lt;/strong&gt;. To improve browser security and protect users against memory-related…
+- [As of the next version of Chrome, XSLT will be gated behind a flag. Google have ... \| Hacker News](https://news.ycombinator.com/item?id=44991280) *(news.ycombinator.com · 2025-08-27T02:52:27)*
+  > …Show HN: JavaScript-free (X)HTML Includes As of the next version of Chrome, XSLT will be gated behind a flag. &lt;strong&gt;Google have also asked for it to be removed from the standard&lt;/strong&gt; .
 - [I'm strongly against the removal of XSLT support from browsers—I use both the Ja... \| Hacker News](https://news.ycombinator.com/item?id=45873669) *(news.ycombinator.com · 2025-11-22T16:19:19)*
-  > But I think that this website is being hyperbolic: I believe that Google&#x27;s stated security/maintenance justifications are genuine (but wildly misguided), and I certainly don&#x27;t believe that Google is paying Mozilla/Apple to drop XSLT support...
-- [&gt; The lack of support of XSLT 2.0 in browsers is a major issue, ... for who? \| Hacker News](https://news.ycombinator.com/item?id=45782062) *(news.ycombinator.com · 2025-11-02T11:41:47)*
-  > We might see real world usage of these technologies had browser vendors not frozen them out
+  > Fix any libxslt security issues immediately, instead of &lt;strong&gt;leaving it enabled for 18 months until it&#x27;s fully deprecated&lt;/strong&gt;.
+- [Drop-in XSLT replacement for browsers (Chrome Beta broke native XSLT) \| Hacker News](https://news.ycombinator.com/item?id=46780863) *(news.ycombinator.com · 2026-01-27T14:59:57)*
+  > &lt;strong&gt;Chrome is deprecating native XSLTProcessor&lt;/strong&gt; (warnings in 143+, full removal in 164/Aug 2027).
+- [Chrome and Edge are removing XSLT: what breaks and what does not \| Hacker News](https://news.ycombinator.com/item?id=50134617) *(news.ycombinator.com · 2026-10-19T16:41:43)*
+  > XSLT is not going away, &lt;strong&gt;it is only in-browser XSLT which is removed&lt;/strong&gt;. If you are happy with XSLT there is no need to abandon it. Just perform the transformation on the backend.
+- [Death Comes for XSLT \| Hacker News](https://news.ycombinator.com/item?id=50371408) *(news.ycombinator.com · 2026-11-18T12:50:00)*
+  > But there&#x27;s a 2.0 (vastly better!), a 3.0, and at the same time the &lt;strong&gt;browsers decided not to support xslt, a 4.0&lt;/strong&gt;.
+- [Removing XSLT for a more secure browser \| Hacker News](https://news.ycombinator.com/item?id=45823059) *(news.ycombinator.com · 2025-11-07T23:04:05)*
+  > comment: &lt;strong&gt;There are only two cross-platform libraries built for it: libxslt and Saxon&lt;/strong&gt;. Saxon seriously lacks ergonomics to say the least.
+- [Removing XSLT from browsers was long overdue and I'm saying that as ex-maintaine... \| Hacker News](https://news.ycombinator.com/item?id=45955183) *(news.ycombinator.com · 2025-11-20T14:08:12)*
+  > Hacker News new \| past \| comments \| ask \| show \| jobs \| submit login · Having flashbacks of “&lt;!--\[if IE 6\]&gt; &lt;script src=&quot;fix-ie6.js&quot;&gt;&lt;/script&gt; &lt;!\[endif\]--&gt;” · Not sure how you…
+- [A few things to note: - This isn't Chrome doing this unilaterally. https://githu... \| Hacker News](https://news.ycombinator.com/item?id=44953117) *(news.ycombinator.com · 2025-08-29T12:36:44)*
+  > Speaking from personal experience, working on &lt;strong&gt;libxslt&lt;/strong&gt;... · not easy for many reasons beyond the complexity of &lt;strong&gt;XSLT&lt;/strong&gt; itself.
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -135,54 +149,53 @@ The following external publications and discussions explicitly link to or cite t
 
 - [Deprecate and remove XSLT \[435623334\] - Chromium](https://issues.chromium.org/issues/435623334) *(issues.chromium.org)* *(Cites: `https://chromestatus.com/feature/4709671889534976`)*
   > Chromium Sign in
-- [\[blink-dev\] Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg14983.html) *(mail-archive.com · 2025-10-24T00:00:00)* *(Cites: `https://chromestatus.com/feature/4709671889534976`)*
-  > \[blink-dev\] Intent to Deprecate and Remove: Deprecate and remove XSLT Skip to site navigation (Press enter) \[blink-dev\] Intent to Deprecate and Remove: Deprecate and remove XSLT Mason Freed Fri, 24 Oct 2025 14:58:43 -0700 Contact emails \[em...
 - [xslt · Issue #1310 · GoogleChrome/modern-web-guidance-src · GitHub](https://github.com/GoogleChrome/modern-web-guidance-src/issues/1310) *(github.com · 2026-08-14T17:30:47)* *(Cites: `https://chromestatus.com/feature/4709671889534976`)*
   > xslt · Issue #1310 · GoogleChrome/modern-web-guidance-src · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refresh your session. You signed out...
+- [\[blink-dev\] Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg14983.html) *(mail-archive.com · 2025-10-24T00:00:00)* *(Cites: `https://chromestatus.com/feature/4709671889534976`)*
+  > \[blink-dev\] Intent to Deprecate and Remove: Deprecate and remove XSLT Skip to site navigation (Press enter) \[blink-dev\] Intent to Deprecate and Remove: Deprecate and remove XSLT Mason Freed Fri, 24 Oct 2025 14:58:43 -0700 Contact emails \[em...
+- [\[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg17583.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/4709671889534976`)*
+  > \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Mason Freed Tue, 29 Sep 2026 14:09:29 -0700 I'm follow...
 - [\[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg17362.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/4709671889534976`)*
   > \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Mason Freed Thu, 03 Sep 2026 11:12:46 -0700 On Thu, Se...
+- [Re: \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg17612.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/4709671889534976`)*
+  > Re: \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Mason Freed Wed, 30 Sep 2026 08:45:43 -0700 Th...
 - [Chromium base browsers removing support for XSLT view \| InterSystems DC](https://community.intersystems.com/post/chromium-base-browsers-removing-support-xslt-view) *(community.intersystems.com · 2026-09-28T00:00:00)* *(Cites: `https://chromestatus.com/feature/4709671889534976`)*
   > Chromium base browsers removing support for XSLT view \| InterSystems DC Skip to main content Learning Documentation Community Open Exchange Ideas Portal Global Masters Certification Partner Directory Startup Hub Ask DC AI Language EN \| EN J...
-- [Re: \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT](http://www.mail-archive.com/blink-dev@chromium.org/msg17587.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/4709671889534976`)*
-  > Re: \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Deprecate and Remove: Deprecate and remove XSLT Mike Taylor Tue, 29 Sep 2026 15:20:34 -0700 LG...
 
 ## 📚 Platform Documentation & Specifications
 
-- [XSLTProcessor: XSLTProcessor() constructor - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/XSLTProcessor/XSLTProcessor) *(developer.mozilla.org)*
+- [mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/XSLTProcessor/XSLTProcessor) *(developer.mozilla.org)*
 - [xslt · Issue #1310 · GoogleChrome/modern-web-guidance-src · GitHub](https://github.com/GoogleChrome/modern-web-guidance-src/issues/1310) *(github.com)*
+- [Re: Issue #11523 Removal of XSLT from the web platform · Issue #12103 · whatwg/html · GitHub](https://github.com/whatwg/html/issues/12103) *(github.com)*
 - [1990759 - Investigate deprecation and removal of XSLT (deprecate and remove XSLT)](https://bugzilla.mozilla.org/show_bug.cgi?id=1990759) *(bugzilla.mozilla.org)*
-- [XSLTProcessor - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/XSLTProcessor) *(developer.mozilla.org)*
-- [Continuation of XSLT support in Firefox - Mozilla Connect](https://connect.mozilla.org/t5/ideas/continuation-of-xslt-support-in-firefox/idi-p/120838) *(connect.mozilla.org)*
-- [XSLTProcessor: removeParameter() method - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/XSLTProcessor/removeParameter) *(developer.mozilla.org)*
-- [Enterprise Firefox XSLT support timeline and planned removal \| Firefox Enterprise Support Forum \| Mozilla Support](https://support.mozilla.org/en-US/questions/1608248) *(support.mozilla.org)*
-- [XSLTProcessor: clearParameters() method - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/XSLTProcessor/clearParameters) *(developer.mozilla.org)*
+- [2025067 - (CVE-2026-6771) CSP strict-dynamic bypass: XSLT loads exempt from strict-dynamic enforcement, allowing same-origin stylesheet loading when host sources should be ignored](https://bugzilla.mozilla.org/show_bug.cgi?id=2025067) *(bugzilla.mozilla.org)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 64 result(s) found across 10 planned queries — **39 verified relevant**
+- **Brave Search:** 62 result(s) found across 10 planned queries — **41 verified relevant**
   - `"chromestatus.com/feature/4709671889534976" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (8 returned)
   - `"Deprecate and remove XSLT" API` — *Core feature API query* (8 returned)
   - `"Deprecate and remove XSLT" (blog OR tutorial OR guide OR "how to use")` — *Community tutorials and developer blogs* (8 returned)
   - `"v1.0" OR "www.w3" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Deprecate and remove XSLT" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"Deprecate and remove XSLT" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"deprecate" OR "remove" "XSLT" OR "XSLTProcessor" site:developer.chrome.com OR site:mozilla.org` — *Developer articles and migration guides on replacing browser XSLT rendering with modern JavaScript solutions.* (8 returned)
-  - `"XSLTProcessor" feature detection fallback "Saxon-JS" OR "Saxonica"` — *Code patterns for detecting XSLTProcessor support and falling back to modern JS XSLT engines.* (8 returned)
-  - `"libxslt" security vulnerability deprecate "XSLTProcessor" chromestatus` — *Telemetry, security rationale, and browser vendor status regarding the deprecation of XSLT and libxslt.* (8 returned)
-  - `"remove XSLT" OR "deprecating XSLT" site:news.ycombinator.com OR site:reddit.com/r/javascript` — *Developer community reactions, debates, and impact discussions regarding browser removal of client-side XSLT.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 18 result(s) found — **16 verified relevant**
-- **Twitter / X API v2:** *found 0 tweet(s)*
-- **Tweets found by web search:** 7 result(s) found — **0 verified relevant**
-- **Dev.to Community Blogs:** 0 result(s) found — **1 verified relevant**
+  - `XSLT removal Chrome migration OR replace XSLTProcessor JavaScript` — *Searches for practical developer guides, tutorials, and migration strategies to replace client-side XSLT and XSLTProcessor with JavaScript libraries or backend rendering.* (8 returned)
+  - `"XSLTProcessor" deprecation OR alternative JS polyfill OR SaxonJS code` — *Finds JavaScript code examples, polyfills, and WebIDL API usage for replacing legacy XSLTProcessor with modern JS XML transformation libraries.* (8 returned)
+  - `"deprecate XSLT" OR "remove XSLT" site:chromestatus.com OR site:bugs.chromium.org OR site:bugzilla.mozilla.org` — *Tracks official browser engine intent to deprecate and remove XSLT across Blink, Gecko, and WebKit.* (8 returned)
+  - `client side XSLT browser deprecation libxslt site:news.ycombinator.com OR site:reddit.com/r/javascript` — *Gathers developer community sentiment, security vulnerability debates, and web ecosystem discussions on client-side XSLT removal.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 16 result(s) found — **15 verified relevant**
+- **Twitter / X API v2:** *HTTP 402*
+- **Tweets found by web search:** 6 result(s) found — **0 verified relevant**
+- **Dev.to Community Blogs:** 0 result(s) found — **2 verified relevant**
 - **Hacker News Algolia:** 3 result(s) found — **3 verified relevant**
 - **Standards Positions:** 1 result(s) found — **1 verified relevant**
 - **Engine Bug Trackers:** 6 result(s) found — **1 verified relevant**
 - **Baseline (baseline.dev):** *limited*
 - **NPM Registry:** 6 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "xslt", shared with 1 other ChromeStatus feature(s)*
-- **Web Platform Tests (wpt.fyi):** *group "xslt": Chrome 60% passing (stable)*
+- **Web Platform Tests (wpt.fyi):** *group "xslt": Chrome 57.1% passing (stable)*
 
 ### Content Inspected
 

@@ -1,6 +1,6 @@
 # Renewed HTML insertion&streaming methods
 
-> **Report Week:** 2026-W49 | **Milestone:** Chrome 157 | **Category:** Enabled by default
+> **Report Week:** 2026-W50 | **Milestone:** Chrome 157 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ Updating HTML dynamically from script has multiple disjointed API, each with its
 
 ## Ecosystem Status
 
-- **Momentum:** Quiet (0 points since 2026-11-02; footprint 430 points)
+- **Momentum:** Moderate (+60 points since 2026-11-09; footprint 440 points)
 - **Standards Alignment:** Partial Multi-Engine Interest
-- **Sentiment:** Positive
-- **Executive Take:** The Renewed HTML Insertion & Streaming API modernizes dynamic DOM updates by replacing fragmented, legacy methods like \`insertAdjacentHTML\` and \`createContextualFragment\` with clean positional helpers (\`appendHTML\`, \`prependHTML\`, \`beforeHTML\`, \`afterHTML\`) and native \`WritableStream\`-backed streaming setters (\`streamHTML\`, \`streamAppendHTML\`). Led by Chromium's rollout, the feature unifies sanitization, script execution controls, and Trusted Types integration into a coherent developer experience.
+- **Sentiment:** Cautiously Optimistic
+- **Executive Take:** The Renewed HTML Insertion & Streaming Methods feature—part of the broader Declarative Partial Updates initiative—consolidates dynamic markup manipulation into a single, orthogonal suite of static and streaming DOM APIs (including \`appendHTML\`, \`beforeHTML\`, \`streamAppendHTML\`, and unsafe/sanitized variants). By replacing legacy, disjointed mechanisms like \`insertAdjacentHTML\` and \`innerHTML\` with native WritableStreams, explicit script execution options, and Trusted Types support, it streamlines client-side DOM updating. While shipped and enabled by default in Chrome 157, the feature is progressing through the WHATWG HTML specification process with strong cross-vendor backing.
 
 ### Recommendations
-- Actionable Advice: Web teams can start experimenting with these APIs for progressive enhancement—such as piping streamed network responses directly into DOM elements—while utilizing feature detection (\`'appendHTML' in Element.prototype\`) and available polyfills to gracefully fall back to \`insertAdjacentHTML\` or manual stream handling in browsers where implementation is still underway.
+- Actionable Advice: Development teams building server-driven or stream-heavy web apps should begin adopting these APIs through progressive enhancement, using feature detection (\`'streamAppendHTML' in Element.prototype\`) alongside available polyfills. Teams should test positional methods in Chrome 157 while keeping production fallbacks active until stable Safari and Firefox releases ship native support.
 - Shipping enabled by default in Chrome 157. Developers can begin adopting in production with progressive feature detection.
 - Standards Activity (WebKit): Latest discussion from @o-t-w: "This feature is due to ship in \[Chrome 154\](https://developer.chrome.com/blog/chrome-154-beta?hl=en#renewed\_html\_insertion\_and\_streaming\_methods). Moz..."
 - Standards Activity (Mozilla): Latest discussion from @zcorpan: "Generally we want 7 days to pass. This has happened here. 🙂..."
@@ -33,66 +33,70 @@ Updating HTML dynamically from script has multiple disjointed API, each with its
 
 *group-level data: web-features [`domparser`](https://webstatus.dev/features/domparser)*
 
-- Share of tests passing in the web-features group `domparser` on [wpt.fyi](https://wpt.fyi/results?q=feature:domparser) (via webstatus.dev) — stable: Chrome 90.5% · Edge 90.5% · Firefox 95.2% · Safari 81%; experimental: Chrome 90.5% · Edge 90.5% · Firefox 95.2% · Safari 90.5%
+- Share of tests passing in the web-features group `domparser` on [wpt.fyi](https://wpt.fyi/results?q=feature:domparser) (via webstatus.dev) — stable: Chrome 90.9% · Edge 90.9% · Firefox 95.5% · Safari 77.3%; experimental: Chrome 90.9% · Edge 90.9% · Firefox 95.5% · Safari 86.4%
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [loaiamr.com](https://www.loaiamr.com/blog/appendhtml-streamappendhtml) *(loaiamr.com)*
-  > The \*\*"Renewed HTML insertion & streaming methods"\*\* initiative (part of the broader \*Declarative Partial Updates\* web platform push) solves a long-standing developer pain point: updating existing documents dynamically with markup has historically re...
-- [Renewed HTML insertion&streaming methods — Chrome 152 — chrome platform showcase](https://chrome-platform-showcase.com/v152/renewed-html-insertion-streaming-methods) *(chrome-platform-showcase.com)*
-  > Renewed HTML insertion&streaming methods — Chrome 152 — chrome platform showcase Shipped in Chrome 154 · listed in Chrome 148, 151 and 152 ChromeStatus records a desktop ship in Chrome 154, which has no page for this feature. It was listed against Ch...
-- [Streaming HTML - Ollie Williams](https://olliewilliams.xyz/blog/streaming-html) *(olliewilliams.xyz)*
-  > This allows developers to pipe network responses (such as a \`fetch()\` call processed via \`TextDecoderStream\`) straight into a DOM node so content parses and paints progressively as chunks arrive
 - [daily.dev](https://daily.dev/posts/declarative-partial-updates-5buxplifg) *(daily.dev)*
-  > They emphasize how the combination of declarative out-of-order placeholders (\`&lt;template for&gt;\`) and imperative streaming setters reduces the need to rely on heavy JavaScript client-side frameworks for basic partial page updates and island architecture...
-- [livecast.co.jp](https://www.livecast.co.jp/magazine/html-insertion-api-streaming-trusted-types) *(livecast.co.jp)*
-  > Because dynamic markup insertion is a classic vector for DOM-based XSS, analysts examine how \`createParserOptions\` allows Trusted Types policies to vet options directly rather than forcing developers to manually string-sanitize chunks or rely on thir...
+  > The \*\*Renewed HTML Insertion & Streaming Methods\*\* feature (part of the browser Web Platform \*\*Declarative Partial Updates\*\* initiative) addresses long-standing fragmentation in dynamic DOM manipulation Emphasizes the reduction in framework overhead:...
+- [Declarative partial updates  \|  Web Platform  \|  Chrome for Developers](https://developer.chrome.com/docs/web-platform/declarative-partial-updates) *(developer.chrome.com)*
+  > The \*\*Renewed HTML Insertion & Streaming Methods\*\* feature (part of the browser Web Platform \*\*Declarative Partial Updates\*\* initiative) addresses long-standing fragmentation in dynamic DOM manipulation Effectively modernizes and replaces legacy patt...
+- [google.com](https://groups.google.com/a/chromium.org/g/blink-dev/c/FAqz78iLGdc/m/2jaxSFYWAwAJ) *(groups.google.com)*
+  > Previously, developers had to navigate disjointed APIs—such as \`innerHTML\`, \`outerHTML\`, \`insertAdjacentHTML\`, \`createContextualFragment\`, and \`setHTML\`/\`setHTMLUnsafe\`—each carrying inconsistent behaviors regarding sanitization, script execution, an...
+- [Out-of-Order (OOO) HTML Streaming  \|  Modern Web Guidance  \|  Chrome for Developers](https://developer.chrome.com/docs/modern-web-guidance/guides/performance/out-of-order-html-streaming) *(developer.chrome.com)*
+  > This feature consolidates dynamic markup insertion into a unified, orthogonal suite of \*\*24 methods\*\* This feature consolidates dynamic markup insertion into a unified, orthogonal suite of \*\*24 methods\*\* covering static strings and Web Streams, safe ...
+- [sakupi01.com](https://studio.sakupi01.com/whatwg/declarative-partial-updates/renewed-html-insertion-and-streaming-methods) *(studio.sakupi01.com)*
+  > This feature consolidates dynamic markup insertion into a unified, orthogonal suite of \*\*24 methods\*\* covering static strings and Web Streams, safe (sanitized) and unsafe operations, and specific DOM positions \*\*Positional Static Methods\*\*
+- [chrome-platform-showcase.com](https://chrome-platform-showcase.com/v152/renewed-html-insertion-streaming-methods/streaming-html) *(chrome-platform-showcase.com)*
+  > Developers can pipe network text streams (e.g., via \`fetch()\` or \`Response.textStream()\`) directly into target DOM nodes without manually buffering string chunks Offers practical code samples demonstrating \`response.body.pipeTo(element.streamAppendHT...
+- [How Declarative Partial Updates Work in HTML](https://www.freecodecamp.org/news/how-declarative-partial-updates-work-in-html) *(freecodecamp.org)*
+  > \*\*freeCodeCamp – "How Declarative Partial Updates Work in HTML"\*\* Explores how server-side rendering (SSR) frameworks (like Next.js, Astro, or Remix) can leverage native stream writers instead of shipping large JavaScript hydration client runtimes
+- [JavaScript Gets a New Set of HTML Insertion APIs — Amit Merchant — A blog on PHP, JavaScript, and more](https://www.amitmerchant.com/javascript-gets-a-new-set-of-html-insertion-apis) *(amitmerchant.com)*
+  > \*\*Amit Merchant – "JavaScript Gets a New Set of HTML Insertion APIs"\*\*
+- [chrome-platform-showcase.com](http://chrome-platform-showcase.com/v152/renewed-html-insertion-streaming-methods/server-stream-lab) *(chrome-platform-showcase.com)*
+  > \*\*Chrome Platform Showcase & Code Demos\*\*
 - [\[blink-dev\] Intent to Ship: Renewed HTML insertion&streaming methods](http://www.mail-archive.com/blink-dev@chromium.org/msg16984.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Ship: Renewed HTML insertion&streaming methods Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: Renewed HTML insertion&streaming methods Chromestatus Thu, 16 Jul 2026 08:40:50 -0700 Contact emails \[email&#160;pr...
 - [\[blink-dev\] Ready for Developer Testing: Renewed HTML insertion&streaming methods](http://www.mail-archive.com/blink-dev@chromium.org/msg16159.html) *(mail-archive.com)*
   > \[blink-dev\] Ready for Developer Testing: Renewed HTML insertion&streaming methods Skip to site navigation (Press enter) \[blink-dev\] Ready for Developer Testing: Renewed HTML insertion&streaming methods Chromestatus Tue, 24 Mar 2026 04:52:00 -0700 Con...
-- [Chrome 157 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/157) *(chromestatus.com · 2026-11-03T00:00:00)*
-  > &lt;strong&gt;Positional methods (before/after/append/prepend/replaceWith) that take HTML as argument, effectively replacing insertAdjacentHTML&lt;/strong&gt;. Streaming methods (stream{Append}HTML{Unsafe}) which return a WritableStream, receiving text as input ...
+- [04 · home](https://declarative-partial-updates.paulkinlan-ea.deno.net/04) *(declarative-partial-updates.paulkinlan-ea.deno.net)*
+  > 04 · home &larr; back to index 04. Navigation API + DPU Links inside this demo are intercepted by navigation.addEventListener('navigate') , fetched as fragments, and streamed into #content via streamHTMLUnsafe() . URL and history both behave correctl...
+- [02 · Streaming fetch](https://declarative-partial-updates.paulkinlan-ea.deno.net/02) *(declarative-partial-updates.paulkinlan-ea.deno.net)*
+  > 02 · Streaming fetch &larr; back to index 02. streamHTML into an element A static page loads first. A button kicks off a fetch() whose body is piped into a target element via streamHTMLUnsafe() . Tokens appear as they arrive on the wire. stream into ...
+- [03 · HTMX emulation](https://declarative-partial-updates.paulkinlan-ea.deno.net/03) *(declarative-partial-updates.paulkinlan-ea.deno.net)*
+  > 03 · HTMX emulation &larr; back to index 03. htmx-style attributes, in 40 lines A tiny client (~40 lines) wires data-get , data-target and data-swap to streamed partial updates. No library. Add data-get="/path" to any element and it works. load news ...
 - [Re: \[blink-dev\] Re: Intent to Ship: Renewed HTML insertion&streaming methods](http://www.mail-archive.com/blink-dev@chromium.org/msg17089.html) *(mail-archive.com)*
-  > &gt;&gt; &gt;&gt; &gt;&gt; &gt;&gt; -- Dan &gt;&gt; &gt;&gt; &gt;&gt; &gt;&gt; ... to Ship: Renewed HTML &gt;&gt; insertion&amp;streaming methods &gt;&gt; &gt;&gt; &gt;&gt; &gt;&gt; &gt;&gt; &gt;&gt; On Mon, Jul 20, 2026 at 8:03 PM &#x27;Dan Clark&#x...
+  > …the PRs are still marked as draft and so not &lt;strong&gt;officially requesting&lt;/strong&gt; review yet, right? We&#x27;re worried that may mean people don&#x27;t realize that their window for providing feedback may be…
+- [Chrome 157 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/157) *(chromestatus.com · 2026-11-03T00:00:00)*
+  > &lt;strong&gt;Positional methods (before/after/append/prepend/replaceWith) that take HTML as argument&lt;/strong&gt;, effectively replacing insertAdjacentHTML.
 - [RE: \[blink-dev\] Re: Intent to Ship: Renewed HTML insertion&streaming methods](http://www.mail-archive.com/blink-dev@chromium.org/msg17049.html) *(mail-archive.com)*
-  > Draft versions of both exist in isolation but they would all need to be rebased on top of the stack: https://github.com/whatwg/html/pull/12528 (positional methods to replace insertAdjacentHTML) https://github.com/whatwg/html/pull/11631 (streamHTML\*) ...
+  > On top of them there are going to be two PRs. · &lt;strong&gt;Draft versions of both exist&lt;/strong&gt; in · -- Dan From: Noam Rosenthal &lt;\[email ... to Ship: Renewed HTML insertion&amp;streaming methods On Mon, Jul 20…
 - [Re: \[blink-dev\] Re: Intent to Ship: Renewed HTML insertion&streaming methods](http://www.mail-archive.com/blink-dev@chromium.org/msg17088.html) *(mail-archive.com)*
-  > &gt; &gt; &gt; &gt; -- Dan &gt; &gt; &gt; &gt; \*From:\* ... Intent to Ship: Renewed HTML &gt; insertion&amp;streaming methods &gt; &gt; &gt; &gt; &gt; &gt; On Mon, Jul 20, 2026 at 8:03 PM &#x27;Dan Clark&#x27; via blink-dev &lt; &gt; \[email protected\]...
+  > …PR landing in HTML, it looks like the PRs are &lt;strong&gt;still marked as draft and so not officially requesting review yet&lt;/strong&gt;, right?
 - [Re: \[blink-dev\] Re: Intent to Ship: Renewed HTML insertion&streaming methods](http://www.mail-archive.com/blink-dev@chromium.org/msg17005.html) *(mail-archive.com)*
-  > Draft versions of both exist in isolation but they would all need to be rebased on top of the stack: https://github.com/whatwg/html/pull/12528 (positional methods to replace insertAdjacentHTML) https://github.com/whatwg/html/pull/11631 (streamHTML\*) ...
+  > On Mon, Jul 20, 2026 at 8:03 PM ... to make this into a consistent &lt;strong&gt;API&lt;/strong&gt; surface! &gt; &gt; This seems like something the TAG should have a chance to look at, would you mind filing a TAG review?
 - [Chrome Release 157](https://chromestatuslite.com/?version=157) *(chromestatuslite.com)*
-  > Add \`styleDuration\` and ... Frame API, enabling developers to distinguish style and layout times. # This feature was specified in this Spec. Expose multiple HTML setting methods that provide a coherent story for dynamically inserting markup into an e...
+  > Renewed HTML insertion&amp;streaming methods: &lt;strong&gt;Positional methods (before/after/append/prepend/replaceWith) that take HTML as argument&lt;/strong&gt;, effectively replacing insertAdjacentHTML.
+- [Declarative Partial Updates: Streaming HTML Where It Matters Most - DEV Community](https://dev.to/shidhincr/declarative-partial-updates-streaming-html-where-it-matters-most-3aho) *(dev.to · 2026-09-25T12:31:48)*
+  > &lt;strong&gt;The first one needs no JavaScript at all&lt;/strong&gt;. The second one fills the gap for content that can&#x27;t come from the initial HTML response.
+- [Streaming HTML Out of Order Without JavaScript (2026)](https://umesh-malik.com/blog/streaming-html-out-of-order-without-javascript) *(umesh-malik.com · 2026-07-13T18:30:00)*
+  > Use the declarative techniques for the initial render; &lt;strong&gt;layer the JS streamHTML methods on top only for genuinely post-load updates&lt;/strong&gt;.
+- [Less JS, more platform: A hands-on test of Declarative Partial Updates \| Amanda Vilela \| Frontend Specialist](https://amandavilela.me/blog/declarative-partial-updates-hands-on-test) *(amandavilela.me · 2026-08-20T00:00:00)*
+  > While JavaScript already offers ways to inject &lt;strong&gt;HTML&lt;/strong&gt; such as setHTML, setHTMLUnsafe, innerHTML, outerHTML, createContextualFragment, and…
 - [Re: \[blink-dev\] Re: Intent to Ship: Renewed HTML insertion&streaming methods](http://www.mail-archive.com/blink-dev@chromium.org/msg17148.html) *(mail-archive.com)*
-  > Update: Using the new Github stacked PR feature, we now have a stack of non-draft PRs at &lt;strong&gt;https://github.com/whatwg/html/pull/12758&lt;/strong&gt; in the last week. It is being reviewed by Mozilla folks. We&#x27;ve found a few issues and fixed them ...
+  > Update: Using the new Github stacked PR feature, we now have a stack of non-draft PRs at https://github.com/whatwg/&lt;strong&gt;html&lt;/strong&gt;/pull/12758 in the last week.
+- [Re: \[blink-dev\] Re: Intent to Ship: Renewed HTML insertion&streaming methods](http://www.mail-archive.com/blink-dev@chromium.org/msg17090.html) *(mail-archive.com)*
+  > On top of them there are going to be two PRs. Draft versions of both · &lt;strong&gt;exist in isolation but they would all need to be rebased on top&lt;/strong&gt; of the
 - [Re: \[blink-dev\] Re: Intent to Ship: Renewed HTML insertion&streaming methods](http://www.mail-archive.com/blink-dev@chromium.org/msg17149.html) *(mail-archive.com)*
-  > That plan sounds good. LGTM1 to ship in 154, provided we continue to address any concerns or feedback that come in up to that point · On Wednesday, August 12, 2026 at 3:04:40 AM UTC-7 \[email protected\] wrote: &gt; Update: &gt; Using the new Github st...
-- [Re: \[blink-dev\] Re: Intent to Ship: Renewed HTML insertion&streaming methods](http://www.mail-archive.com/blink-dev@chromium.org/msg17151.html) *(mail-archive.com)*
-  > Skip to site navigation (Press enter) · Re: \[blink-dev\] Re: Intent to Ship: Renewed HTML insertion&amp;streaming methods · Rick Byers Wed, 12 Aug 2026 08:09:52 -0700 · LGTM2 On Wed, Aug 12, 2026 at 11:06 AM &#x27;Dan Clark&#x27; via blink-dev &lt; \[e...
+  > …later in August as folks are on OOO. I am &lt;strong&gt;suggesting again to ship this in M154&lt;/strong&gt; (branching at end of August), allowing spec reviewers ample time to raise objections or make additional…
 - [Re: \[blink-dev\] Re: Intent to Ship: Renewed HTML insertion&streaming methods](http://www.mail-archive.com/blink-dev@chromium.org/msg17190.html) *(mail-archive.com)*
-  > Skip to site navigation (Press enter) · Re: \[blink-dev\] Re: Intent to Ship: Renewed HTML insertion&amp;streaming methods · Alex Russell Mon, 17 Aug 2026 11:39:18 -0700 · LGTM3; very excited to see these landing. On Wednesday, August 12, 2026 at 8:09:...
-- [Re: \[blink-dev\] Re: Intent to Ship: Renewed HTML insertion&streaming methods](http://www.mail-archive.com/blink-dev@chromium.org/msg17103.html) *(mail-archive.com)*
-  > Thanks Noam! I saw this news that might be helpful here: https://github.blog/changelog/2026-07-30-stacked-pull-requests-are-now-in-public-preview/ · On Wednesday, July 29, 2026 at 2:02:34 PM UTC-7 \[email protected\] wrote: &gt; &gt;&gt; &gt; &gt;&gt; ...
-- [Chrome Declarative Partial Updates: Native HTML Streaming in 148 \| byteiota](https://byteiota.com/chrome-declarative-partial-updates-native-html-streaming-in-148) *(byteiota.com · 2026-06-04T05:07:53)*
-  > Chrome is shipping something the web platform has needed for twenty years: &lt;strong&gt;a native way to stream HTML into specific DOM slots as server data resolves — no JavaScript library required&lt;/strong&gt;.
+  > LGTM2 On Wed, Aug 12, 2026 at 11:06 AM &#x27;Dan Clark&#x27; via blink-dev &lt; \[email protected\]&gt; wrote: That plan sounds good. &lt;strong&gt;LGTM1 to ship in 154&lt;/strong&gt;, provided we continue to address any concerns or…
 - [Declarative partial updates  \|  Web Platform  \|  Chrome for Developers](https://developer.chrome.com/blog/declarative-partial-updates) *(developer.chrome.com · 2026-09-08T00:00:00)*
-  > See the explainer for more details ... in many ways, including &lt;strong&gt;processing &lt;template for&gt; instructions as they are added to the main document and deferring defer scripts until the end of the stream&lt;/strong&gt;....
-- [JavaScript Gets a New Set of HTML Insertion APIs — Amit Merchant — A blog on PHP, JavaScript, and more](https://www.amitmerchant.com/javascript-gets-a-new-set-of-html-insertion-apis) *(amitmerchant.com · 2026-11-24T04:18:54)*
-  > There’s also a streaming Unsafe variant, such as streamAppendHTMLUnsafe(), when you need the behaviour provided by the unsafe insertion methods.
-- [How Declarative Partial Updates Work in HTML](https://www.freecodecamp.org/news/how-declarative-partial-updates-work-in-html) *(freecodecamp.org · 2026-05-29T20:20:47)*
-  > That means &lt;strong&gt;declarative patching applies inside that parsed fragment&lt;/strong&gt;. It doesn&#x27;t automatically search the whole existing document and update old placeholders outside the fragment. This distinction matters because document streami...
-- [Microsoft Edge 157 web platform release notes (Nov. 5, 2026) - Microsoft Edge Developer documentation \| Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/release-notes/157) *(learn.microsoft.com · 2026-11-19T08:58:25)*
-  > Additionally, you can set the runScripts option to true when calling any of the unsafe HTML insertion or streaming methods, to allow the method to run scripts in a similar fashion to createContextualFragment(). Trusted Types policies can also overrid...
+  > Learn about new out-of-order streaming capabilities and the renewed &lt;strong&gt;HTML insertion&lt;/strong&gt; and streaming methods available in Chrome.
 - [Declarative partial updates  \|  Web Platform  \|  Chrome for Developers](https://developer.chrome.com/blog/declarative-partial-updates?hl=en) *(developer.chrome.com · 2026-09-08T00:00:00)*
-  > Integration of streaming with the Trusted Types API requires using a new createParserOptions method which allows injecting a sanitizer to any HTML setting operation.
-- [Trusted Types](https://w3c.github.io/trusted-types/dist/spec) *(w3c.github.io · 2024-05-14T00:00:00)*
-  > Note: When enforcing Trusted Types on HTML injection sinks that parse markup (such as setHTMLUnsafe() or innerHTML), a TrustedHTMLParserOptions object (obtained from createParserOptions or provided by a default policy) allows raw strings to be parsed...
-- [HTML Standard — Dynamic markup insertion, DOM parsing and serialization APIs, HTML sanitization（日本語訳）](https://triple-underscore.github.io/HTML-dynamic-markup-insertion-ja.html) *(triple-underscore.github.io)*
-  > \`TRUSTED-TYPES$r は施行され， %options は \`TrustedHTMLParserOptions$I ~objでない 【したがって \`SetHTMLUnsafeOptions$I 辞書である】下では、 次に挙げる場合に \`TypeError$E が投出される · ある\`既定の施策$が \`createParserOptions$c ~callbackを定義...
-- [Declarative partial updates  \|  Web Platform  \|  Chrome for Developers](https://developer.chrome.com/docs/web-platform/declarative-partial-updates) *(developer.chrome.com · 2026-09-08T00:00:00)*
-  > These &quot;unsafe&quot; methods switch off the sanitizer by default, and you can specify a custom sanitizer if you want. These methods also allow scripts to be run with an optional runScripts option—which defaults to false. Like setHTML, setHTMLUnsa...
-- [Declarative Partial Updates: Out-of-Order HTML Streaming Without a Framework - DEV Community](https://dev.to/grimicorn/declarative-partial-updates-out-of-order-html-streaming-without-a-framework-1086) *(dev.to · 2026-08-22T08:06:02)*
-  > Every one has an Unsafe twin. The naming is the whole point: &lt;strong&gt;the plain versions sanitize by default, the Unsafe versions do not and additionally accept runScripts: true if you actually want scripts to execute&lt;/strong&gt;.
+  > Add the HTML as the last child of the element · appendHTMLUnsafe(html, options); · &lt;strong&gt;streamAppendHTMLUnsafe&lt;/strong&gt;(options);
+- [Intent to Prototype: Declarative Document Patching](https://groups.google.com/a/chromium.org/g/blink-dev/c/fdsXPaSLWZs/m/RvVFbvtxCAAJ) *(groups.google.com · 2025-07-11T00:00:00)*
+  > Stream HTML content out of order, and &lt;strong&gt;update&lt;/strong&gt; an existing document with a stream of encoded &quot;patches&quot; that modify its existing content · On its own, this provides a performance…
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -102,46 +106,49 @@ The following external publications and discussions explicitly link to or cite t
   > \[blink-dev\] Intent to Ship: Renewed HTML insertion&streaming methods Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: Renewed HTML insertion&streaming methods Chromestatus Thu, 16 Jul 2026 08:40:50 -0700 Contact emails \[ema...
 - [\[blink-dev\] Ready for Developer Testing: Renewed HTML insertion&streaming methods](http://www.mail-archive.com/blink-dev@chromium.org/msg16159.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5054329641893888`)*
   > \[blink-dev\] Ready for Developer Testing: Renewed HTML insertion&streaming methods Skip to site navigation (Press enter) \[blink-dev\] Ready for Developer Testing: Renewed HTML insertion&streaming methods Chromestatus Tue, 24 Mar 2026 04:52:00...
+- [New HTML setters by tunetheweb · Pull Request #46127 · mdn/content · GitHub](https://github.com/mdn/content/pull/46127) *(github.com)* *(Cites: `https://chromestatus.com/feature/5054329641893888`)*
+  > …Chrome Status: &lt;strong&gt;https://chromestatus.com/feature/5054329641893888&lt;/strong&gt; Spec PR: whatwg/html#12753
 - [HTML enhanced setter and streaming methods · Issue #4117 · web-platform-dx/web-features · GitHub](https://github.com/web-platform-dx/web-features/issues/4117) *(github.com · 2026-06-17T18:03:04)* *(Cites: `https://chromestatus.com/feature/5054329641893888`)*
   > HTML enhanced setter and streaming methods · Issue #4117 · web-platform-dx/web-features · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refres...
-- [New HTML setters by tunetheweb · Pull Request #46127 · mdn/content · GitHub](https://github.com/mdn/content/pull/46127) *(github.com)* *(Cites: `https://chromestatus.com/feature/5054329641893888`)*
-  > New HTML setters by tunetheweb · Pull Request #46127 · mdn/content · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refresh your session. You s...
-- [Move TrustedParserOptions to TrustedHTMLParserOptions by tunetheweb · Pull Request #30463 · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/pull/30463) *(github.com)* *(Cites: `https://chromestatus.com/feature/5054329641893888`)*
-  > Move TrustedParserOptions to TrustedHTMLParserOptions by tunetheweb · Pull Request #30463 · mdn/browser-compat-data · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab...
+- [04 · home](https://declarative-partial-updates.paulkinlan-ea.deno.net/04) *(declarative-partial-updates.paulkinlan-ea.deno.net)* *(Cites: `https://github.com/WICG/declarative-partial-updates/blob/main/dynamic-markup-revamped-explainer.md`)*
+  > 04 · home &larr; back to index 04. Navigation API + DPU Links inside this demo are intercepted by navigation.addEventListener('navigate') , fetched as fragments, and streamed into #content via streamHTMLUnsafe() . URL and history both behav...
+- [02 · Streaming fetch](https://declarative-partial-updates.paulkinlan-ea.deno.net/02) *(declarative-partial-updates.paulkinlan-ea.deno.net)* *(Cites: `https://github.com/WICG/declarative-partial-updates/blob/main/dynamic-markup-revamped-explainer.md`)*
+  > 02 · Streaming fetch &larr; back to index 02. streamHTML into an element A static page loads first. A button kicks off a fetch() whose body is piped into a target element via streamHTMLUnsafe() . Tokens appear as they arrive on the wire. st...
+- [03 · HTMX emulation](https://declarative-partial-updates.paulkinlan-ea.deno.net/03) *(declarative-partial-updates.paulkinlan-ea.deno.net)* *(Cites: `https://github.com/WICG/declarative-partial-updates/blob/main/dynamic-markup-revamped-explainer.md`)*
+  > 03 · HTMX emulation &larr; back to index 03. htmx-style attributes, in 40 lines A tiny client (~40 lines) wires data-get , data-target and data-swap to streamed partial updates. No library. Add data-get="/path" to any element and it works. ...
 
 ## 📚 Platform Documentation & Specifications
 
-- [HTML enhanced setter and streaming methods · Issue #4117 · web-platform-dx/web-features · GitHub](https://github.com/web-platform-dx/web-features/issues/4117) *(github.com)*
-- [New HTML setters by tunetheweb · Pull Request #46127 · mdn/content · GitHub](https://github.com/mdn/content/pull/46127) *(github.com)*
-- [Move TrustedParserOptions to TrustedHTMLParserOptions by tunetheweb · Pull Request #30463 · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/pull/30463) *(github.com)*
-- [8.4 Dynamic markup insertion](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html) *(html.spec.whatwg.org)*
-- [declarative-partial-updates/patching-explainer.md at main · WICG/declarative-partial-updates · GitHub](https://github.com/WICG/declarative-partial-updates/blob/main/patching-explainer.md) *(github.com)*
-- [HTML Standard, Edition for Web Developers](https://html.spec.whatwg.org/dev/dynamic-markup-insertion.html) *(html.spec.whatwg.org)*
-- [\[Sanitizer API\] Implement streamHTML and streamAppendHTML by hjanuschka · Pull Request #82617 · WebKit/WebKit · GitHub](https://github.com/WebKit/WebKit/pull/82617) *(github.com)*
 - [Coherent story for HTML-setting methods · Issue #11669 · whatwg/html · GitHub](https://github.com/whatwg/html/issues/11669) *(github.com)*
+- [8.4 Dynamic markup insertion](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html) *(html.spec.whatwg.org)*
+- [Element: setHTMLUnsafe() method - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTMLUnsafe) *(developer.mozilla.org)*
+- [Element: appendHTMLUnsafe() method - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/appendHTMLUnsafe) *(developer.mozilla.org)*
+- [New HTML setters by tunetheweb · Pull Request #46127 · mdn/content · GitHub](https://github.com/mdn/content/pull/46127) *(github.com)*
+- [HTML enhanced setter and streaming methods · Issue #4117 · web-platform-dx/web-features · GitHub](https://github.com/web-platform-dx/web-features/issues/4117) *(github.com)*
+- [modern-web-guidance/skills/modern-web-guidance/guides/performance/out-of-order-html-streaming.md at main · GoogleChrome/modern-web-guidance · GitHub](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/performance/out-of-order-html-streaming.md) *(github.com)*
+- [modern-web-guidance-src/guides/performance/out-of-order-html-streaming/guide.md at main · GoogleChrome/modern-web-guidance-src · GitHub](https://github.com/GoogleChrome/modern-web-guidance-src/blob/main/guides/performance/out-of-order-html-streaming/guide.md) *(github.com)*
+- [HTML Standard, Edition for Web Developers](https://html.spec.whatwg.org/dev/dynamic-markup-insertion.html) *(html.spec.whatwg.org)*
+- [ShadowRoot: appendHTMLUnsafe() method - Web APIs \| MDN](https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/appendHTMLUnsafe) *(developer.mozilla.org)*
 - [GitHub - WICG/declarative-partial-updates · GitHub](https://github.com/WICG/declarative-partial-updates) *(github.com)*
-- [GitHub - foolip/declarative-partial-updates · GitHub](https://github.com/foolip/declarative-partial-updates) *(github.com)*
-- [declarative-partial-updates/fragment-include-explainer.md at main · WICG/declarative-partial-updates · GitHub](https://github.com/WICG/declarative-partial-updates/blob/main/fragment-include-explainer.md) *(github.com)*
-- [GitHub - shuta13/web-standards-spa: SPA with Web Standards · GitHub](https://github.com/shuta13/web-standards-spa) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 65 result(s) found across 11 planned queries — **36 verified relevant**
+- **Brave Search:** 62 result(s) found across 11 planned queries — **36 verified relevant**
   - `"chromestatus.com/feature/5054329641893888" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (8 returned)
-  - `"github.com/WICG/declarative-partial-updates/blob/main/dynamic-markup-revamped-explainer.md" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (2 returned)
+  - `"github.com/WICG/declarative-partial-updates/blob/main/dynamic-markup-revamped-explainer.md" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (5 returned)
   - `"Renewed HTML insertion&streaming methods" API` — *Core feature API query* (8 returned)
   - `"Renewed HTML insertion&streaming methods" (blog OR tutorial OR guide OR "how to use")` — *Community tutorials and developer blogs* (8 returned)
   - `"one-shot" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Renewed HTML insertion&streaming methods" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"Renewed HTML insertion&streaming methods" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"dynamic markup revamp" OR "streamAppendHTMLUnsafe" html insertion tutorial explainer` — *Find developer tutorials and blog posts explaining the new HTML insertion and streaming APIs.* (8 returned)
-  - `"streamAppendHTMLUnsafe" OR "SetHTMLUnsafeOptions" OR "createParserOptions" WebIDL code example` — *Search for code samples, API syntax, and WebIDL definitions for new HTML insertion and streaming methods.* (8 returned)
-  - `"declarative-partial-updates" OR "dynamic-markup-revamped-explainer" site:github.com OR site:chromestatus.com` — *Track browser vendor adoption, specification drafts, and Intent to Prototype announcements on GitHub and ChromeStatus.* (8 returned)
-  - `"insertAdjacentHTML" ("streamAppendHTML" OR "setHTMLUnsafe" OR "runScripts") community discussion` — *Discover developer reactions and comparisons between legacy insertAdjacentHTML and the proposed HTML insertion/streaming methods.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 7 result(s) found — **5 verified relevant**
-- **Twitter / X API v2:** *found 0 tweet(s)*
+  - `"appendHTML" OR "streamAppendHTMLUnsafe" OR "dynamic markup revamped" HTML insertion tutorial` — *Find developer blog posts and guides explaining the renewed HTML insertion and streaming methods.* (8 returned)
+  - `"SetHTMLUnsafeOptions" OR "streamAppendHTMLUnsafe" OR "createParserOptions" code example WebIDL` — *Search for precise WebIDL definitions and JavaScript usage examples for streaming and positional HTML methods.* (8 returned)
+  - `"declarative-partial-updates" OR "dynamic-markup-revamped" "Intent to" OR "Chromium"` — *Discover browser vendor intent-to-prototype or intent-to-ship threads regarding dynamic markup revamped APIs.* (8 returned)
+  - `site:github.com "dynamic-markup-revamped-explainer.md" OR "Renewed HTML insertion"` — *Locate Web standard spec discussions, issues, and developer feedback around new HTML insertion and streaming APIs.* (1 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 14 result(s) found — **13 verified relevant**
+- **Twitter / X API v2:** *HTTP 402*
 - **Tweets found by web search:** 3 result(s) found — **0 verified relevant**
 - **Dev.to Community Blogs:** 0 result(s) found — **1 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
@@ -150,7 +157,7 @@ The following external publications and discussions explicitly link to or cite t
 - **Baseline (baseline.dev):** *widely*
 - **NPM Registry:** 6 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "domparser", shared with 0 other ChromeStatus feature(s)*
-- **Web Platform Tests (wpt.fyi):** *group "domparser": Chrome 90.5% passing (stable)*
+- **Web Platform Tests (wpt.fyi):** *group "domparser": Chrome 90.9% passing (stable)*
 
 ### Content Inspected
 

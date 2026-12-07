@@ -1,6 +1,6 @@
 # Local network access restrictions
 
-> **Report Week:** 2026-W49 | **Milestone:** Chrome 156 | **Category:** Stepped rollout
+> **Report Week:** 2026-W50 | **Milestone:** Chrome 156 | **Category:** Stepped rollout
 
 ## Overview
 
@@ -12,13 +12,13 @@ Currently public websites can probe a user's local network, perform CSRF attacks
 
 ## Ecosystem Status
 
-- **Momentum:** Quiet (-20 points since 2026-10-26; footprint 645 points)
+- **Momentum:** Moderate (+50 points since 2026-11-09; footprint 695 points)
 - **Standards Alignment:** Partial Multi-Engine Interest
-- **Sentiment:** Cautiously Optimistic
-- **Executive Take:** Local Network Access (LNA) replaces the earlier Private Network Access (PNA) CORS-preflight model by shifting cross-network request enforcement to explicit browser permission prompts in secure contexts. Chromium initiated rollout in Chrome 142 and refined permissions in Chrome 145 by introducing granular \`local-network\` and \`loopback-network\` controls, targeting full stepped enforcement by Chrome 156. Firefox has actively implemented LNA checks and enterprise administrative policies, while Safari/WebKit maintains a positive standards posture, creating strong multi-engine alignment around protecting local networks from web-driven attacks.
+- **Sentiment:** Mixed / Skeptical
+- **Executive Take:** Local Network Access (LNA) restrictions supersede the earlier Private Network Access preflight proposal by requiring HTTPS secure contexts and explicit user permission prompts before public websites can reach local or loopback address spaces. Chromium is actively deploying this security posture through granular permissions (\`local-network\` and \`loopback-network\`), while Mozilla Gecko and Apple WebKit express broad consensus on the core security objectives.
 
 ### Recommendations
-- Actionable Advice: Development teams relying on local companion tools, loopback endpoints, or intranet hardware must ensure initiating web applications run strictly in Secure Contexts (HTTPS) and incorporate feature queries for \`local-network\` and \`loopback-network\`. Organizations managing internal web portals should utilize enterprise policies like \`LocalNetworkAccessAllowedForUrls\` to allowlist critical internal tools during the rollout transition.
+- Actionable Advice: Development teams should ensure all web applications making local or loopback requests run exclusively in Secure Contexts (HTTPS) and audit subresource fetch operations targeting local IP ranges. Teams developing local companion apps or internal tools should test using browser flags and enterprise allowlists while implementing graceful fallbacks for denied permission prompts.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
 
 ## Web-features Group
@@ -34,99 +34,103 @@ Currently public websites can probe a user's local network, perform CSRF attacks
 ## 📰 Ecosystem Blogs & Articles
 
 - [New permission prompt for Local Network Access  \|  Blog  \|  Chrome for Developers](https://developer.chrome.com/blog/local-network-access) *(developer.chrome.com)*
-  > The \*\*Local Network Access (LNA)\*\* specification replaces Chrome's earlier \*\*Private Network Access (PNA)\*\* effort While PNA relied on CORS preflight requests—which proved difficult for legacy local devices and hardware to implement—LNA shifts securi...
-- [openreplay.com](https://blog.openreplay.com/chrome-local-network-access-lna-permission) *(blog.openreplay.com)*
-  > While PNA relied on CORS preflight requests—which proved difficult for legacy local devices and hardware to implement—LNA shifts security enforcement to explicit browser permission prompts Google outlines why LNA was introduced: preventing Cross-Site...
+  > The \*\*Local Network Access (LNA)\*\* specification (formerly \*Private Network Access\* or \*PNA\*) introduces a security model in Chromium browsers designed to prevent public websites from silently probing or attacking local network resources \*\*The Proble...
+- [appspot.com](https://cr-status.appspot.com/feature/5152728072060928?gate=5199213979500544) *(cr-status.appspot.com)*
+  > The \*\*Local Network Access (LNA)\*\* specification (formerly \*Private Network Access\* or \*PNA\*) introduces a security model in Chromium browsers designed to prevent public websites from silently probing or attacking local network resources \*\*The Proble...
 - [Local Network Access  \|  Modern Web Guidance  \|  Chrome for Developers](https://developer.chrome.com/docs/modern-web-guidance/guides/security/local-network-access) *(developer.chrome.com)*
-  > \*\*Chrome 145\*\*: Split access into two granular permissions: \`local-network\` (intranets, local LAN IPs) and \`loopback-network\` (localhost, \`127.0.0.1\`) They emphasize that LNA requires pages to be served in a \*\*Secure Context (HTTPS)\*\*
-- [authon.dev](https://blog.authon.dev/why-every-website-wants-to-access-your-local-network-and-what-to-do-about-it) *(blog.authon.dev)*
-  > \*\*Public\*\*: Globally routable IPs \*\*Local\*\*: Private network ranges (RFC 1918 ranges such as \`10.0.0.0/8\`, \`192.168.0.0/16\`, \`.local\` domains)
+  > \*\*The Solution:\*\* Rather than relying solely on server-side CORS preflight opt-ins (the previous PNA approach), Chrome gated local network and loopback requests behind explicit \*\*user permission prompts\*\* and \*\*Secure Contexts (HTTPS)\*\* \*\*"Local Netw...
+- [chromeenterprise.google](https://chromeenterprise.google/policies/local-network-access-restrictions-temporary-opt-out) *(chromeenterprise.google)*
+  > \*\*Chrome 156 / M163:\*\* Sunset of temporary enterprise opt-out policies (\`LocalNetworkAccessRestrictionsTemporaryOptOut\`)
 - [dev.to](https://dev.to/johnettagaweraks/local-network-access-permissions-do-not-replace-server-authorization-3fob) *(dev.to)*
-  > \*\*DEV Community\*\* (\*"Local Network Access Permissions Do Not Replace Server Authorization"\*) Focuses on the security boundaries of LNA
-- [uillinois.edu](https://help.uillinois.edu/TDClient/37/uic/KB/Article/2993/How-do-I-edit-Google-Chrome-Local-Network-Access-Permissions) *(help.uillinois.edu)*
-  > \*\*Enterprise Authentication & Desktop Companions\*\* (\*Box Tools, Okta FastPass, Cisco Duo Desktop\*) Security tools and web apps that rely on local loopback agents (e.g., identity providers verifying desktop health via \`127.0.0.1\`) saw immediate user i...
+  > \*\*"Local Network Access Permissions Do Not Replace Server Authorization" (DEV Community):\*\* Highlights a crucial security distinction: browser permission prompts only gate \*\*reachability\*\*; they do not grant \*\*authorization\*\*
+- [daily.dev](https://daily.dev/posts/explainers-by-googlers-local-network-access-a-proposal-to-restrict-sites-from-accessing-a-users-lo-qspky3bf4) *(daily.dev)*
+  > \*\*Hacker News & Community Discussions:\*\* Developers noted that while the permission prompt protects end-users, it changes web app behavior for internal tools, requiring explicit user consent before a web dashboard can interact with a local agent
 - [northwestern.edu](https://services.northwestern.edu/TDClient/30/Portal/KB/PrintArticle?ID=2819) *(services.northwestern.edu)*
-  > \*\*Enterprise Authentication & Desktop Companions\*\* (\*Box Tools, Okta FastPass, Cisco Duo Desktop\*) Security tools and web apps that rely on local loopback agents (e.g., identity providers verifying desktop health via \`127.0.0.1\`) saw immediate user i...
+  > \*\*Identity & Authentication Providers (Okta & Duo Security / Cisco):\*\* Desktop single-sign-on (SSO) tools such as \*\*Okta FastPass\*\* and \*\*Duo Desktop\*\* rely on local loopback servers running on \`127.0.0.1\` to complete hardware/device checks during br...
 - [okta.com](https://support.okta.com/help/s/article/configure-chrome-to-suppress-the-local-network-access-prompt-for-okta-fastpass?language=en_US) *(support.okta.com)*
-  > Organizations like Duo and Okta published deployment guides advising enterprise admins to set \`LocalNetworkAccessAllowedForUrls\` via Group Policy / MDM to suppress permission prompts for trusted enterprise URLs
-- [neodynamic.com](https://www.neodynamic.com/articles/JSPrintManager-LNA) *(neodynamic.com)*
-  > Organizations like Duo and Okta published deployment guides advising enterprise admins to set \`LocalNetworkAccessAllowedForUrls\` via Group Policy / MDM to suppress permission prompts for trusted enterprise URLs \*\*Hardware & GIS Solutions\*\* (\*JSPrintM...
-- [esri.com](https://support.esri.com/en-us/knowledge-base/what-to-know-about-new-permission-prompt-in-google-chro-000039171) *(support.esri.com)*
-  > \*\*Hardware & GIS Solutions\*\* (\*JSPrintManager, Esri ArcGIS, Microsoft eCDN\*) Software using local printing bridges, local web map servers, or WebRTC peer-to-peer enterprise streaming published operational guides
-- [microsoft.com](https://learn.microsoft.com/en-us/ecdn/how-to/configure-local-network-access-policy) *(learn.microsoft.com)*
-  > \*\*Hardware & GIS Solutions\*\* (\*JSPrintManager, Esri ArcGIS, Microsoft eCDN\*) Software using local printing bridges, local web map servers, or WebRTC peer-to-peer enterprise streaming published operational guides
+  > \*\*Identity & Authentication Providers (Okta & Duo Security / Cisco):\*\* Desktop single-sign-on (SSO) tools such as \*\*Okta FastPass\*\* and \*\*Duo Desktop\*\* rely on local loopback servers running on \`127.0.0.1\` to complete hardware/device checks during br...
+- [cisco.com](https://community.cisco.com/t5/secure-access-announcements/google-chrome-version-142-and-microsoft-edge-143-changes/ta-p/5376481) *(community.cisco.com)*
+  > When Chrome rolled out LNA, users suddenly saw unexpected browser popups asking for permission to connect to local devices during routine logins
+- [uillinois.edu](https://help.uillinois.edu/TDClient/37/uic/KB/Article/2993/How-do-I-edit-Google-Chrome-Local-Network-Access-Permissions) *(help.uillinois.edu)*
+  > \*\*Hardware & Desktop Integration SDKs (Dynamsoft, Box Tools):\*\* Web applications interacting with local hardware (e.g., web-based document scanners via Dynamsoft Web TWAIN or local file agents like Box Tools) broke until updated
+- [dynamsoft.com](https://www.dynamsoft.com/web-twain/docs/faq/chromium-142-local-network-access-issue.html) *(dynamsoft.com)*
+  > \*\*Hardware & Desktop Integration SDKs (Dynamsoft, Box Tools):\*\* Web applications interacting with local hardware (e.g., web-based document scanners via Dynamsoft Web TWAIN or local file agents like Box Tools) broke until updated
+- [google.com](https://support.google.com/chrome/thread/414807583/local-network-permission-issue?hl=en) *(support.google.com)*
+  > Developers updated their client-side code to query the Permissions API (\`navigator.permissions.query({ name: 'loopback-network' })\`) and added UI state indicators prompting users to grant access when accessing local devices \*\*Enforce Secure Contexts ...
+- [reddit.com](https://www.reddit.com/r/webdev/comments/1pu40e8/ive_never_seen_this_before_what_does_it_mean) *(reddit.com)*
+  > \*\*Developer Experience & Troubleshooting (Reddit \`/r/webdev\`):\*\* Developers encountered issues where staging builds failed to connect to local API mocks or hardware peripherals because requests were silently blocked prior to permission prompts, or be...
+- [chromium.org](https://issues.chromium.org/issues/457771799) *(issues.chromium.org)*
+  > Developers encountered issues where staging builds failed to connect to local API mocks or hardware peripherals because requests were silently blocked prior to permission prompts, or because \`&lt;iframe&gt;\` sandboxes lacked explicit \`allow\` attributes \*\*U...
 - [Ready for Developer Testing: Local network access restrictions for WebSockets](https://groups.google.com/a/chromium.org/g/blink-dev/c/4gx2y5jPGbU) *(groups.google.com · 2025-09-18T00:00:00)*
   > Ready for Developer Testing: Local network access restrictions for WebSockets Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Ready for Develop...
 - [Intent to Prototype: Local network access restrictions for WebTransport](https://groups.google.com/a/chromium.org/g/blink-dev/c/DAIKnQ12YNU/m/68e8ItW9AAAJ) *(groups.google.com · 2025-09-18T00:00:00)*
   > Intent to Prototype: Local network access restrictions for WebTransport Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Intent to Prototype: Lo...
 - [Intent to Ship: Local network access restrictions for WebTransport](https://groups.google.com/a/chromium.org/g/blink-dev/c/OuQArRDHoBg) *(groups.google.com)*
   > Intent to Ship: Local network access restrictions for WebTransport Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Intent to Ship: Local networ...
+- [Intent to Extend Experiment: Local network access restrictions](https://groups.google.com/a/chromium.org/g/blink-dev/c/lRnFRIfzDMU) *(groups.google.com)*
+  > Intent to Extend Experiment: Local network access restrictions Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Intent to Extend Experiment: Loc...
 - [Intent to Prototype: Local Network Access Restrictions for WebRTC](https://groups.google.com/a/chromium.org/g/blink-dev/c/CDy8LAs-DoA) *(groups.google.com)*
   > Intent to Prototype: Local Network Access Restrictions for WebRTC Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Intent to Prototype: Local Ne...
 - [Re: \[blink-dev\] Intent to Prototype: Local network access restrictions for WebSockets](https://www.mail-archive.com/blink-dev@chromium.org/msg14572.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Prototype: Local network access restrictions for WebSockets Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Prototype: Local network access restrictions for WebSockets Mike Taylor Mon, 08 Sep 2025 07:20:51 -0...
-- [Intent to Extend Experiment: Local network access restrictions](https://groups.google.com/a/chromium.org/g/blink-dev/c/lRnFRIfzDMU) *(groups.google.com)*
-  > Intent to Extend Experiment: Local network access restrictions Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Intent to Extend Experiment: Loc...
+- [Re: \[blink-dev\] Intent to Prototype: Local network access restrictions for WebSockets](https://www.mail-archive.com/blink-dev@chromium.org/msg14676.html) *(mail-archive.com)*
+  > Re: \[blink-dev\] Intent to Prototype: Local network access restrictions for WebSockets Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Prototype: Local network access restrictions for WebSockets Hubert Chao Sat, 20 Sep 2025 12:51:13 -0...
 - [Intent to Ship: Local Network Access restrictions on Service Worker WindowClient.navigate()](https://groups.google.com/a/chromium.org/g/blink-dev/c/8AK8V4fSZFU/m/rnM8z5EABQAJ) *(groups.google.com · 2026-02-19T06:59:28)*
   > Intent to Ship: Local Network Access restrictions on Service Worker WindowClient.navigate() Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Int...
 - [Intent to Ship: Local network access restrictions](https://groups.google.com/a/chromium.org/g/blink-dev/c/cwu_RUmBpzY) *(groups.google.com)*
-  > https://github.com/WICG/local-network-access/blob/main/explainer.md · https://wicg.github.io/local-network-access · &lt;strong&gt;Chrome 141 restricts the ability for sites to make requests to the user&#x27;s local network, gated behind a permission prompt...
+  > A local network request is &lt;strong&gt;any request from a public website to a local IP address or loopback&lt;/strong&gt;, or from a local website (e.g.
 - [\[blink-dev\] Intent to Extend Experiment: Local network access restrictions](https://www.mail-archive.com/blink-dev@chromium.org/msg15683.html) *(mail-archive.com)*
-  > Explainer https://&lt;strong&gt;github.com/WICG/local-network-access/blob/main/explainer.md&lt;/strong&gt; Specification https://wicg.github.io/local-network-access Design docs https://github.com/explainers-by-googlers/local-network-access https://docs.google.co...
+  > Skip to site navigation (Press enter) · \[blink-dev\] Intent to Extend Experiment: &lt;strong&gt;Local network access&lt;/strong&gt; restrictions · Chromestatus Tue, 27 Jan 2026 13:08:07 -0800 · Contact emails \[email…
 - [\[blink-dev\] Intent to Ship: Local network access restrictions](https://www.mail-archive.com/blink-dev@chromium.org/msg14529.html) *(mail-archive.com)*
-  > Explainer https://github.com/WICG/local-network-access/blob/main/explainer.md Specification https://wicg.github.io/local-network-access Summary &lt;strong&gt;Chrome 141 restricts the ability for sites to make requests to the user&#x27;s local network, gate...
+  > Skip to site navigation (Press enter) · \[blink-dev\] Intent to Ship: &lt;strong&gt;Local network access&lt;/strong&gt; restrictions · Chris Thompson Tue, 02 Sep 2025 20:36:56 -0700 · Contact emails cth...@chromium.org…
 - [\[blink-dev\] Re: Intent to Ship: Local network access restrictions](https://www.mail-archive.com/blink-dev@chromium.org/msg14536.html) *(mail-archive.com)*
-  > Best, Alex On Wednesday, September 3, 2025 at 12:32:02 AM UTC+1 Chris Thompson wrote: &gt; Contact emails &gt; &gt; cth...@chromium.org &gt; &gt; Explainer &gt; &gt; https://&lt;strong&gt;github.com/WICG/local-network-access/blob/main/explainer.md&lt;/strong&gt;...
+  > Best, Alex On Wednesday, September 3, 2025 at 12:32:02 AM UTC+1 Chris Thompson wrote: &gt; Contact emails &gt; &gt; cth...@chromium.org &gt; &gt; &lt;strong&gt;Explainer&lt;/strong&gt; &gt; &gt;…
 - [\[blink-dev\] Re: Intent to Ship: Local network access restrictions](https://www.mail-archive.com/blink-dev@chromium.org/msg14537.html) *(mail-archive.com)*
-  > &gt; &gt; Best, &gt; &gt; Alex &gt; &gt; On Wednesday, September 3, 2025 at 12:32:02 AM UTC+1 Chris Thompson wrote: &gt; &gt;&gt; Contact emails &gt;&gt; &gt;&gt; cth...@chromium.org &gt;&gt; &gt;&gt; Explainer &gt;&gt; &gt;&gt; https://&lt;strong&gt;githu...
+  > Skip to site navigation (Press enter) · \[blink-dev\] Re: Intent to Ship: &lt;strong&gt;Local network access&lt;/strong&gt; restrictions · Alex Russell Wed, 03 Sep 2025 07:23:32 -0700 · Sorry, failed to spot the long…
 - [Local Network Access](https://wicg-github-io.translate.goog/local-network-access/?_x_tr_sl=en&_x_tr_tl=id&_x_tr_hl=id&_x_tr_pto=tc) *(wicg-github-io.translate.goog)*
-  > This section lays out that implementers perform local network access checks after obtaining the connection but before continuing to perform the fetch using that connection. To address wicg/local-network-access issue #103 we will need to instead integ...
+  > To address &lt;strong&gt;wicg/local-network-access issue #103&lt;/strong&gt; we will need to instead integrate into Step 4.6 of obtain a connection to perform checks after resolving the origin but before the actual…
 - [Intent to Ship: Local network access restrictions](https://groups.google.com/a/chromium.org/g/blink-dev/c/cwu_RUmBpzY/m/hk8YuZDWHgAJ) *(groups.google.com)*
-  > https://github.com/WICG/local-network-access/blob/main/explainer.md · https://&lt;strong&gt;wicg.github.io/local-network-access&lt;/strong&gt;
+  > A &lt;strong&gt;local network&lt;/strong&gt; request is any request from a public website to a local IP address or loopback, or from a local website (e.g.
 - [Intent to Ship: Local Network Access allowing same-origin fetches to potentially trustworthy origins](https://groups.google.com/a/chromium.org/g/blink-dev/c/hMfzJiqb6d0) *(groups.google.com)*
-  > Both Private Network Access and Local Network Access mean the same thing for now. ... Either email addresses are anonymous for this group or you need the view member email addresses permission to view the original message ... Sorry for the confusion ...
+  > https://&lt;strong&gt;wicg&lt;/strong&gt;.github.io/&lt;strong&gt;local-network-access&lt;/strong&gt;/#secure-context-restriction · Sorry for the confusion about the spec name. We&#x27;ve recently changed our stance…
 - [Adapting your website for new Local Network Access restrictions in Microsoft Edge \| Microsoft Learn](https://learn.microsoft.com/en-us/deployedge/ms-edge-local-network-access) *(learn.microsoft.com)*
-  > When requesting a permission, it ... you use it for. The Permissions API &lt;strong&gt;allows you to query whether a user granted (or denied) a given permission, and thus customize your UI accordingly&lt;/strong&gt;....
-- [Preparing Your Web App for Chrome's Local-Network-Access Policies \| Paul Serban](https://blog.paulserban.eu/post/preparing-your-web-app-for-chromes-local-network-access-policies) *(blog.paulserban.eu · 2026-02-28T00:00:00)*
-  > Added the following headers to the IoT device&#x27;s API server responses: Access-Control-Allow-Origin: https://iot-dashboard.example.com Access-Control-Allow-Private-Network: true ... Enhanced UI messaging to guide users to grant permissions if prom...
+  > &lt;strong&gt;The Permissions API allows you to query whether a user granted (or denied) a given permission&lt;/strong&gt;, and thus customize your UI accordingly.
+- [Using navigator.permissions.query for Local Network Access in Chrome \| Paul Serban](https://blog.paulserban.eu/post/using-navigatorpermissionsquery-for-local-network-access-in-chrome) *(blog.paulserban.eu · 2026-10-02T16:24:00)*
+  > This blog post digs into the &lt;strong&gt;navigator.permissions.query API&lt;/strong&gt; and explains how to use it to check and &lt;strong&gt;manage Chrome&#x27;s local-network-access&lt;/strong&gt;…
+- [Building Secure Local Network Applications in the Era of LNA Restrictions \| Paul Serban](https://blog.paulserban.eu/post/building-secure-local-network-applications-in-the-era-of-lna-restrictions) *(blog.paulserban.eu · 2026-10-02T16:24:00)*
+  > One of the most valuable tools for developers adapting to LNA is the &lt;strong&gt;Permissions API&lt;/strong&gt;.
 - [Browser Local Network Access (LNA) Permission Guide](https://nhimg.org/browser-local-network-access-guide) *(nhimg.org · 2026-11-11T17:00:14)*
-  > This guide explains what the permission covers, how it replaced the earlier Private Network Access preflight design, what breaks when it is enforced, and how to manage it with Chrome and Edge enterprise policies.
-- [How to Debug Blocked Requests: Local-Network-Access in Chrome \| Paul Serban](https://blog.paulserban.eu/post/how-to-debug-blocked-requests-local-network-access-in-chrome) *(blog.paulserban.eu · 2026-02-13T00:00:00)*
-  > We&#x27;ll also provide code examples, step-by-step techniques, and actionable insights. Local-Network-Access restrictions &lt;strong&gt;protect users from unauthorized access to their local devices&lt;/strong&gt; (like routers, IoT devices, and local servers).
+  > This &lt;strong&gt;guide&lt;/strong&gt; explains what the permission covers, how it replaced the earlier Private &lt;strong&gt;Network Access&lt;/strong&gt; preflight design, what breaks when it…
 - [Best Practices for Configuring Local Network Permissions in Chrome \| Paul Serban](https://blog.paulserban.eu/post/best-practices-for-configuring-local-network-permissions-in-chrome) *(blog.paulserban.eu · 2026-09-04T15:45:32)*
-  > Moreover, nested iframes require properly delegated permissions. Without the &lt;strong&gt;allow=&quot;local-network-access&quot; attribute, any embedded iframes attempting local network access will be blocked by Chrome, even if the top-level page has perm...
+  > For nested iframes, &lt;strong&gt;permissions must be granted at each level in the hierarchy&lt;/strong&gt;.
+- [How to Debug Blocked Requests: Local-Network-Access in Chrome \| Paul Serban](https://blog.paulserban.eu/post/how-to-debug-blocked-requests-local-network-access-in-chrome) *(blog.paulserban.eu · 2026-02-13T00:00:00)*
+  > &lt;strong&gt;Access&lt;/strong&gt;-Control-Allow-Private-&lt;strong&gt;Network&lt;/strong&gt;: Introduced for LNA, this must be set to true for preflight requests originating from private…
 - [Local Network Access \| OpenPWA](https://openpwa.net/reference/capabilities/local-network-access) *(openpwa.net · 2026-09-10T00:00:00)*
-  > Two policy-controlled features gate those requests, each with a default allowlist of &#x27;self&#x27;: local-network for requests to a local address and loopback-network for requests to a loopback address. The older single name local-network-access r...
+  > &lt;strong&gt;Chrome applies the check to fetch(), subresource loads (&lt;img&gt;, &lt;script&gt;, CSS), and iframe navigations&lt;/strong&gt;, and to service and shared…
 - [Intent to Ship: Local Network Access restrictions for Background Fetch](https://groups.google.com/a/chromium.org/g/blink-dev/c/FsKB9x1grTc) *(groups.google.com)*
-  > Gecko: Shipped/Shipping (https://github.com/mozilla/standards-positions/issues/1260) Firefox is shipping LNA but does not support the BG Fetch API WebKit: No signal (https://github.com/WebKit/standards-positions/issues/520) Web developers: No signals...
-- [Local Network Access iFrame Restrictions Causing Development Problems - Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/5646980/local-network-access-iframe-restrictions-causing-d) *(learn.microsoft.com · 2025-12-04T00:00:00)*
-  > &lt;strong&gt;With the release of Chrome v143 and Edge v143, Local Network Access restrictions have been implemented&lt;/strong&gt;. Due to this, our Teams app development has been halted as it now throws CORS errors in the dev environment.
-- [Chrome Local Network Access for APIs and WebSockets \| Localtonet Blog](https://localtonet.com/blog/chrome-local-network-access-apis-websockets) *(localtonet.com · 2026-09-18T08:57:40)*
-  > Explain that the user must &lt;strong&gt;open Chrome&#x27;s controls for the current site, enter Site settings, find the local-network permission listed by that Chrome release, and change or reset the decision&lt;/strong&gt;.
-- [Chrome Local Network Access Prompt: Localhost Dev Fixes \| InstaTunnel](https://instatunnel.my/blog/chromes-local-network-access-prompt-what-breaks-for-localhost-dev-and-when-a-tunnel-is-the-wrong-fix) *(instatunnel.my · 2026-10-31T04:52:44)*
-  > An embedded frame needs the permission delegated by the embedding page through Permissions Policy. &lt;strong&gt;Chrome 142 to 144 use allow=&quot;local-network-access&quot;.&lt;/strong&gt; From Chrome 145 you can name local-network or loopback-network (Cloudfla...
-- [Error message - Local network access permission denied](https://www.dynamsoft.com/web-twain/docs/faq/chromium-142-local-network-access-issue.html) *(dynamsoft.com · 2025-11-04T00:00:00)*
-  > // Helper: query the first supported permission name from a list. &lt;strong&gt;async function queryFirstSupportedPermission(names) { for (const name of names) { try { const result = await navigator.&lt;/strong&gt;permissions.query({ name }); return { name, stat...
+  > However, overall usage of Background Fetch is extremely low. Chromestatus: Rollout plan · &lt;strong&gt;Will ship enabled for all users&lt;/strong&gt; · Requires code in //chrome?
+- [Chrome's Local Network Access: What It Breaks and How to Fix It \| Steele O'Brien Consulting](https://steeleobrienconsulting.com/blog/chrome-local-network-access) *(steeleobrienconsulting.com · 2026-03-01T00:00:00)*
+  > Iframe attributes. If you control the iframe, &lt;strong&gt;add allow=&quot;local-network-access&quot; to the element&lt;/strong&gt;.
+- [Chrome's Local Network Access (LNA) Permission Explained](https://blog.openreplay.com/chrome-local-network-access-lna-permission) *(blog.openreplay.com · 2026-03-08T00:00:00)*
+  > LNA replaces the earlier &lt;strong&gt;Private Network Access&lt;/strong&gt; (PNA) approach, which relied on impractical server-side CORS preflights on &lt;strong&gt;local&lt;/strong&gt; devices.
+- [Preparing Your Web App for Chrome's Local-Network-Access Policies \| Paul Serban](https://blog.paulserban.eu/post/preparing-your-web-app-for-chromes-local-network-access-policies) *(blog.paulserban.eu · 2026-02-28T00:00:00)*
+  > …true &lt;strong&gt;Access-Control-Allow-Private-Network: true&lt;/strong&gt; · Failing to include this header results in blocked…
+- [Why Every Website Wants to Access Your Local Network (And What to Do About It) \| Authon Blog](https://blog.authon.dev/why-every-website-wants-to-access-your-local-network-and-what-to-do-about-it) *(blog.authon.dev · 2026-05-03T20:42:15)*
+  > What About Other Browsers? &lt;strong&gt;Add PNA headers to every local service you build. Make Access-Control-Allow-Private-Network: true part of your CORS middleware from day one&lt;/strong&gt;.
 - [Chrome 142's Local Network Access Permission: What It Breaks and How to Ship a Fix \| Trade Assistance LLC](https://trade-assistance.com/blog/chrome-142-local-network-access-permission) *(trade-assistance.com · 2026-05-27T00:00:00)*
-  > If your code talks to device.vendor.com and that name resolves to RFC1918 space, add targetAddressSpace: &quot;local&quot; to the fetch options. Same for loopback when you&#x27;re hitting localhost or a public name that resolves to 127.0.0.1. The ann...
+  > The rule is simple to state: &lt;strong&gt;public → local or public → loopback triggers LNA&lt;/strong&gt;.
 - [Chrome 156 Blocks Local Network? How to Grant Access (2026)](https://www.superchargebrowser.com/library/chrome-156-local-network-access) *(superchargebrowser.com · 2026-09-25T00:00:00)*
-  > Loopback is 127.0.0.0/8 and ::1. One edge case: carrier-grade NAT uses 100.64.0.0/10, which can still trip the prompt on a public site. The LocalNetworkAccessIpAddressSpaceOverrides policy &lt;strong&gt;lets a fleet reclassify it&lt;/strong&gt;.
-- [Explore New Chrome Enterprise Browser, Core, Premium Features](https://chromeenterprise.google/intl/en_us/resources/release-notes/?ver=156) *(chromeenterprise.google)*
-  > Chrome 146 introduces two new enterprise policies for managing local network access restrictions: LocalNetworkAccessIpAddressSpaceOverrides and LocalNetworkAccessPermissionsPolicyDefaultEnabled.
-- [Chrome browser 146 Enterprise and Education release notes](https://storage.googleapis.com/support-kms-prod/hJV1RX4CcolDo0ldZOwjEddPf3mccfYHcEoD) *(storage.googleapis.com · 2026-02-25T00:00:00)*
-  > Chrome 146 introduces two new enterprise policies for managing local network access · restrictions: LocalNetworkAccessIpAddressSpaceOverrides and · LocalNetworkAccessPermissionsPolicyDefaultEnabled.
+  > 146 · &lt;strong&gt;Added LocalNetworkAccessIpAddressSpaceOverrides and LocalNetworkAccessPermissionsPolicyDefaultEnabled&lt;/strong&gt;.
+- [Microsoft Edge Browser Policy Documentation LocalNetworkAccessIpAddressSpaceOverrides \| Microsoft Learn](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/localnetworkaccessipaddressspaceoverrides) *(learn.microsoft.com · 2026-09-11T00:00:00)*
+  > Group Policy (ADMX) info: &lt;strong&gt;GP unique name: LocalNetworkAccessIpAddressSpaceOverrides&lt;/strong&gt; · GP name: Override IP address space mappings
 - [Chrome and Edge Embedding Issues (Local Network Access) - Curator by InterWorks Documentation](https://docs.curator.interworks.com/embedding_using_analytics/tableau_dashboards/chrome_edge_embedding_issues) *(docs.curator.interworks.com · 2026-09-03T02:41:23)*
-  > Key policies: LocalNetworkAcce... LocalNetworkAccessPermissionsPolicyDefaultEnabled (Edge 146+) - &lt;strong&gt;Let iframes inherit the permission granted to allowlisted top-level sites&lt;/strong&gt;...
-- [LocalNetworkAccessPermissionsPolicyDefaultEnabled: Allow Local Network Access (LNA) requests in subframes without explicit delegation \| Chrome Enterprise](https://chromeenterprise.google/policies/local-network-access-permissions-policy-default-enabled) *(chromeenterprise.google)*
-  > By default, the permissions for ... delegated. &lt;strong&gt;This policy can be used to override this default behavior so that LNA permissions are default inherited into subframes, unless explicitly denied in permissions policy&lt;/strong&gt;....
-- [r/webdev on Reddit: Why are so many websites now asking to "access your local network?"](https://www.reddit.com/r/webdev/comments/1t22lta/why_are_so_many_websites_now_asking_to_access) *(reddit.com · 2026-05-02T21:38:17)*
-  > &lt;strong&gt;LNA permission was recently added (eary 2026) as a requirement to access local private networks&lt;/strong&gt;, where before it wasn&#x27;t a requirement and these websites were just doing it anyways.
-- [r/webdev on Reddit: I've never seen this before... What does it mean?](https://www.reddit.com/r/webdev/comments/1pu40e8/ive_never_seen_this_before_what_does_it_mean) *(reddit.com · 2025-12-23T20:19:48)*
-  > Suddenly chrome was throwing this prompt when the browser tries to access the ... It’s technically true but I feel sounds much more invasive than what we were trying to do. It’s like if the only option when installing an app was to grant it all permi...
-- [r/sysadmin on Reddit: Local Network Access breaking iframes](https://www.reddit.com/r/sysadmin/comments/1qdti85/local_network_access_breaking_iframes) *(reddit.com · 2026-01-15T19:39:28)*
-  > &quot;yes we broke our own products by implementing this change, yes we knew it was going to break them, yes we are working on it, no we can&#x27;t give you an ETA.&quot; &quot;Also, the only supported future configuration is to make all of your inte...
-- [r/sysadmin on Reddit: Local Network Access & iFrames (Chrome Enterprise Update)](https://www.reddit.com/r/sysadmin/comments/1opd9sd/local_network_access_iframes_chrome_enterprise) *(reddit.com · 2025-11-05T19:54:06)*
-  > Reload this page to allow the connection.&quot;, which seems normal with the change they made in the update. The issue that solves this is &lt;strong&gt;disabling Local Network Access Checks in chrome://flags&lt;/strong&gt;.
+  > &lt;strong&gt;LocalNetworkAccessIpAddressSpaceOverrides (Edge 146+) - Reclassify IP ranges&lt;/strong&gt; (e.g., 100.64.0.0/10=public for Zscaler’s carrier-grade NAT…
+- [Chrome 156 Removes Your Local Network Opt-Out. Or M163 Does.](https://reptile.haus/journal/chrome-156-local-network-access-opt-out-removal-enterprise-policy-migration-2026) *(reptile.haus · 2026-09-16T09:37:21)*
+  > &lt;strong&gt;LocalNetworkAccessIpAddressSpaceOverrides and LocalNetworkAccessPermissionsPolicyDefaultEnabled&lt;/strong&gt; are both dynamic\_refresh: false and…
+- [Microsoft Edge Browser Policy Documentation LocalNetworkAccessPermissionsPolicyDefaultEnabled \| Microsoft Learn](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/localnetworkaccesspermissionspolicydefaultenabled) *(learn.microsoft.com · 2026-05-07T00:00:00)*
+  > Controls whether Local Network Access (LNA) permissions are inherited by cross-origin subframes.
+- [Microsoft Edge Browser Policy Documentation \| Microsoft Learn](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies) *(learn.microsoft.com · 2026-12-02T11:12:39)*
+  > LocalNetworkAccessIpAddressSpaceOverrides · &lt;strong&gt;Override IP address space mappings&lt;/strong&gt;
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -138,56 +142,61 @@ The following external publications and discussions explicitly link to or cite t
   > Intent to Prototype: Local network access restrictions for WebTransport Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Intent to Pro...
 - [Intent to Ship: Local network access restrictions for WebTransport](https://groups.google.com/a/chromium.org/g/blink-dev/c/OuQArRDHoBg) *(groups.google.com)* *(Cites: `https://chromestatus.com/feature/5152728072060928`)*
   > Intent to Ship: Local network access restrictions for WebTransport Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Intent to Ship: Lo...
+- [Intent to Extend Experiment: Local network access restrictions](https://groups.google.com/a/chromium.org/g/blink-dev/c/lRnFRIfzDMU) *(groups.google.com)* *(Cites: `https://chromestatus.com/feature/5152728072060928`)*
+  > Intent to Extend Experiment: Local network access restrictions Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Intent to Extend Exper...
 - [Intent to Prototype: Local Network Access Restrictions for WebRTC](https://groups.google.com/a/chromium.org/g/blink-dev/c/CDy8LAs-DoA) *(groups.google.com)* *(Cites: `https://chromestatus.com/feature/5152728072060928`)*
   > Intent to Prototype: Local Network Access Restrictions for WebRTC Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Intent to Prototype...
 - [Re: \[blink-dev\] Intent to Prototype: Local network access restrictions for WebSockets](https://www.mail-archive.com/blink-dev@chromium.org/msg14572.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5152728072060928`)*
   > Re: \[blink-dev\] Intent to Prototype: Local network access restrictions for WebSockets Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Prototype: Local network access restrictions for WebSockets Mike Taylor Mon, 08 Sep 2025 0...
-- [Intent to Extend Experiment: Local network access restrictions](https://groups.google.com/a/chromium.org/g/blink-dev/c/lRnFRIfzDMU) *(groups.google.com)* *(Cites: `https://chromestatus.com/feature/5152728072060928`)*
-  > Intent to Extend Experiment: Local network access restrictions Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Intent to Extend Exper...
+- [Re: \[blink-dev\] Intent to Prototype: Local network access restrictions for WebSockets](https://www.mail-archive.com/blink-dev@chromium.org/msg14676.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5152728072060928`)*
+  > Re: \[blink-dev\] Intent to Prototype: Local network access restrictions for WebSockets Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Prototype: Local network access restrictions for WebSockets Hubert Chao Sat, 20 Sep 2025 1...
 - [Intent to Ship: Local Network Access restrictions on Service Worker WindowClient.navigate()](https://groups.google.com/a/chromium.org/g/blink-dev/c/8AK8V4fSZFU/m/rnM8z5EABQAJ) *(groups.google.com · 2026-02-19T06:59:28)* *(Cites: `https://chromestatus.com/feature/5152728072060928`)*
   > Intent to Ship: Local Network Access restrictions on Service Worker WindowClient.navigate() Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#...
-- [Local Network Access restrictions (Chrome 142–156, now including WebSocket/WebTransport + policy removal) · Issue #29 · getsentry/browser-updates-radar · GitHub](https://github.com/getsentry/browser-updates-radar/issues/29) *(github.com · 2026-09-14T08:09:52)* *(Cites: `https://chromestatus.com/feature/5152728072060928`)*
-  > Local Network Access restrictions (Chrome 142–156, now including WebSocket/WebTransport + policy removal) · Issue #29 · getsentry/browser-updates-radar · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance set...
 - [Intent to Ship: Local network access restrictions](https://groups.google.com/a/chromium.org/g/blink-dev/c/cwu_RUmBpzY) *(groups.google.com)* *(Cites: `https://github.com/WICG/local-network-access/blob/main/explainer.md`)*
-  > https://github.com/WICG/local-network-access/blob/main/explainer.md · https://wicg.github.io/local-network-access · &lt;strong&gt;Chrome 141 restricts the ability for sites to make requests to the user&#x27;s local network, gated behind a permiss...
+  > A local network request is &lt;strong&gt;any request from a public website to a local IP address or loopback&lt;/strong&gt;, or from a local website (e.g.
 - [\[blink-dev\] Intent to Extend Experiment: Local network access restrictions](https://www.mail-archive.com/blink-dev@chromium.org/msg15683.html) *(mail-archive.com)* *(Cites: `https://github.com/WICG/local-network-access/blob/main/explainer.md`)*
-  > Explainer https://&lt;strong&gt;github.com/WICG/local-network-access/blob/main/explainer.md&lt;/strong&gt; Specification https://wicg.github.io/local-network-access Design docs https://github.com/explainers-by-googlers/local-network-access https://docs...
+  > Skip to site navigation (Press enter) · \[blink-dev\] Intent to Extend Experiment: &lt;strong&gt;Local network access&lt;/strong&gt; restrictions · Chromestatus Tue, 27 Jan 2026 13:08:07 -0800 · Contact emails \[email…
 - [\[blink-dev\] Intent to Ship: Local network access restrictions](https://www.mail-archive.com/blink-dev@chromium.org/msg14529.html) *(mail-archive.com)* *(Cites: `https://github.com/WICG/local-network-access/blob/main/explainer.md`)*
-  > Explainer https://github.com/WICG/local-network-access/blob/main/explainer.md Specification https://wicg.github.io/local-network-access Summary &lt;strong&gt;Chrome 141 restricts the ability for sites to make requests to the user&#x27;s local net...
+  > Skip to site navigation (Press enter) · \[blink-dev\] Intent to Ship: &lt;strong&gt;Local network access&lt;/strong&gt; restrictions · Chris Thompson Tue, 02 Sep 2025 20:36:56 -0700 · Contact emails cth...@chromium.org…
 - [\[blink-dev\] Re: Intent to Ship: Local network access restrictions](https://www.mail-archive.com/blink-dev@chromium.org/msg14536.html) *(mail-archive.com)* *(Cites: `https://github.com/WICG/local-network-access/blob/main/explainer.md`)*
-  > Best, Alex On Wednesday, September 3, 2025 at 12:32:02 AM UTC+1 Chris Thompson wrote: &gt; Contact emails &gt; &gt; cth...@chromium.org &gt; &gt; Explainer &gt; &gt; https://&lt;strong&gt;github.com/WICG/local-network-access/blob/main/explainer.m...
+  > Best, Alex On Wednesday, September 3, 2025 at 12:32:02 AM UTC+1 Chris Thompson wrote: &gt; Contact emails &gt; &gt; cth...@chromium.org &gt; &gt; &lt;strong&gt;Explainer&lt;/strong&gt; &gt; &gt;…
 - [\[blink-dev\] Re: Intent to Ship: Local network access restrictions](https://www.mail-archive.com/blink-dev@chromium.org/msg14537.html) *(mail-archive.com)* *(Cites: `https://github.com/WICG/local-network-access/blob/main/explainer.md`)*
-  > &gt; &gt; Best, &gt; &gt; Alex &gt; &gt; On Wednesday, September 3, 2025 at 12:32:02 AM UTC+1 Chris Thompson wrote: &gt; &gt;&gt; Contact emails &gt;&gt; &gt;&gt; cth...@chromium.org &gt;&gt; &gt;&gt; Explainer &gt;&gt; &gt;&gt; https://&lt;st...
+  > Skip to site navigation (Press enter) · \[blink-dev\] Re: Intent to Ship: &lt;strong&gt;Local network access&lt;/strong&gt; restrictions · Alex Russell Wed, 03 Sep 2025 07:23:32 -0700 · Sorry, failed to spot the long…
 - [GitHub - WICG/local-network-access: A proposal to restrict sites from accessing a users' local network without permission · GitHub](https://github.com/WICG/local-network-access) *(github.com)* *(Cites: `https://wicg.github.io/local-network-access`)*
-  > Note: This specification replaces Private Network Access, which was at https://github.com/WICG/private-network-access/ This is the repository for the Local Network Access specification.
+  > …Network Access, which was at https://github.com/WICG/private-network-access/ &lt;strong&gt;This is the repository for the Local Network Access specification&lt;/strong&gt;.
 - [Local Network Access](https://wicg-github-io.translate.goog/local-network-access/?_x_tr_sl=en&_x_tr_tl=id&_x_tr_hl=id&_x_tr_pto=tc) *(wicg-github-io.translate.goog)* *(Cites: `https://wicg.github.io/local-network-access`)*
-  > This section lays out that implementers perform local network access checks after obtaining the connection but before continuing to perform the fetch using that connection. To address wicg/local-network-access issue #103 we will need to ins...
+  > To address &lt;strong&gt;wicg/local-network-access issue #103&lt;/strong&gt; we will need to instead integrate into Step 4.6 of obtain a connection to perform checks after resolving the origin but before the actual…
 - [GitHub - carline706/local-network-access: A proposal to restrict sites from accessing a users' local network without permission · GitHub](https://github.com/carline706/local-network-access) *(github.com)* *(Cites: `https://wicg.github.io/local-network-access`)*
-  > Note: This specification replaces Private Network Access, which was at https://github.com/WICG/private-network-access/ This is the repository for the Local Network Access specification.
-- [1481298 - (local-network-access) \[meta\] Local Network Access](https://bugzilla.mozilla.org/show_bug.cgi?id=1481298) *(bugzilla.mozilla.org)* *(Cites: `https://wicg.github.io/local-network-access`)*
-  > Component: DOM: Core &amp; HTML → DOM: Networking · Whiteboard: \[necko-triaged\] URL: https://wicg.github.io/private-networ... See Also: → https://github.com/mozilla/standards-positions/issues/143 · Summary: Do something with CORS rfc 1918 →...
+  > A proposal to restrict sites from &lt;strong&gt;accessing&lt;/strong&gt; a users&#x27; &lt;strong&gt;local network&lt;/strong&gt; without permission
 - [Intent to Ship: Local network access restrictions](https://groups.google.com/a/chromium.org/g/blink-dev/c/cwu_RUmBpzY/m/hk8YuZDWHgAJ) *(groups.google.com)* *(Cites: `https://wicg.github.io/local-network-access`)*
-  > https://github.com/WICG/local-network-access/blob/main/explainer.md · https://&lt;strong&gt;wicg.github.io/local-network-access&lt;/strong&gt;
+  > A &lt;strong&gt;local network&lt;/strong&gt; request is any request from a public website to a local IP address or loopback, or from a local website (e.g.
 - [Clarify what "local-network" and "loopback-network" permissions enable (and when to prompt the user) · Issue #89 · WICG/local-network-access · GitHub](https://github.com/WICG/local-network-access/issues/89) *(github.com · 2026-01-09T00:43:55)* *(Cites: `https://wicg.github.io/local-network-access`)*
-  > I see that 5.4.4.3 of https://&lt;strong&gt;wicg.github.io/local-network-access&lt;/strong&gt;/#local-network-access-check does have some &quot;prompt the user&quot; language, so presumably that corresponds to &quot;local-network&quot;.
+  > I see that 5.4.4.3 of https://&lt;strong&gt;wicg&lt;/strong&gt;.github.io/&lt;strong&gt;local-network-access&lt;/strong&gt;/#local-network-access-check does have some &quot;prompt the user&quot; language…
+- [1481298 - (local-network-access) \[meta\] Local Network Access](https://bugzilla.mozilla.org/show_bug.cgi?id=1481298) *(bugzilla.mozilla.org)* *(Cites: `https://wicg.github.io/local-network-access`)*
+  > NEW (nobody) in Core - DOM: Networking. Last updated 2026-10-02. URL: https://&lt;strong&gt;wicg&lt;/strong&gt;.github.io/private-networ... → https://wicg.github.io/&lt;strong&gt;local-network&lt;/strong&gt;-...
 - [Intent to Ship: Local Network Access allowing same-origin fetches to potentially trustworthy origins](https://groups.google.com/a/chromium.org/g/blink-dev/c/hMfzJiqb6d0) *(groups.google.com)* *(Cites: `https://wicg.github.io/local-network-access`)*
-  > Both Private Network Access and Local Network Access mean the same thing for now. ... Either email addresses are anonymous for this group or you need the view member email addresses permission to view the original message ... Sorry for the ...
+  > https://&lt;strong&gt;wicg&lt;/strong&gt;.github.io/&lt;strong&gt;local-network-access&lt;/strong&gt;/#secure-context-restriction · Sorry for the confusion about the spec name. We&#x27;ve recently changed our stance…
+- [Request for Position: Local Network Access · Issue #520 · WebKit/standards-positions · GitHub](https://github.com/WebKit/standards-positions/issues/520) *(github.com · 2025-06-26T17:03:32)* *(Cites: `https://wicg.github.io/local-network-access`)*
+  > https://&lt;strong&gt;wicg&lt;/strong&gt;.github.io/&lt;strong&gt;local-network-access&lt;/strong&gt;/ · concerns: venueThis proposal is ... requires meaningful user consent to allowFeature…
 
 ## 📚 Platform Documentation & Specifications
 
-- [Local network access - Security - MDN Web Docs - Mozilla](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Local_network_access) *(developer.mozilla.org)*
-- [Local Network Access restrictions (Chrome 142–156, now including WebSocket/WebTransport + policy removal) · Issue #29 · getsentry/browser-updates-radar · GitHub](https://github.com/getsentry/browser-updates-radar/issues/29) *(github.com)*
 - [GitHub - WICG/local-network-access: A proposal to restrict sites from accessing a users' local network without permission · GitHub](https://github.com/WICG/local-network-access) *(github.com)*
 - [GitHub - carline706/local-network-access: A proposal to restrict sites from accessing a users' local network without permission · GitHub](https://github.com/carline706/local-network-access) *(github.com)*
-- [1481298 - (local-network-access) \[meta\] Local Network Access](https://bugzilla.mozilla.org/show_bug.cgi?id=1481298) *(bugzilla.mozilla.org)*
 - [Clarify what "local-network" and "loopback-network" permissions enable (and when to prompt the user) · Issue #89 · WICG/local-network-access · GitHub](https://github.com/WICG/local-network-access/issues/89) *(github.com)*
+- [1481298 - (local-network-access) \[meta\] Local Network Access](https://bugzilla.mozilla.org/show_bug.cgi?id=1481298) *(bugzilla.mozilla.org)*
+- [Request for Position: Local Network Access · Issue #520 · WebKit/standards-positions · GitHub](https://github.com/WebKit/standards-positions/issues/520) *(github.com)*
 - [modern-web-guidance/skills/modern-web-guidance/guides/security/local-network-access.md at main · GoogleChrome/modern-web-guidance · GitHub](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/security/local-network-access.md) *(github.com)*
+- [Local network access - Security - MDN Web Docs - Mozilla](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Local_network_access) *(developer.mozilla.org)*
 - [content/files/en-us/web/http/reference/headers/permissions-policy/local-network/index.md at main · mdn/content · GitHub](https://github.com/mdn/content/blob/main/files/en-us/web/http/reference/headers/permissions-policy/local-network/index.md?plain=1) *(github.com)*
-- [Permissions-Policy: loopback-network directive - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/loopback-network) *(developer.mozilla.org)*
-- [web-twain-docs/\_articles/faq/chromium-142-local-network-access-issue.md at master · dynamsoft-docs/web-twain-docs · GitHub](https://github.com/dynamsoft-docs/web-twain-docs/blob/master/_articles/faq/chromium-142-local-network-access-issue.md) *(github.com)*
 - [Local network access restrictions · Issue #1127 · GoogleChrome/modern-web-guidance-src · GitHub](https://github.com/GoogleChrome/modern-web-guidance-src/issues/1127) *(github.com)*
-- [GitHub - WICG/local-network-access: A proposal to restrict sites from accessing a users' local network without permission · GitHub](https://github.com/wicg/local-network-access) *(github.com)*
-- [Distinct private networks can attack each other · Issue #28 · WICG/private-network-access · GitHub](https://github.com/wicg/private-network-access/issues/28) *(github.com)*
+- [Production Office Add-ins Cannot Connect to Desktop Applications in Chrome 142+ - Missing local-network-access Permissions Policy · Issue #6281 · OfficeDev/office-js · GitHub](https://github.com/OfficeDev/office-js/issues/6281) *(github.com)*
+- [Local Network Access Broken in Chrome 142 (not Mac Privacy Settings) · Issue #2244 · orbstack/orbstack · GitHub](https://github.com/orbstack/orbstack/issues/2244) *(github.com)*
+- [Local Network Access prompt breaks legitimate web–desktop integrations and invalidates previous Private Network Access compliance · Issue #61 · WICG/local-network-access · GitHub](https://github.com/WICG/local-network-access/issues/61) *(github.com)*
+- [Local Network Access restrictions (Chrome 142–156, now including WebSocket/WebTransport + policy removal) · Issue #29 · getsentry/browser-updates-radar · GitHub](https://github.com/getsentry/browser-updates-radar/issues/29) *(github.com)*
+- [\[Breaking Change\] Local Network Access (LNA) in WebView2 · Issue #126 · MicrosoftEdge/WebView2Announcements · GitHub](https://github.com/MicrosoftEdge/WebView2Announcements/issues/126) *(github.com)*
+- [LNA · qzind/tray Wiki · GitHub](https://github.com/qzind/tray/wiki/LNA) *(github.com)*
+- [ssoSilent fails in upcoming version of Chrome (142) · Issue #8100 · AzureAD/microsoft-authentication-library-for-js · GitHub](https://github.com/AzureAD/microsoft-authentication-library-for-js/issues/8100) *(github.com)*
 - [Permissions-Policy: local-network-access directive](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/local-network-access) *(developer.mozilla.org)*
 - [Permissions-Policy: local-network directive](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/local-network) *(developer.mozilla.org)*
 
@@ -195,7 +204,7 @@ The following external publications and discussions explicitly link to or cite t
 
 ### Searches Executed
 
-- **Brave Search:** 66 result(s) found across 12 planned queries — **51 verified relevant**
+- **Brave Search:** 63 result(s) found across 12 planned queries — **53 verified relevant**
   - `"chromestatus.com/feature/5152728072060928" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (8 returned)
   - `"github.com/WICG/local-network-access/blob/main/explainer.md" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (8 returned)
   - `"wicg.github.io/local-network-access" -site:wicg.github.io` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
@@ -204,14 +213,14 @@ The following external publications and discussions explicitly link to or cite t
   - `"local-network-access permission" OR "local-network" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Local network access restrictions" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"Local network access restrictions" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"Local Network Access" Chrome permission prompt tutorial OR guide` — *Find developer blogs, tutorials, and migration guides explaining how to adapt websites for Chrome's Local Network Access permission prompts.* (8 returned)
-  - `"local-network" OR "loopback-network" "Permissions-Policy" OR navigator.permissions code example` — *Locate real-world JavaScript code snippets, Permissions Policy headers, and WebIDL API usage for local and loopback network permissions.* (8 returned)
-  - `"LocalNetworkAccessIpAddressSpaceOverrides" OR "LocalNetworkAccessPermissionsPolicyDefaultEnabled" enterprise policy` — *Discover Chrome enterprise policy updates, administrative controls, and adoption rules for managing local network access restrictions.* (8 returned)
-  - `"Local Network Access" OR "Private Network Access" breaking changes site:github.com/WICG OR site:news.ycombinator.com OR site:reddit.com` — *Search web developer discussions, community feedback, and reported issues regarding breaking changes caused by local network gating.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 14 result(s) found — **12 verified relevant**
-- **Twitter / X API v2:** *found 10 tweet(s)*
+  - `"Local Network Access" OR "Private Network Access" chrome permission tutorial` — *Find developer tutorials and guides explaining how to update web apps for Chrome's local network access permissions.* (8 returned)
+  - `"local-network" OR "loopback-network" permissions policy chrome` — *Look for WebIDL syntax, permissions policy headers, and JavaScript permission queries for local and loopback network access.* (8 returned)
+  - `"LocalNetworkAccessIpAddressSpaceOverrides" OR "LocalNetworkAccessPermissionsPolicyDefaultEnabled"` — *Search for enterprise policy implementations and corporate deployment strategies for local network access restrictions.* (8 returned)
+  - `"Local Network Access" chrome breaking change OR issue site:github.com OR site:bugs.chromium.org` — *Discover developer discussions, bug reports, and ecosystem impact regarding local network access restrictions.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 15 result(s) found — **14 verified relevant**
+- **Twitter / X API v2:** *HTTP 402*
 - **Tweets found by web search:** 6 result(s) found — **0 verified relevant**
-- **Dev.to Community Blogs:** 4 result(s) found — **1 verified relevant**
+- **Dev.to Community Blogs:** 2 result(s) found — **1 verified relevant**
 - **Hacker News Algolia:** 8 result(s) found — **0 verified relevant**
 - **Standards Positions:** 0 result(s) found — **0 verified relevant**
 - **Engine Bug Trackers:** 5 result(s) found — **1 verified relevant**

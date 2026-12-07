@@ -1,6 +1,6 @@
 # Regular Expression Buffer Boundaries
 
-> **Report Week:** 2026-W49 | **Milestone:** Chrome 160 | **Category:** Enabled by default
+> **Report Week:** 2026-W50 | **Milestone:** Chrome 160 | **Category:** Enabled by default
 
 ## Overview
 
@@ -8,36 +8,36 @@ A TC39 proposal introducing \`\\A\`, \`\\z\` and \`\\Z\` character escapes to Un
 
 ## Ecosystem Status
 
-- **Momentum:** Moderate (+50 points since 2026-11-09; footprint 260 points)
+- **Momentum:** Moderate (+70 points since 2026-11-09; footprint 280 points)
 - **Standards Alignment:** Partial Multi-Engine Interest
-- **Sentiment:** Positive
-- **Executive Take:** The Regular Expression Buffer Boundaries TC39 proposal introduces \`\\A\`, \`\\z\`, and \`\\Z\` assertions to Unicode-mode regular expressions, filling a long-standing JavaScript regex limitation when matching absolute string boundaries alongside multiline (\`m\`) flag rules. The feature enjoys strong cross-engine momentum, having enabled by default in Chrome while actively progressing through Mozilla Gecko and Safari Technology Preview builds. Developers welcome the addition for bringing ECMAScript regular expressions into parity with backend languages like Python, Ruby, and C#.
+- **Sentiment:** Cautiously Optimistic
+- **Executive Take:** The TC39 Stage 3 Regular Expression Buffer Boundaries proposal introduces \`\\A\`, \`\\z\`, and \`\\Z\` character escapes into Unicode-mode regular expressions, providing clean syntax to match absolute buffer boundaries regardless of the multiline (\`m\`) flag. Chromium and Firefox (Gecko/SpiderMonkey) are actively shipping or trailing experimental support in modern releases, while WebKit/Safari has not yet published an official position. The feature brings JavaScript regex functionality into parity with long-standing defaults in Python, Ruby, and .NET.
 
 ### Recommendations
-- Actionable Advice: Development teams can begin using \`\\A\`, \`\\z\`, and \`\\Z\` in modern Node.js and Chromium targets, making sure regular expressions explicitly use the \`u\` or \`v\` Unicode flag. For broad cross-browser production code, teams should maintain fallback logic or regex polyfilling until stable Firefox and Safari updates complete rollout.
+- Actionable Advice: Development teams can begin testing \`\\A\`, \`\\z\`, and \`\\Z\` in modern Chromium releases and Firefox Nightly flags, but should avoid shipping un-transpiled patterns in production until Safari/WebKit signals implementation timelines. For immediate production code requiring multiline string boundary matching, continue using standard anchor assertions or build-step regular expression transformations.
 - Shipping enabled by default in Chrome 160. Developers can begin adopting in production with progressive feature detection.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [itnext.io](https://itnext.io/engine-inside-engine-how-javascript-really-executes-regular-expressions-23fcd6f6aa6b) *(itnext.io)*
-  > Previously in JavaScript, when multiline mode (\`m\`) was enabled, \`^\` and \`$\` switched from matching string boundaries to matching line boundaries If a developer needed to match both line boundaries and the absolute start/end of the string within the ...
+- [TC39 - Specifying JavaScript.](https://tc39.es) *(tc39.es)*
+  > The \*\*Regular Expression Buffer Boundaries\*\* proposal (Stage 3 in TC39, authored/championed by Ron Buckton) introduces three new assertion escapes to JavaScript’s Unicode-mode (\`/u\` and \`/v\`) regular expressions: \`\\A\`, \`\\z\`, and \`\\Z\`
 - [Feature: Buffer Boundaries \| regexp-features](https://rbuckton.github.io/regexp-features/features/buffer-boundaries.html) *(rbuckton.github.io)*
-  > NET, and Python Developers frequently port regular expressions from back-end languages (such as Python, Ruby, or C#), where \`\\A\` and \`\\z\` are standard
-- [webkit.org](https://webkit.org/blog/18194/release-notes-for-safari-technology-preview-251) *(webkit.org)*
-  > \*\*Resource:\*\* \*WebKit — Release Notes for Safari Technology Preview 251\* \*\*Discussion:\*\* WebKit announced experimental support for the TC39 RegExp Buffer Boundaries proposal in Safari Technology Preview
-- [nodejs.org](https://nodejs.org/en/blog/release/v27.0.0-alpha.0.0.0) *(nodejs.org)*
-  > \*\*Resource:\*\* \*Node.js Release Announcements / Tech Reports\* \*\*Discussion:\*\* Coverage of Node.js 27 Alpha / V8 15.6 updates notes that the feature is available under the V8 runtime flag \`--js-regexp-buffer-boundaries\`
+  > NET \*\*Link\*\*: \[Buffer Boundaries — RegExp Features Comparison\](https://rbuckton.github.io/regexp-features/features/buffer-boundaries.html)
+- [chromestatus.com](https://chromestatus.com/feature/5187917373898752?gate=6115713719861248) *(chromestatus.com)*
+  > \*\*Chromium\*\*: Implemented in Blink/V8 (shipping tracked in modern releases)
+- [caniuse.com](https://caniuse.com/mdn-javascript_regular_expressions_buffer_boundary_assertion) *(caniuse.com)*
+  > \*\*Firefox / SpiderMonkey\*\*: Implemented behind experimental flag \`javascript.options.experimental.regexp\_buffer\_boundaries\` in Firefox Nightly / Gecko
 - [\[blink-dev\] Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg17969.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: Regular Expression Buffer Boundaries Chromestatus Mon, 09 Nov 2026 10:31:06 -0800 Contact emails \[email&#160;protected\]...
-- [Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg18019.html) *(mail-archive.com)*
-  > Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Olivier Flückiger Mon, 16 Nov 2026 04:14:10 -0800 Hi, Thanks for t...
-- [\[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg17978.html) *(mail-archive.com)*
-  > \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries 'Dan Clark' via blink-dev Mon, 09 Nov 2026 11:54:55 -0800 \*&gt; Will this fea...
-- [Tracking bug: Regular Expression Buffer Boundaries for ECMAScript \[517575874\] - Chromium](https://issues.chromium.org/issues/517575874) *(issues.chromium.org)*
-  > Chromium Sign in
 - [Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg18024.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Daniel Bratell Mon, 16 Nov 2026 06:38:02 -0800 LGTM2 /Daniel On 20...
+- [Tracking bug: Regular Expression Buffer Boundaries for ECMAScript \[517575874\] - Chromium](https://issues.chromium.org/issues/517575874) *(issues.chromium.org)*
+  > Chromium Sign in
+- [\[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg17978.html) *(mail-archive.com)*
+  > \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries 'Dan Clark' via blink-dev Mon, 09 Nov 2026 11:54:55 -0800 \*&gt; Will this fea...
+- [Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg18019.html) *(mail-archive.com)*
+  > Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Olivier Flückiger Mon, 16 Nov 2026 04:14:10 -0800 Hi, Thanks for t...
 - [Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg18042.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Vladimir Levin Wed, 18 Nov 2026 07:42:45 -0800 LGTM3 On Monday, No...
 - [Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg18022.html) *(mail-archive.com)*
@@ -45,17 +45,15 @@ A TC39 proposal introducing \`\\A\`, \`\\z\` and \`\\Z\` character escapes to Un
 - [\[dev-platform\] Intent to prototype and ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/dev-platform@mozilla.org/msg01913.html) *(mail-archive.com)*
   > \[dev-platform\] Intent to prototype and ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) \[dev-platform\] Intent to prototype and ship: Regular Expression Buffer Boundaries 'Daniel Minor' via \[email&#160;protected\] Wed, 2...
 - [113th Meeting of TC39 - HackMD](https://hackmd.io/@tc39-chairs/Sk6AqpkUWe) *(hackmd.io)*
-  > k (15 minutes) ### 11:45–13:00 ...edarray-concat) for Stage 2 (\[slides\](https://github.com/tc39/proposal-typedarray-concat/blob/tc39-plenary-march-2026/slides-export.pdf)) (30m, James M Snell) - ⌛️ \[RegExp Buffer Boundaries\](https://github.com/tc39/p...
+  > …(30m, James M Snell) - ⌛️ \[RegExp Buffer Boundaries\](&lt;strong&gt;https://github.com/tc39/proposal-regexp-buff&lt;/strong&gt;…
 - [\[1003.1(2024)/Issue8 0001919\]: Add \\A and \\z to regular expressions (at least EREs)](https://www.mail-archive.com/austin-group-l@opengroup.org/msg13774.html) *(mail-archive.com)*
-  > Some use \\z as end-of-string and don&#x27;t assign a meaning to \\Z. This includes RE2 &lt;https://github.com/google/re2/wiki/Syntax&gt; widely used by Go and Rust crate regex widely used by Rust. JavaScript doesn&#x27;t currently support \\A and \\z, b...
+  > for them (note that it does NOT use \\Z): &lt;strong&gt;https://github.com/tc39/proposal-regexp-buffer-boundaries&lt;/strong&gt; . · I know of no · proposal for supporting \\Z in JavaScript.
 - [{ "javascript": { "regular\_expressions": { "backreference": {](https://raw.githubusercontent.com/mdn/browser-compat-data/main/javascript/regular_expressions.json) *(raw.githubusercontent.com)*
-  > erence/Regular\_expressions/Bac... &quot;\_\_compat&quot;: { &quot;description&quot;: &quot;Buffer boundary assertion: \`\\\\A\`, \`\\\\z\`, \`\\\\Z\`&quot;, &quot;spec\_url&quot;: &quot;&lt;strong&gt;https://tc39.es/proposal-regexp-buffer-boundaries/#sec-patterns&lt;/strong...
+  > erence/Regular\_expressions/Bac... &quot;\_\_compat&quot;: { &quot;description&quot;: &quot;&lt;strong&gt;Buffer boundary&lt;/strong&gt; assertion: \`\\\\A\`, \`\\\\z\`, \`\\\\Z\`&quot;, &quot;spec\_url&quot;…
 - [proposal-regexp-buffer-boundaries: An HTML repository from Ecma TC39 - Ecma TC39](https://43.135.153.188/tc39/proposal-regexp-buffer-boundaries) *(43.135.153.188)*
-  > &lt;strong&gt;This proposal seeks to introduce \\A and \\z character escapes to Unicode-mode regular expressions as synonyms for ^ and $ that are not affected by the m (multiline) flag&lt;/strong&gt;.
+  > \\z — Matches the end of the input. · \\&lt;strong&gt;Z — A zero-width assertion consisting of an optional newline at the end of the buffer&lt;/strong&gt;. Equivalent to (?=\\R?\\z).
 - [Correctly Using Regular Expressions for Secure Input Validation - Rationale \| OpenSSF Best Practices Working Group](https://best.openssf.org/Correctly-Using-Regular-Expressions-Rationale.html) *(best.openssf.org)*
-  > The proposal “Regular Expression Buffer Boundaries for ECMAScript” seeks to “&lt;strong&gt;introduce \\A and \\z character escapes to Unicode-mode regular expressions as synonyms for ^ and $ that are not affected by the m (multiline) flag&lt;/strong&gt;.”
-- [rbuckton/proposal-regexp-buffer-boundaries: Regular Expression Buffer Boundaries for ECMAScript](https://gitee.com/mirrors_rbuckton/proposal-regexp-buffer-boundaries) *(gitee.com)*
-  > rbuckton/proposal-regexp-buffer-boundaries: Regular Expression Buffer Boundaries for ECMAScript
+  > The proposal “Regular Expression Buffer Boundaries for ECMAScript” seeks to &lt;strong&gt;“introduce \\A and \\z character escapes to Unicode-mode regular expressions as synonyms for ^ and $ that are not&lt;/strong&gt;…
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -63,14 +61,14 @@ The following external publications and discussions explicitly link to or cite t
 
 - [\[blink-dev\] Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg17969.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5187917373898752`)*
   > \[blink-dev\] Intent to Ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: Regular Expression Buffer Boundaries Chromestatus Mon, 09 Nov 2026 10:31:06 -0800 Contact emails \[email&#160;...
-- [Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg18019.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5187917373898752`)*
-  > Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Olivier Flückiger Mon, 16 Nov 2026 04:14:10 -0800 Hi, Th...
-- [\[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg17978.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5187917373898752`)*
-  > \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries 'Dan Clark' via blink-dev Mon, 09 Nov 2026 11:54:55 -0800 \*&gt; Wil...
-- [Tracking bug: Regular Expression Buffer Boundaries for ECMAScript \[517575874\] - Chromium](https://issues.chromium.org/issues/517575874) *(issues.chromium.org)* *(Cites: `https://chromestatus.com/feature/5187917373898752`)*
-  > Chromium Sign in
 - [Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg18024.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5187917373898752`)*
   > Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Daniel Bratell Mon, 16 Nov 2026 06:38:02 -0800 LGTM2 /Da...
+- [Tracking bug: Regular Expression Buffer Boundaries for ECMAScript \[517575874\] - Chromium](https://issues.chromium.org/issues/517575874) *(issues.chromium.org)* *(Cites: `https://chromestatus.com/feature/5187917373898752`)*
+  > Chromium Sign in
+- [\[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg17978.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5187917373898752`)*
+  > \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries 'Dan Clark' via blink-dev Mon, 09 Nov 2026 11:54:55 -0800 \*&gt; Wil...
+- [Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg18019.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5187917373898752`)*
+  > Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Olivier Flückiger Mon, 16 Nov 2026 04:14:10 -0800 Hi, Th...
 - [Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg18042.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5187917373898752`)*
   > Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries Vladimir Levin Wed, 18 Nov 2026 07:42:45 -0800 LGTM3 On ...
 - [Re: \[blink-dev\] Re: Intent to Ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/blink-dev@chromium.org/msg18022.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5187917373898752`)*
@@ -78,30 +76,33 @@ The following external publications and discussions explicitly link to or cite t
 - [\[dev-platform\] Intent to prototype and ship: Regular Expression Buffer Boundaries](http://www.mail-archive.com/dev-platform@mozilla.org/msg01913.html) *(mail-archive.com)* *(Cites: `https://github.com/tc39/proposal-regexp-buffer-boundaries`)*
   > \[dev-platform\] Intent to prototype and ship: Regular Expression Buffer Boundaries Skip to site navigation (Press enter) \[dev-platform\] Intent to prototype and ship: Regular Expression Buffer Boundaries 'Daniel Minor' via \[email&#160;protect...
 - [113th Meeting of TC39 - HackMD](https://hackmd.io/@tc39-chairs/Sk6AqpkUWe) *(hackmd.io)* *(Cites: `https://github.com/tc39/proposal-regexp-buffer-boundaries`)*
-  > k (15 minutes) ### 11:45–13:00 ...edarray-concat) for Stage 2 (\[slides\](https://github.com/tc39/proposal-typedarray-concat/blob/tc39-plenary-march-2026/slides-export.pdf)) (30m, James M Snell) - ⌛️ \[RegExp Buffer Boundaries\](https://github....
+  > …(30m, James M Snell) - ⌛️ \[RegExp Buffer Boundaries\](&lt;strong&gt;https://github.com/tc39/proposal-regexp-buff&lt;/strong&gt;…
 - [\[1003.1(2024)/Issue8 0001919\]: Add \\A and \\z to regular expressions (at least EREs)](https://www.mail-archive.com/austin-group-l@opengroup.org/msg13774.html) *(mail-archive.com)* *(Cites: `https://github.com/tc39/proposal-regexp-buffer-boundaries`)*
-  > Some use \\z as end-of-string and don&#x27;t assign a meaning to \\Z. This includes RE2 &lt;https://github.com/google/re2/wiki/Syntax&gt; widely used by Go and Rust crate regex widely used by Rust. JavaScript doesn&#x27;t currently support \\A...
+  > for them (note that it does NOT use \\Z): &lt;strong&gt;https://github.com/tc39/proposal-regexp-buffer-boundaries&lt;/strong&gt; . · I know of no · proposal for supporting \\Z in JavaScript.
 - [Support buffer boundaries by JLHwung · Pull Request #166 · jviereck/regjsparser · GitHub](https://github.com/jviereck/regjsparser/pull/166) *(github.com)* *(Cites: `https://tc39.es/proposal-regexp-buffer-boundaries`)*
-  > babel:support-buffer-boundariesbabel/regjsparser:support-buffer-boundariesCopy head branch name to clipboard ... In this PR we support the Stage 3 proposal https://&lt;strong&gt;tc39.es/proposal-regexp-buffer-boundaries&lt;/strong&gt;/. This PR is base...
+  > In this PR we support the Stage 3 proposal &lt;strong&gt;https://tc39.es/proposal-regexp-buffer-boundaries&lt;/strong&gt;/.
 - [{ "javascript": { "regular\_expressions": { "backreference": {](https://raw.githubusercontent.com/mdn/browser-compat-data/main/javascript/regular_expressions.json) *(raw.githubusercontent.com)* *(Cites: `https://tc39.es/proposal-regexp-buffer-boundaries`)*
-  > erence/Regular\_expressions/Bac... &quot;\_\_compat&quot;: { &quot;description&quot;: &quot;Buffer boundary assertion: \`\\\\A\`, \`\\\\z\`, \`\\\\Z\`&quot;, &quot;spec\_url&quot;: &quot;&lt;strong&gt;https://tc39.es/proposal-regexp-buffer-boundaries/#sec-patter...
+  > erence/Regular\_expressions/Bac... &quot;\_\_compat&quot;: { &quot;description&quot;: &quot;&lt;strong&gt;Buffer boundary&lt;/strong&gt; assertion: \`\\\\A\`, \`\\\\z\`, \`\\\\Z\`&quot;, &quot;spec\_url&quot;…
 
 ## 📚 Platform Documentation & Specifications
 
 - [Buffer boundary assertion: \\A, \\z, \\Z - JavaScript \| MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion) *(developer.mozilla.org)*
-- [github.com](https://github.com/tc39/proposals) *(github.com)*
-- [mozilla.org](https://bugzilla.mozilla.org/show_bug.cgi?id=2059792) *(bugzilla.mozilla.org)*
 - [mozilla.org](https://bugzilla.mozilla.org/show_bug.cgi?id=2047706) *(bugzilla.mozilla.org)*
 - [Support buffer boundaries by JLHwung · Pull Request #166 · jviereck/regjsparser · GitHub](https://github.com/jviereck/regjsparser/pull/166) *(github.com)*
 - [proposal-regexp-buffer-boundaries/README.md at main · tc39/proposal-regexp-buffer-boundaries · GitHub](https://github.com/tc39/proposal-regexp-buffer-boundaries/blob/main/README.md) *(github.com)*
-- [Input boundary assertion: ^, $ - JavaScript - MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion) *(developer.mozilla.org)*
+- [Regular expression syntax cheat sheet - JavaScript \| MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Cheatsheet) *(developer.mozilla.org)*
+- [Regular expressions - JavaScript - MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions) *(developer.mozilla.org)*
 - [GitHub - slevithan/awesome-regex: 🦉 A curated collection of regex tools, tutorials, libraries, etc. · GitHub](https://github.com/slevithan/awesome-regex) *(github.com)*
+- [proposal-regexp-buffer-boundaries/package.json at main · tc39/proposal-regexp-buffer-boundaries · GitHub](https://github.com/tc39/proposal-regexp-buffer-boundaries/blob/main/package.json) *(github.com)*
+- [\`\\Z\` line terminator matching · Issue #20 · tc39/proposal-regexp-buffer-boundaries · GitHub](https://github.com/tc39/proposal-regexp-buffer-boundaries/issues/20) *(github.com)*
+- [Add tests for RegExp Buffer Boundaries by rbuckton · Pull Request #4975 · tc39/test262 · GitHub](https://github.com/tc39/test262/pull/4975) *(github.com)*
+- [Meta: Stage 3 Checklist · Issue #16 · tc39/proposal-regexp-buffer-boundaries · GitHub](https://github.com/tc39/proposal-regexp-buffer-boundaries/issues/16) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 52 result(s) found across 12 planned queries — **20 verified relevant**
+- **Brave Search:** 54 result(s) found across 12 planned queries — **25 verified relevant**
   - `"chromestatus.com/feature/5187917373898752" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (7 returned)
   - `"github.com/tc39/proposal-regexp-buffer-boundaries" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (8 returned)
   - `"tc39.es/proposal-regexp-buffer-boundaries" -site:tc39.es` *(Reverse Citation)* — *Inbound citations linking to Specification* (7 returned)
@@ -110,12 +111,12 @@ The following external publications and discussions explicitly link to or cite t
   - `"(?-m:^)" OR "(?-m:$)" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Regular Expression Buffer Boundaries" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"Regular Expression Buffer Boundaries" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"Regular Expression Buffer Boundaries" OR "proposal-regexp-buffer-boundaries" javascript guide OR tutorial` — *Developer tutorials and blog posts explaining the TC39 regex buffer boundaries proposal.* (6 returned)
-  - `javascript regex "\\A" "\\z" OR "\\Z" "buffer boundaries"` — *Code examples and API syntax demonstrating \\A, \\z, and \\Z regex anchor usage in JS.* (8 returned)
-  - `"proposal-regexp-buffer-boundaries" V8 OR Babel OR Safari OR Chrome OR Firefox` — *Browser engine implementation progress, transpiler support, and web standards status.* (8 returned)
-  - `"Buffer Boundaries" TC39 regex site:reddit.com OR site:news.ycombinator.com` — *Community feedback, discussions, and developer sentiment surrounding regex buffer boundary escapes.* (0 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 11 result(s) found — **8 verified relevant**
-- **Twitter / X API v2:** *found 1 tweet(s)*
+  - `"Regular Expression Buffer Boundaries" OR "buffer boundaries" javascript regex tutorial` — *Searches for developer blog posts, tutorials, and practical guides explaining JS regex buffer boundaries.* (8 returned)
+  - `"proposal-regexp-buffer-boundaries" OR ("\A" "\z" javascript regex unicode)` — *Searches for JavaScript syntax examples and technical specifications of \\A, \\z, and \\Z escapes.* (8 returned)
+  - `("Regular Expression Buffer Boundaries" OR "proposal-regexp-buffer-boundaries") ("chrome" OR "v8" OR "firefox" OR "webkit" OR "status")` — *Tracks browser vendor implementations, V8 flag updates, and browser support status for the proposal.* (8 returned)
+  - `"proposal-regexp-buffer-boundaries" OR "regexp buffer boundaries" site:github.com OR site:news.ycombinator.com` — *Finds TC39 GitHub issue discussions, design decisions, and developer community feedback.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 11 result(s) found — **6 verified relevant**
+- **Twitter / X API v2:** *HTTP 402*
 - **Tweets found by web search:** 8 result(s) found — **0 verified relevant**
 - **Dev.to Community Blogs:** 0 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**

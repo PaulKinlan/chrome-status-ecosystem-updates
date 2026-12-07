@@ -1,6 +1,6 @@
 # Enhanced Canvas TextMetrics
 
-> **Report Week:** 2026-W49 | **Milestone:** Chrome 160 | **Category:** Enabled by default
+> **Report Week:** 2026-W50 | **Milestone:** Chrome 160 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ The existing TextMetrics API provides measurements for atomic text, but offers n
 
 ## Ecosystem Status
 
-- **Momentum:** Emerging (+30 points since 2026-11-09; footprint 310 points)
+- **Momentum:** Emerging (+40 points since 2026-11-09; footprint 320 points)
 - **Standards Alignment:** Chromium-Led
 - **Sentiment:** Cautiously Optimistic
-- **Executive Take:** Enhanced Canvas TextMetrics expands Canvas 2D to provide text shaping inspection, grapheme cluster metrics, selection rectangles, and granular glyph run rendering primitives. Spearheaded by Google and Igalia to support complex web editors, games, and animation frameworks, the API provides native replacements for costly off-screen DOM layout hacks. Enabled by default in Chrome 160, it represents a major upgrade for canvas graphics, though cross-browser baseline status is still evolving.
+- **Executive Take:** Enhanced Canvas TextMetrics expands Canvas 2D text APIs with granular text shaping inspection, selection bounding boxes, and glyph cluster operations, targeting shipping in Chrome 160 following extensive origin trials. Spearheaded by Google and Igalia, the proposal eliminates reliance on heavy WebAssembly text-shaping libraries and offscreen DOM measurement workarounds. Platform enthusiasm is strong, though complete cross-browser consensus across WebKit and Gecko remains in active discussion.
 
 ### Recommendations
-- Actionable Advice: Teams building canvas-heavy applications, graphics software, or animation libraries should begin leveraging methods like \`shapeText()\` and \`getTextClusters()\` using progressive enhancement and feature detection. For core UI text requiring find-in-page or screen reader accessibility, developers should pair canvas rendering with DOM-overlay or HTML-in-Canvas techniques.
+- Actionable Advice: Web development teams building canvas editors or animated typography should begin prototyping with feature detection (such as checking for \`getSelectionRects\` on \`TextMetrics.prototype\`). Production systems should treat the API as a progressive enhancement, maintaining current DOM-measurement or WASM-shaping fallbacks until Safari and Firefox deliver native support.
 - Shipping enabled by default in Chrome 160. Developers can begin adopting in production with progressive feature detection.
 - Standards Activity (WebKit): Latest discussion from @shallawa: "&gt; This API should only be used for use cases where HTML-in-Canvas would not be appropriate--and it would be good to clarify here what those use cases ..."
 - Standards Activity (Mozilla): Latest discussion from @schenney-chromium: "Yes. The need for per-grapheme rendering control is still there, along with ways to facilitate editing. While HTML-in-Canvas covers the use cases for ..."
@@ -31,16 +31,22 @@ The existing TextMetrics API provides measurements for atomic text, but offers n
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [chromestatus.com](https://chromestatus.com/feature/5075532483657728?gate=5187337646243840) *(chromestatus.com)*
-  > Canvas-heavy applications—such as web-based graphics editors, rich document layout tools, game engines, and framework renderers like Flutter Web—were forced to resort to inaccurate approximations or slow DOM-synchronization hacks to measure sub-strin...
-- [gendn.dev](http://gendn.dev/v160/enhanced-canvas-textmetrics/critique) *(gendn.dev)*
-  > \*\*Text Shaping & Cluster Inspection:\*\* Exposes methods like \`getTextClusters()\` and objects such as \`ShapedText\` / \`GlyphRun\` to break formatted text into discrete grapheme clusters and glyph runs \*\*Glyph Run / Cluster Rendering:\*\* Introduces direct ...
-- [chrome.com](https://developer.chrome.com/docs/modern-web-guidance/guides/visual-design/expose-canvas-content-to-browser-features) *(developer.chrome.com)*
-  > Specifically, WebKit contributors noted a distinction between pure canvas text shaping (for graphics/games) and UI text, encouraging developers to evaluate complimentary specs like \*\*HTML-in-Canvas\*\* for cases where accessibility (screen readers, tra...
+- [chrome-platform-showcase.com](https://chrome-platform-showcase.com/v141/enhanced-canvas-textmetrics) *(chrome-platform-showcase.com)*
+  > Historically, the \`TextMetrics\` interface provided basic atomic measurements (such as advance width and font baselines), forcing canvas-based application developers to create complex workarounds, approximate character widths, or import heavy WebAssem...
+- [Lesson 15 - Text rendering \| An infinite canvas tutorial](https://infinitecanvas.cc/guide/lesson-015) *(infinitecanvas.cc)*
+  > Historically, the \`TextMetrics\` interface provided basic atomic measurements (such as advance width and font baselines), forcing canvas-based application developers to create complex workarounds, approximate character widths, or import heavy WebAssem...
+- [chrome-platform-showcase.com](https://chrome-platform-showcase.com/v144/enhanced-canvas-textmetrics) *(chrome-platform-showcase.com)*
+  > \`selectionRects(start, end)\` returns exact highlighted bounding boxes across wrapped lines, bi-directional (BiDi) runs, and complex scripts Methods like \`advanceToPosition()\` and \`positionToAdvance()\` map pixel clicks directly to UTF-16 code unit str...
+- [chrome.com](https://developer.chrome.com/release-notes/144?hl=it) *(developer.chrome.com)*
+  > \*\*Article/Source\*\*: \*Chrome Platform Status & Chrome 144 / Chrome Release Announcements\* \*\*Summary\*\*: Chrome officially announced the Origin Trial for "Enhanced Canvas TextMetrics" (starting in Chrome 144)
+- [wpt.fyi](https://wpt.fyi/results/html/canvas/element/text/2d.text.shape.glyph-clusters-position.tentative.html) *(wpt.fyi)*
+  > \*\*Article/Source\*\*: \*MDN Documentation Requests & WPT (Web Platform Tests)\* \*\*Summary\*\*: Test suites added to \`web-platform-tests\` (WPT) validate compliance for \`ShapedText::glyphClusters()\` and \`ShapedText::glyphRuns()\` positioning relative to ancho...
+- [googleusercontent.com](https://doc-3io0-4ra0-issuetracker.googleusercontent.com/issues/559195585/resources) *(doc-3io0-4ra0-issuetracker.googleusercontent.com)*
+  > \*\*Article/Source\*\*: \*MDN Documentation Requests & WPT (Web Platform Tests)\* Documentation tracking on MDN records the transition from basic \`TextMetrics\` (width/height bounds) to the new multi-run shaping primitives
 - [\[blink-dev\] Intent to Prototype: Enhanced Canvas TextMetrics](https://www.mail-archive.com/blink-dev@chromium.org/msg13889.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Prototype: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) \[blink-dev\] Intent to Prototype: Enhanced Canvas TextMetrics Florin Malita Wed, 11 Jun 2025 06:14:30 -0700 \*Contact emails\* \[email&#160;protected\] , \[e...
-- [\[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17401.html) *(mail-archive.com)*
-  > \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics Yoav Weiss (@Shopify) Wed, 09 Sep 2026 04:41:01 -0700 Can you ask for a review on the "adopt...
+- [\[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg15075.html) *(mail-archive.com)*
+  > \[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) \[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics Florin Malita Tue, 04 Nov 2025 12:11:02 -0800 \*Contact emails\* \[email&#160;protected\] , ...
 - [Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16554.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics Mike Taylor Mon, 18 May 2026 14:55:29 -0700 On 5/18/26 4:11 p.m., ...
 - [Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17454.html) *(mail-archive.com)*
@@ -49,30 +55,30 @@ The existing TextMetrics API provides measurements for atomic text, but offers n
   > Re: \[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics Chris Harrelson Wed, 05 Nov 2025 05:59:31 -0800 LGTM On Tue, Nov 4, 2025 at 3:10...
 - [Re: \[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg15090.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics Florin Malita Wed, 05 Nov 2025 06:55:20 -0800 On Wed, Nov 5, 2025 at 9:08 AM Ash...
-- [Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16558.html) *(mail-archive.com)*
-  > Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics Vladimir Levin Tue, 19 May 2026 07:48:03 -0700 On Mon, May 18, 202...
+- [Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16563.html) *(mail-archive.com)*
+  > Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics Florin Malita Tue, 19 May 2026 12:20:16 -0700 Thanks Vlad and Mike...
 - [Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17424.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics Florin Malita Wed, 09 Sep 2026 14:33:20 -0700 On Wed, Sep 9, 2026 at 6:49 AM Yoav We...
-- [\[blink-dev\] Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17383.html) *(mail-archive.com)*
-  > Explainer https://github.com/f... https://github.com/whatwg/html/pull/11000 Summary &lt;strong&gt;Expand the TextMetrics Canvas API to support selection rectangles, bounding box queries, and glyph cluster-based operations&lt;/strong&gt;....
-- [Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17527.html) *(mail-archive.com)*
-  > &gt;&gt; &gt;&gt; On Monday, September 7, 2026 at 2:57:49 PM UTC+2 Florin Malita wrote: &gt;&gt;&gt; &gt;&gt;&gt;&gt; Contact emails &gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt; \[email protected\], \[email protected\], \[email protected\], &gt;&gt;&gt;&gt; \[email pr...
+- [\[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17401.html) *(mail-archive.com)*
+  > Yoav Weiss (@Shopify) Wed, 09 Sep 2026 04:41:01 -0700 · On Monday, September 7, 2026 at 2:57:49 PM UTC+2 Florin Malita wrote: &gt; Contact emails &gt; &gt; \[email protected\], \[email protected\]…
 - [\[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17422.html) *(mail-archive.com)*
-  > &gt; &gt; On Monday, September 7, 2026 at 2:57:49 PM UTC+2 Florin Malita wrote: &gt; &gt;&gt; Contact emails &gt;&gt; &gt;&gt; \[email protected\], \[email protected\], \[email protected\], &gt;&gt; \[email protected\] &gt;&gt; &gt;&gt; Explainer &gt;&gt; &g...
-- [Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16563.html) *(mail-archive.com)*
-  > On Tue, May 19, 2026 at 10:47 AM Vladimir Levin &lt;\[email protected\]&gt; wrote: &gt; &gt; &gt; On Mon, May 18, 2026 at 5:55 PM Mike Taylor &lt;\[email protected\]&gt; &gt; wrote: &gt; &gt;&gt; On 5/18/26 4:11 p.m., Florin Malita wrote: &gt;&gt; &gt;&g...
-- [Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16571.html) *(mail-archive.com)*
-  > \*Contact emails\* \[email protected\], ... https://github.com/whatwg/html/pull/11000 \*Summary\* &lt;strong&gt;Expand the TextMetrics Canvas API to support selection rectangles, bounding box queries, and glyph cluster-based operations&lt;/strong&gt;....
-- [\[blink-dev\] Ready for Developer Testing: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg15048.html) *(mail-archive.com)*
-  > Explainer https://github.com/f... https://github.com/whatwg/html/pull/11000 Summary &lt;strong&gt;Expand the TextMetrics Canvas API to support selection rectangles, bounding box queries, and glyph cluster-based operations&lt;/strong&gt;....
-- [Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17529.html) *(mail-archive.com)*
-  > &gt;&gt;&gt; &gt;&gt;&gt; On Monday, September 7, 2026 at 2:57:49 PM UTC+2 Florin Malita wrote: &gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt; Contact emails &gt;&gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt; \[email protected\], \[email protected\], \[email protected\], &g...
-- [Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17552.html) *(mail-archive.com)*
-  > &gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt; On Monday, September 7, 2026 at 2:57:49 PM UTC+2 Florin Malita wrote: &gt;&gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt;&gt; Contact emails &gt;&gt;&gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt;&gt; \[email protected\], \[email protected...
+  > &lt;strong&gt;https://github.com/fserb/canvas2D/blob/master/spec/enhanced-textmetrics.md&lt;/strong&gt; · Igalia and Google have been trying to solve real problems for web developers in this space for several years now.
+- [\[blink-dev\] Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17383.html) *(mail-archive.com)*
+  > Explainer https://&lt;strong&gt;github&lt;/strong&gt;.com/&lt;strong&gt;fserb/canvas2D/blob/master/spec/enhanced-textmetrics&lt;/strong&gt;.md https://github.com/Igalia/explainers/blob/main/canvas-formatted-text/text-metrics-additions.md…
 - [\[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16550.html) *(mail-archive.com)*
-  > \*Explainer\* https://github.com... https://github.com/whatwg/html/pull/11000 \*Summary\* &lt;strong&gt;Expand the TextMetrics Canvas API to support selection rectangles, bounding box queries, and glyph cluster-based operations&lt;/strong&gt;....
-- [\[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg15075.html) *(mail-archive.com)*
-  > \*Explainer\* https://github.com...ub.com/whatwg/html/pull/11000 \*Summary\* Expand the TextMetrics Canvas API to &lt;strong&gt;support selection rectangles, bounding box queries, and glyph cluster-based operations&lt;/strong&gt;....
+  > Skip to site navigation (Press enter) · \[blink-dev\] Intent to Extend Experiment: &lt;strong&gt;Enhanced&lt;/strong&gt; Canvas &lt;strong&gt;TextMetrics&lt;/strong&gt; · Florin Malita Mon, 18 May 2026 13:12:08 -0700 · \*Contact emails\* \[email…
+- [Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16571.html) *(mail-archive.com)*
+  > On Mon, May 18, 2026 at 5:55 PM Mike Taylor &lt;\[email protected\]&gt; wrote: On 5/18/26 4:11 p.m., Florin Malita wrote: · Can you also comment on progress in the following areas?
+- [\[blink-dev\] Ready for Developer Testing: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg15048.html) *(mail-archive.com)*
+  > Skip to site navigation (Press enter) · \[blink-dev\] Ready for Developer Testing: &lt;strong&gt;Enhanced&lt;/strong&gt; Canvas &lt;strong&gt;TextMetrics&lt;/strong&gt; · Chromestatus Thu, 30 Oct 2025 13:33:06 -0700 · Contact emails \[email…
+- [Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17527.html) *(mail-archive.com)*
+  > Update from API owners: If it doesn&#x27;t cause too much of a delay, we&#x27;d like to ship things alongside HTML-in-canvas (instead of ahead of it) in order to help mitigate the TAG concerns.
+- [Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17529.html) *(mail-archive.com)*
+  > &lt;strong&gt;The primary interoperability risk is that other browser engines&lt;/strong&gt; (Gecko · Skip to site navigation (Press enter) · Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics · Chris…
+- [Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17552.html) *(mail-archive.com)*
+  > I updated the WHATWG Issue with my findings from comparing the WebKit and Blink proposals &lt;&lt;strong&gt;https://github.com/whatwg/html/issues/10677#issuecomment-5767686355&lt;/strong&gt;&gt;.
+- [Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16558.html) *(mail-archive.com)*
+  > https://github.com/&lt;strong&gt;Igalia&lt;/strong&gt;/explainers/blob/main/canvas-formatted-text/text-metrics-&lt;strong&gt;additions&lt;/strong&gt;.md · Skip to site navigation (Press enter) · Re: \[blink-dev\] Intent to Extend Experiment…
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -80,8 +86,8 @@ The following external publications and discussions explicitly link to or cite t
 
 - [\[blink-dev\] Intent to Prototype: Enhanced Canvas TextMetrics](https://www.mail-archive.com/blink-dev@chromium.org/msg13889.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5075532483657728`)*
   > \[blink-dev\] Intent to Prototype: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) \[blink-dev\] Intent to Prototype: Enhanced Canvas TextMetrics Florin Malita Wed, 11 Jun 2025 06:14:30 -0700 \*Contact emails\* \[email&#160;prote...
-- [\[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17401.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5075532483657728`)*
-  > \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics Yoav Weiss (@Shopify) Wed, 09 Sep 2026 04:41:01 -0700 Can you ask for a review on ...
+- [\[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg15075.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5075532483657728`)*
+  > \[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) \[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics Florin Malita Tue, 04 Nov 2025 12:11:02 -0800 \*Contact emails\* \[email&#160;pro...
 - [Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16554.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5075532483657728`)*
   > Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics Mike Taylor Mon, 18 May 2026 14:55:29 -0700 On 5/18/26 4...
 - [Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17454.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5075532483657728`)*
@@ -90,50 +96,48 @@ The following external publications and discussions explicitly link to or cite t
   > Re: \[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics Chris Harrelson Wed, 05 Nov 2025 05:59:31 -0800 LGTM On Tue, Nov 4, 20...
 - [Re: \[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg15090.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5075532483657728`)*
   > Re: \[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Experiment: Enhanced Canvas TextMetrics Florin Malita Wed, 05 Nov 2025 06:55:20 -0800 On Wed, Nov 5, 2025 at 9...
-- [Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16558.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5075532483657728`)*
-  > Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics Vladimir Levin Tue, 19 May 2026 07:48:03 -0700 On Mon, M...
 - [Canvas Text Metrics for Editing, Art and Design · Issue #1095 · w3ctag/design-reviews · GitHub](https://github.com/w3ctag/design-reviews/issues/1095) *(github.com · 2025-05-18T16:16:54)* *(Cites: `https://chromestatus.com/feature/5075532483657728`)*
-  > Chromium comments: Positive, https://&lt;strong&gt;chromestatus.com/feature/5075532483657728&lt;/strong&gt; · Mozilla comments: \[HTML Canvas\] TextMetrics Additions mozilla/standards-positions#1144 · WebKit comments: \[HTML Canvas\] TextMetrics Additions ...
+  > Multi-stakeholder support³: Chromium comments: Positive, &lt;strong&gt;https://chromestatus.com/feature/5075532483657728&lt;/strong&gt;
+- [Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16563.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5075532483657728`)*
+  > Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics Florin Malita Tue, 19 May 2026 12:20:16 -0700 Thanks Vla...
 - [Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17424.html) *(mail-archive.com)* *(Cites: `https://github.com/fserb/canvas2D/blob/master/spec/enhanced-textmetrics.md`)*
   > Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics Florin Malita Wed, 09 Sep 2026 14:33:20 -0700 On Wed, Sep 9, 2026 at 6:49 ...
-- [\[blink-dev\] Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17383.html) *(mail-archive.com)* *(Cites: `https://github.com/fserb/canvas2D/blob/master/spec/enhanced-textmetrics.md`)*
-  > Explainer https://github.com/f... https://github.com/whatwg/html/pull/11000 Summary &lt;strong&gt;Expand the TextMetrics Canvas API to support selection rectangles, bounding box queries, and glyph cluster-based operations&lt;/strong&gt;....
-- [Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17527.html) *(mail-archive.com)* *(Cites: `https://github.com/fserb/canvas2D/blob/master/spec/enhanced-textmetrics.md`)*
-  > &gt;&gt; &gt;&gt; On Monday, September 7, 2026 at 2:57:49 PM UTC+2 Florin Malita wrote: &gt;&gt;&gt; &gt;&gt;&gt;&gt; Contact emails &gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt; \[email protected\], \[email protected\], \[email protected\], &gt;&gt;&gt;&gt;...
+- [\[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17401.html) *(mail-archive.com)* *(Cites: `https://github.com/fserb/canvas2D/blob/master/spec/enhanced-textmetrics.md`)*
+  > Yoav Weiss (@Shopify) Wed, 09 Sep 2026 04:41:01 -0700 · On Monday, September 7, 2026 at 2:57:49 PM UTC+2 Florin Malita wrote: &gt; Contact emails &gt; &gt; \[email protected\], \[email protected\]…
 - [\[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17422.html) *(mail-archive.com)* *(Cites: `https://github.com/fserb/canvas2D/blob/master/spec/enhanced-textmetrics.md`)*
-  > &gt; &gt; On Monday, September 7, 2026 at 2:57:49 PM UTC+2 Florin Malita wrote: &gt; &gt;&gt; Contact emails &gt;&gt; &gt;&gt; \[email protected\], \[email protected\], \[email protected\], &gt;&gt; \[email protected\] &gt;&gt; &gt;&gt; Explainer &...
-- [Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16563.html) *(mail-archive.com)* *(Cites: `https://github.com/fserb/canvas2D/blob/master/spec/enhanced-textmetrics.md`)*
-  > On Tue, May 19, 2026 at 10:47 AM Vladimir Levin &lt;\[email protected\]&gt; wrote: &gt; &gt; &gt; On Mon, May 18, 2026 at 5:55 PM Mike Taylor &lt;\[email protected\]&gt; &gt; wrote: &gt; &gt;&gt; On 5/18/26 4:11 p.m., Florin Malita wrote: &gt;&...
+  > &lt;strong&gt;https://github.com/fserb/canvas2D/blob/master/spec/enhanced-textmetrics.md&lt;/strong&gt; · Igalia and Google have been trying to solve real problems for web developers in this space for several years now.
+- [\[blink-dev\] Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17383.html) *(mail-archive.com)* *(Cites: `https://github.com/fserb/canvas2D/blob/master/spec/enhanced-textmetrics.md`)*
+  > Explainer https://&lt;strong&gt;github&lt;/strong&gt;.com/&lt;strong&gt;fserb/canvas2D/blob/master/spec/enhanced-textmetrics&lt;/strong&gt;.md https://github.com/Igalia/explainers/blob/main/canvas-formatted-text/text-metrics-additions.md…
+- [\[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16550.html) *(mail-archive.com)* *(Cites: `https://github.com/fserb/canvas2D/blob/master/spec/enhanced-textmetrics.md`)*
+  > Skip to site navigation (Press enter) · \[blink-dev\] Intent to Extend Experiment: &lt;strong&gt;Enhanced&lt;/strong&gt; Canvas &lt;strong&gt;TextMetrics&lt;/strong&gt; · Florin Malita Mon, 18 May 2026 13:12:08 -0700 · \*Contact emails\* \[email…
 - [Re: \[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16571.html) *(mail-archive.com)* *(Cites: `https://github.com/fserb/canvas2D/blob/master/spec/enhanced-textmetrics.md`)*
-  > \*Contact emails\* \[email protected\], ... https://github.com/whatwg/html/pull/11000 \*Summary\* &lt;strong&gt;Expand the TextMetrics Canvas API to support selection rectangles, bounding box queries, and glyph cluster-based operations&lt;/strong&gt;....
+  > On Mon, May 18, 2026 at 5:55 PM Mike Taylor &lt;\[email protected\]&gt; wrote: On 5/18/26 4:11 p.m., Florin Malita wrote: · Can you also comment on progress in the following areas?
 - [\[blink-dev\] Ready for Developer Testing: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg15048.html) *(mail-archive.com)* *(Cites: `https://github.com/fserb/canvas2D/blob/master/spec/enhanced-textmetrics.md`)*
-  > Explainer https://github.com/f... https://github.com/whatwg/html/pull/11000 Summary &lt;strong&gt;Expand the TextMetrics Canvas API to support selection rectangles, bounding box queries, and glyph cluster-based operations&lt;/strong&gt;....
+  > Skip to site navigation (Press enter) · \[blink-dev\] Ready for Developer Testing: &lt;strong&gt;Enhanced&lt;/strong&gt; Canvas &lt;strong&gt;TextMetrics&lt;/strong&gt; · Chromestatus Thu, 30 Oct 2025 13:33:06 -0700 · Contact emails \[email…
+- [Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17527.html) *(mail-archive.com)* *(Cites: `https://github.com/fserb/canvas2D/blob/master/spec/enhanced-textmetrics.md`)*
+  > Update from API owners: If it doesn&#x27;t cause too much of a delay, we&#x27;d like to ship things alongside HTML-in-canvas (instead of ahead of it) in order to help mitigate the TAG concerns.
 - [design-reviews#1095: Canvas Text Metrics for Editing, Art and Design](https://tag-github-bot.w3.org/gh/w3ctag/design-reviews/1095) *(tag-github-bot.w3.org)* *(Cites: `https://github.com/Igalia/explainers/blob/main/canvas-formatted-text/text-metrics-additions.md`)*
-  > We don&#x27;t expect drawElementImage() itself to expose glyph information. Instead, something like the sketch in https://&lt;strong&gt;github.com/Igalia/explainers/blob/main/canvas-formatted-text/text-metrics-additions.md&lt;/strong&gt;#dom-element-in...
+  > Explainer¹: https://&lt;strong&gt;github&lt;/strong&gt;.com/&lt;strong&gt;Igalia/explainers/blob/main/canvas-formatted-text/text-metrics-additions&lt;/strong&gt;.md
 - [Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17529.html) *(mail-archive.com)* *(Cites: `https://github.com/Igalia/explainers/blob/main/canvas-formatted-text/text-metrics-additions.md`)*
-  > &gt;&gt;&gt; &gt;&gt;&gt; On Monday, September 7, 2026 at 2:57:49 PM UTC+2 Florin Malita wrote: &gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt; Contact emails &gt;&gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt; \[email protected\], \[email protected\], \[email prot...
+  > &lt;strong&gt;The primary interoperability risk is that other browser engines&lt;/strong&gt; (Gecko · Skip to site navigation (Press enter) · Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics · Chris…
 - [Re: \[blink-dev\] Re: Intent to Ship: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg17552.html) *(mail-archive.com)* *(Cites: `https://github.com/whatwg/html/issues/10677`)*
-  > &gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt; On Monday, September 7, 2026 at 2:57:49 PM UTC+2 Florin Malita wrote: &gt;&gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt;&gt; Contact emails &gt;&gt;&gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt;&gt; \[email protected\], \[email...
+  > I updated the WHATWG Issue with my findings from comparing the WebKit and Blink proposals &lt;&lt;strong&gt;https://github.com/whatwg/html/issues/10677#issuecomment-5767686355&lt;/strong&gt;&gt;.
 - [Weekly github digest (HTML specs) from W3C Webmaster via GitHub API on 2026-09-14 (public-html@w3.org from September 2026)](https://lists.w3.org/Archives/Public/public-html/2026Sep/0002.html) *(lists.w3.org)* *(Cites: `https://github.com/whatwg/html/issues/10677`)*
-  > (2 by apasel422) https://github.com/whatwg/html/issues/11365 \[topic: cross-origin-opener-policy\] - #10677 &lt;strong&gt;Canvas TextMetrics additions for editing and text styling&lt;/strong&gt; (1 by thejustinwalsh) https://github.com/whatwg/html/issues...
-- [\[blink-dev\] Intent to Extend Experiment: Enhanced Canvas TextMetrics](http://www.mail-archive.com/blink-dev@chromium.org/msg16550.html) *(mail-archive.com)* *(Cites: `https://github.com/whatwg/html/pull/11000`)*
-  > \*Explainer\* https://github.com... https://github.com/whatwg/html/pull/11000 \*Summary\* &lt;strong&gt;Expand the TextMetrics Canvas API to support selection rectangles, bounding box queries, and glyph cluster-based operations&lt;/strong&gt;....
+  > (2 by apasel422) https://github.com/whatwg/html/issues/11365 \[topic: cross-origin-opener-policy\] - &lt;strong&gt;#10677 Canvas TextMetrics additions for editing and text styling&lt;/strong&gt; (1 by thejustinwalsh)…
 
 ## 📚 Platform Documentation & Specifications
 
 - [mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/TextMetrics) *(developer.mozilla.org)*
-- [github.com](https://github.com/WebKit/standards-positions/issues/436) *(github.com)*
+- [github.com](https://github.com/web-platform-tests/interop/issues/817) *(github.com)*
 - [Canvas Text Metrics for Editing, Art and Design · Issue #1095 · w3ctag/design-reviews · GitHub](https://github.com/w3ctag/design-reviews/issues/1095) *(github.com)*
 - [design-reviews#1095: Canvas Text Metrics for Editing, Art and Design](https://tag-github-bot.w3.org/gh/w3ctag/design-reviews/1095) *(tag-github-bot.w3.org)*
 - [Weekly github digest (HTML specs) from W3C Webmaster via GitHub API on 2026-09-14 (public-html@w3.org from September 2026)](https://lists.w3.org/Archives/Public/public-html/2026Sep/0002.html) *(lists.w3.org)*
-- [canvas: text metrics, spacing, and clusters by ericc-ch · Pull Request #118 · ericc-ch/tinybrowser · GitHub](https://github.com/ericc-ch/tinybrowser/pull/118) *(github.com)*
-- [WebPlatform: canvas text clusters and shaped text by meziantou · Pull Request #5017 · meziantou/Meziantou.Framework · GitHub](https://github.com/meziantou/Meziantou.Framework/pull/5017) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 52 result(s) found across 14 planned queries — **23 verified relevant**
+- **Brave Search:** 57 result(s) found across 14 planned queries — **22 verified relevant**
   - `"chromestatus.com/feature/5075532483657728" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (8 returned)
   - `"github.com/fserb/canvas2D/blob/master/spec/enhanced-textmetrics.md" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (8 returned)
   - `"github.com/Igalia/explainers/blob/main/canvas-formatted-text/text-metrics-additions.md" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (8 returned)
@@ -144,13 +148,13 @@ The following external publications and discussions explicitly link to or cite t
   - `"cluster-based" OR "pre-shaped" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Enhanced Canvas TextMetrics" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"Enhanced Canvas TextMetrics" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"Canvas" "TextMetrics" ("text shaping" OR "caret positioning" OR "selection rects")` — *Blog posts and developer guides explaining how to use new Canvas TextMetrics APIs for text selection and caret positioning.* (8 returned)
-  - `"TextMetrics" ("getSelectionRects" OR "renderTextCluster" OR "getTextClusters")` — *JavaScript code samples and API usage for proposed Canvas 2D TextMetrics cluster rendering and bounding box methods.* (8 returned)
-  - `"enhanced textmetrics" OR "text-metrics-additions" OR "whatwg/html/pull/11000"` — *Spec discussions, feedback, and architectural rationale on WHATWG HTML GitHub repository and explainers.* (8 returned)
-  - `"TextMetrics" ("Igalia" OR "Chromium" OR "Blink") ("text shaping" OR "glyph cluster")` — *Browser engine implementation updates, intent-to-prototype announcements, and platform status reports from key implementers.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 9 result(s) found — **5 verified relevant**
-- **Twitter / X API v2:** *found 0 tweet(s)*
-- **Tweets found by web search:** 5 result(s) found — **0 verified relevant**
+  - `"TextMetrics" "canvas" ("text shaping" OR "selection rectangles" OR "caret positioning") tutorial OR guide` — *Find developer guides and tutorials covering enhanced canvas TextMetrics, selection rectangles, and caret positioning.* (2 returned)
+  - `"TextMetrics" ("getSelectionRectangles" OR "getTextClusters" OR "glyph run") "CanvasRenderingContext2D"` — *Locate JavaScript code examples and WebIDL API usage for enhanced Canvas TextMetrics methods.* (8 returned)
+  - `"Enhanced TextMetrics" OR "TextMetrics additions" ("Intent to Prototype" OR "Intent to Ship" OR "Igalia")` — *Track browser vendor implementation status, intent to ship, and standards adoption for Enhanced TextMetrics.* (8 returned)
+  - `"Canvas 2D" "TextMetrics" ("text editing" OR "hit testing" OR "character animation") site:news.ycombinator.com OR site:reddit.com OR site:github.com` — *Gather community feedback and discussions regarding web canvas text editing limitations and new TextMetrics proposals.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 12 result(s) found — **8 verified relevant**
+- **Twitter / X API v2:** *HTTP 402*
+- **Tweets found by web search:** 4 result(s) found — **0 verified relevant**
 - **Dev.to Community Blogs:** 1 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 2 result(s) found — **2 verified relevant**

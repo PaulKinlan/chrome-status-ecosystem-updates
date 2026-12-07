@@ -1,6 +1,6 @@
 # CSS random() function
 
-> **Report Week:** 2026-W49 | **Milestone:** Chrome 156 | **Category:** Enabled by default
+> **Report Week:** 2026-W50 | **Milestone:** Chrome 156 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ The CSS random() function provides a native way to generate random values direct
 
 ## Ecosystem Status
 
-- **Momentum:** Moderate (+88 points since 2026-11-02; footprint 495 points)
+- **Momentum:** Moderate (+98 points since 2026-11-02; footprint 505 points)
 - **Standards Alignment:** Multi-Engine Consensus
 - **Sentiment:** Positive
-- **Executive Take:** The CSS \`random()\` function (CSS Values and Units Module Level 5) is achieving rapid multi-engine adoption, having shipped in Safari and Chrome 156, with Firefox 161 completing near-universal engine availability. Front-end developers widely celebrate native generative randomness as an elegant replacement for heavy JavaScript scripts and static, compile-time preprocessor loops. Backed by solid CSS Working Group consensus and built-in caching control options, the feature establishes declarative presentational randomness directly in the browser styling layer.
+- **Executive Take:** The CSS random() function from the CSS Values and Units Module Level 5 brings native numeric randomness directly into stylesheets, eliminating the need for JavaScript Math.random() inline style mutations or preprocessor build scripts. Following WebKit's early implementation, Chrome 156 enabled the feature by default, with Firefox 161 completing cross-browser availability across major engines. Browser vendors have reached full consensus on the syntax, per-element default scoping, and key-based caching controls.
 
 ### Recommendations
-- Actionable Advice: Development teams should start adopting \`random()\` today for non-critical, decorative variations by wrapping rules in \`@supports\` feature queries. Ensure deterministic fallback values for unsupported browsers and pair visually randomized elements with accessible markup.
+- Actionable Advice: Web teams can immediately adopt CSS random() for non-critical UI flourishes, micro-animations, and organic layout variations using progressive enhancement wrapped in @supports (rotate: random(-5deg, 5deg)) queries. For critical layouts requiring backwards compatibility with legacy browser versions, build-time tools like PostCSS random function plugins or fallback script loops should be retained.
 - Shipping enabled by default in Chrome 156. Developers can begin adopting in production with progressive feature detection.
 - Standards Activity (Mozilla): Latest discussion from @emilio: "Yeah the thing the WG settled on was a lot saner than the initial proposal :)..."
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
@@ -32,7 +32,7 @@ The CSS random() function provides a native way to generate random values direct
 
 *group-level data: web-features [`random-function`](https://webstatus.dev/features/random-function)*
 
-- Share of tests passing in the web-features group `random-function` on [wpt.fyi](https://wpt.fyi/results?q=feature:random-function) (via webstatus.dev) — stable: Chrome 16.7% · Edge 16.7% · Firefox 16.7% · Safari 25%; experimental: Chrome 25% · Edge 16.7% · Firefox 91.7% · Safari 66.7%
+- Share of tests passing in the web-features group `random-function` on [wpt.fyi](https://wpt.fyi/results?q=feature:random-function) (via webstatus.dev) — stable: Chrome 16.7% · Edge 16.7% · Firefox 16.7% · Safari 25%; experimental: Chrome 25% · Edge 25% · Firefox 91.7% · Safari 66.7%
 
 ## Community Discussions & Social Pulse
 
@@ -45,22 +45,22 @@ The CSS random() function provides a native way to generate random values direct
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [imasters.com](https://imasters.com/design-ux/css-random-function-makes-javascript-and-sass-unnecessary-for-random-effects) *(imasters.com)*
-  > The CSS \`random()\` function (part of the \*\*CSS Values and Units Module Level 5\*\* specification) introduces native generative randomness directly into stylesheets \*\*No JavaScript or Preprocessors Required:\*\* Eliminates the need for bulky JavaScript ra...
-- [Understanding CSS random() - Piccalilli](https://piccalil.li/blog/understanding-css-random) *(piccalil.li)*
-  > It allows web authors to define a range (minimum and maximum values) alongside an optional step, letting the browser compute random numbers, dimensions, percentages, or turns natively \*\*Flexible Syntax:\*\* \`random(min, max)\` or \`random(min, max, step)...
-- [medium.com](https://medium.com/@arnoldgunter/why-i-love-to-use-the-new-css-random-function-2a7a0cb56500) *(medium.com)*
-  > It allows web authors to define a range (minimum and maximum values) alongside an optional step, letting the browser compute random numbers, dimensions, percentages, or turns natively \*\*Flexible Syntax:\*\* \`random(min, max)\` or \`random(min, max, step)...
 - [Embracing Playful Imperfection With The CSS random() Function — Smashing Magazine](https://www.smashingmagazine.com/2026/10/embracing-playful-imperfection-css-random-function) *(smashingmagazine.com)*
-  > \*\*No JavaScript or Preprocessors Required:\*\* Eliminates the need for bulky JavaScript randomizers or repetitive Sass/Less loops that output massive static stylesheets The article uses playful demos—organic typography, wobbling cards, and varied marqu...
-- [web-standards.dev](https://web-standards.dev/news/2026/10/playful-imperfection-css-random) *(web-standards.dev)*
-  > \*\*Caching & Scoping Controls:\*\* By default, every instance resolves to a unique value, but authors can pass a \`&lt;random-key&gt;\` as a first argument (e.g., element-scoped or custom keys) to share or lock random values across specific properties and eleme...
-- [youtube.com](https://www.youtube.com/shorts/g_AimCV807I) *(youtube.com)*
-  > Recent updates document that \`random()\` has transitioned into major engine releases (such as Safari and Chrome/Edge 156), marking a massive milestone for native CSS capabilities
-- [Let’s Use the Emergent CSS random() Function in all the Browsers \| CSS-Tricks](https://css-tricks.com/css-random-function-polyfill) *(css-tricks.com)*
-  > CSS-Tricks highlights early explorations (inspired by initial Safari WebKit rollouts) and walks through recreating organic effects like scattered starfields with random fade-in intervals and tilted angles
+  > It eliminates the need for JavaScript \`Math.random()\` loops, preprocessor generator scripts, or ugly inline-style mutations to create dynamic, organic, or varied layouts De Ruyte explores how design systems—traditionally built on strict consistency a...
+- [CSS random() Function for Per-Element Random Values](https://modern-css.com/random-values-without-javascript) *(modern-css.com)*
+  > It eliminates the need for JavaScript \`Math.random()\` loops, preprocessor generator scripts, or ugly inline-style mutations to create dynamic, organic, or varied layouts It highlights practical UI touches like scattering confetti, staggering staggere...
+- [CSS random() \| Erik Runyon](https://erikrunyon.com/2025/10/css-random) *(erikrunyon.com)*
+  > \*\*Basic Syntax:\*\* \`random(\[&lt;random-key&gt;\]?, min, max \[, step\]?)\` \*\*Current Community Critiques:\*\* Developers note that while numeric and dimension randomness is covered well, current limitations prevent \`random()\` from being used directly inside strin...
+- [medium.com](https://medium.com/@arnoldgunter/why-i-love-to-use-the-new-css-random-function-2a7a0cb56500) *(medium.com)*
+  > \*\*Unit Support:\*\* Works across length, time, angle, and percentage dimensions (\`px\`, \`rem\`, \`%\`, \`deg\`, \`s\`, \`turn\`), as long as the minimum and maximum parameters share matching units \*\*Top Real-World Use Cases:\*\* Random starfields, dynamic \`rotate(...
+- [google.com](https://groups.google.com/a/mozilla.org/g/dev-platform/c/7vPYZGNHdvQ/m/Acsqc47bBQAJ) *(groups.google.com)*
+  > Authors can override value generation using an optional \`&lt;random-key&gt;\` parameter (such as \`--my-seed\` or scope keywords like \`element-scoped\` or \`--global\`) to share random base values across properties or synchronize animations across related elemen...
+- [CSS Values and Units Module Level 5](https://drafts.csswg.org/css-values-5) *(drafts.csswg.org)*
+  > \*\*Companion Function (\`random-item()\`):\*\* Specified alongside \`random()\`, allowing authors to pick non-numeric values or tokens at random from a list (e.g., picking randomly between font stacks, colors, or CSS keywords)
 - [Experimenting with the new pure CSS random() function \| Polypane](https://polypane.app/blog/experimenting-with-the-new-pure-css-random-function) *(polypane.app)*
-  > Valkhof put the function through its paces by building seven complex visual demos (including bokeh lighting effects, falling petals, a stack of interactive polaroids, and an aurora simulation) The piece discusses creative possibilities alongside desi...
+  > \*\*Polypane:\*\* \*"Experimenting with the new pure CSS random() function"\* Provides an in-depth, hands-on look at seven creative visual demos including bokeh particle effects, falling petals, shaky grids, and aurora simulations
+- [Let’s Use the Emergent CSS random() Function in all the Browsers \| CSS-Tricks](https://css-tricks.com/css-random-function-polyfill) *(css-tricks.com)*
+  > \*\*CSS-Tricks:\*\* \*"Let's Use the Emergent CSS random() Function in all the Browsers"\* & Reference Guides Discusses the architectural philosophy of moving randomness into CSS under the \*\*Rule of Least Power\*\* (using the simplest, least imperative langu...
 - [\[blink-dev\] Intent to Ship: CSS random() function](http://www.mail-archive.com/blink-dev@chromium.org/msg17310.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Ship: CSS random() function Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: CSS random() function 'Munira Tursunova' via blink-dev Wed, 26 Aug 2026 12:48:09 -0700 \*Contact emails\* \[email&#160;protected\] \*Explai...
 - [Re: \[blink-dev\] Intent to Ship: CSS random() function](http://www.mail-archive.com/blink-dev@chromium.org/msg17344.html) *(mail-archive.com)*
@@ -70,51 +70,49 @@ The CSS random() function provides a native way to generate random values direct
 - [Re: \[blink-dev\] Intent to Ship: CSS random() function](http://www.mail-archive.com/blink-dev@chromium.org/msg17350.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Ship: CSS random() function Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: CSS random() function Daniel Bratell Wed, 02 Sep 2026 10:43:42 -0700 LGTM3 /Daniel On 2026-09-02 17:12, Yoav Weiss (@Shopify) ...
 - [CSS Random() Snow](https://codepen.io/DenDionigi/pen/ogxJdqr) *(codepen.io)*
-  > &lt;!-- The Content --&gt; &lt;section class=&quot;main&quot;&gt; &lt;div class=&quot;intro&quot;&gt; &lt;h1&gt;Winter has come&lt;/h1&gt; &lt;h2&gt;Just relax and enjoy life.&lt;/h2&gt; &lt;p&gt;This demo has also a new CSS feature called random(), ...
+  > …snow.&lt;/p&gt; &lt;a &lt;strong&gt;href=&quot;//webkit.org/blog/17285/rolling-the-dice-with-css-random&lt;/strong&gt;/&quot; class=&quot;btn&quot; target=&quot;blank&quot; aria-label=&quot;discover…
 - [Jon Davis (@jondavis@mastodon.social) - Mastodon](https://mastodon.social/@jondavis) *(mastodon.social)*
-  > Learn more from the WebKit team.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://&lt;strong&gt;webkit.org/blog/17285/rolling-the-dice-with-css-random&lt;/strong&gt;/&quot; target=&quot;\_blank&quot; rel=&quot;nofollow noopener&quot; translate=&quot;no&quot;&gt;&lt;spa...
+  > Jon Davis&lt;p&gt;The &lt;strong&gt;WebKit blog&lt;/strong&gt; talks about &quot;&lt;strong&gt;Rolling the Dice with CSS random&lt;/strong&gt;()&quot;. 97 Posts, 72 Following, 1.48K Followers · Web technologies evangelist…
+- [Note: graphe de rado et nombres univers - TOPISTO Bookmarks](https://topisto.net/bookmarks/doc/html/Static%20analysis?iiquNw=) *(topisto.net)*
+  > &lt;strong&gt;https://webkit.org/blog/17285/rolling-the-dice-with-css-random&lt;/strong&gt;/ August 24, 2025 at 1:13:27 AM GMT+2 · permalien · · · https://youtu.be/cdAMq2KcF4w?si=eAQyruhJIutc-0a2 · Bridge web site to…
+- [FrontEnd Development – Telegram](https://t.me/s/fedevelopment/9807) *(t.me)*
+  > …create a random color, or anything you want — all without any JavaScript. - &lt;strong&gt;https://webkit.org/blog/17285/rolling-the-dice-with-css-random&lt;/strong&gt; #css
 - [Re: \[blink-dev\] Intent to Ship: CSS random() function](http://www.mail-archive.com/blink-dev@chromium.org/msg17357.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Ship: CSS random() function Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: CSS random() function Vladimir Levin Wed, 02 Sep 2026 13:03:37 -0700 LGTM3 On Wednesday, September 2, 2026 at 11:13:19 AM UTC-...
-- [FrontEnd Development – Telegram](https://t.me/s/fedevelopment/9807) *(t.me)*
-  > Rolling the Dice with CSS random() ... will let you &lt;strong&gt;create a random animation delay, layout content at a random place on the screen, create a random color, or anything you want — all without any JavaScript&lt;/strong&gt;....
-- [r/css on Reddit: New features and functions introduced in the CSS Values and Units Module Level 5](https://www.reddit.com/r/css/comments/1fp41lo/new_features_and_functions_introduced_in_the_css) *(reddit.com · 2024-09-25T13:09:07)*
-  > For reference, this is a link to the W3C Working Draft: https://&lt;strong&gt;www.w3.org/TR/css-values-5&lt;/strong&gt;/ I also wrote an article with a little bit more information than those slides (and less technical than the specs): https://alvaromontoro.com/b...
 - [Rolling the dice with CSS random() \| Hacker News](https://news.ycombinator.com/item?id=44977833) *(news.ycombinator.com · 2025-08-25T04:14:08)*
-  > https://www.sitepoint.com/the-cicada-principle-and-why-it-ma · https://lea.verou.me/blog/2020/07/the-cicada-principle-revis
+  > Spec: &lt;strong&gt;https://www.w3.org/TR/css-values-5/#randomness&lt;/strong&gt; · Only Safari supports it for now, it seems.
 - [A polyfill for CSS random(), while the browsers catch up — HTML & CSS News](https://news.html.to/css-random-polyfill-preview) *(news.html.to · 2026-09-09T00:00:00)*
-  > That keyword is the part of the API worth memorizing. The units and the step are easy; the caching model is what will decide whether your layout reads as scattered or as suspiciously uniform. Meyer notes Safari 26.2 was the first browser to ship rand...
+  > …is a JavaScript package that reads computed styles on page load and &lt;strong&gt;substitutes concrete values in for the random() calls&lt;/strong&gt;.
 - [The CSS random() function](https://sandeep.ramgolam.com/blog/css-random-function-guide) *(sandeep.ramgolam.com)*
-  > // Set random CSS variables document.querySelectorAll(&#x27;.random-item&#x27;).forEach(el =&gt; { el.style.setProperty(&#x27;--random-x&#x27;, Math.random() \* 100 + &#x27;%&#x27;); });
+  > …heard about the CSS random() function? It&#x27;s an experimental feature that basically &lt;strong&gt;gives you Math.random() directly in your stylesheets&lt;/strong&gt;. No JS needed!
 - [Exploring the CSS random() Function](https://blog.openreplay.com/css-random-function) *(blog.openreplay.com · 2026-03-17T00:00:00)*
-  > The CSS random() function &lt;strong&gt;generates native numeric values in stylesheets&lt;/strong&gt;, replacing JavaScript for visual variation using syntax, caching keys, and fallbacks.
+  > The CSS random() function, part of the CSS Values and Units Module Level 5 specification, &lt;strong&gt;lets stylesheets generate random numeric values&lt;/strong&gt;…
 - [Random Numbers in CSS: From Workarounds to Native Support \| Digital Thrive US](https://digitalthriveai.com/en-us/resources/web-development/random-numbers-css) *(digitalthriveai.com)*
-  > Named idents provide a mechanism for sharing a random value across multiple random() calls within the same element. By prefixing an ident with -- (similar to CSS custom properties) and using that ident in multiple random() function calls, all instanc...
-- [CSS random() Function for Per-Element Random Values](https://modern-css.com/random-values-without-javascript) *(modern-css.com · 2026-04-17T09:30:00)*
-  > &lt;strong&gt;The random(min, max) function takes a minimum and maximum value and returns a random number in that range&lt;/strong&gt;. Both values must use the same unit, so random(-15deg, 15deg) gives back an angle, and random(0s, 2s) gives back a time.
+  > Named idents provide a mechanism for sharing a &lt;strong&gt;random&lt;/strong&gt; value across multiple random() calls within the same element.
 - [Very Early Playing with random() in CSS – Master.dev Blog](https://frontendmasters.com/blog/very-early-playing-with-random-in-css) *(frontendmasters.com · 2025-08-25T00:00:00)*
-  > animation-delay: calc(random(0s, 10s) / 40);Code language: CSS (css) And it works great! The feature does have a spec, and I’m pleased that it has covered many things that I hadn’t considered before but are clearly good ideas. The blog post covers th...
+  > (Only Safari Technical Preview!) Awfully cool \`&lt;strong&gt;random&lt;/strong&gt;()\` is coming in &lt;strong&gt;CSS&lt;/strong&gt;. The design possibilities are quite cool.
+- [CSS random() vs. the Math.random() custom property trick: what to keep now that Firefox ships it - DEV Community](https://dev.to/pouyamoradzad/css-random-vs-the-mathrandom-custom-property-trick-what-to-keep-now-that-firefox-ships-it-4i6a) *(dev.to · 2026-12-01T13:44:44)*
+  > The first argument, the &lt;&lt;strong&gt;random-key&gt;, is what fixes this&lt;/strong&gt;. An unregistered custom property holding random() does not hold a number.
+- [Understanding CSS random() - Piccalilli](https://piccalil.li/blog/understanding-css-random) *(piccalil.li · 2026-11-18T00:00:00)*
+  > …it to calculate a value between -2.5deg and 2.5deg, and &lt;strong&gt;creates a cache key — an invisible identifier that represents the random seed&lt;/strong&gt;.
 - [CSS random() remembers its roll, and the cache key decides when - DEV Community](https://dev.to/leobaniak/css-random-remembers-its-roll-and-the-cache-key-decides-when-197h) *(dev.to · 2026-11-21T16:07:30)*
-  > His example: random(0px, 10px, 5px) resolves to 0, 5 or 10. Each call generates a seed between 0 and 1 and computes its value from that. Two calculations built on the same seed always give the same result. Whether two calls share a seed comes down to...
-- [CSS math-random() in Production: Native Randomness Without JavaScript](https://www.sitepoint.com/css-mathrandom-in-production-native-randomness-without-javascript) *(sitepoint.com · 2026-05-10T09:49:59)*
-  > &lt;strong&gt;As of mid-2025, the specification has reached a point where developers can build against it&lt;/strong&gt;. Chromium has signaled intent to implement, while Firefox and Safari are tracking the feature.
+  > Whether two calls share a seed comes down to the cache key, and Marquis says the &lt;strong&gt;default key is scoped to the element, the property name&lt;/strong&gt;…
 - [Throwing Confetti with CSS Random - Schalk Neethling - Open Web Engineer](https://schalkneethling.com/posts/throwing-confetti-with-css-random) *(schalkneethling.com · 2026-07-13T00:00:00)*
-  > Which brings us to the state of the feature. &lt;strong&gt;random() is new enough that the specification moved while the first implementation was shipping, and new enough that the two engines that have it do not agree on all of it&lt;/strong&gt;.
-- [Issue #706: Rolling the dice with random CSS — Frontend Focus](https://frontendfoc.us/issues/706) *(frontendfoc.us · 2025-08-27T00:00:00)*
-  > Frontend Focus Issue #706: Rolling the dice with random CSS
+  > &lt;strong&gt;Safari rejects property-scoped and property-index-scoped, and discards random() inside a registered custom property&lt;/strong&gt;, both of which…
+- [CSS math-random() in Production: Native Randomness Without JavaScript](https://www.sitepoint.com/css-mathrandom-in-production-native-randomness-without-javascript) *(sitepoint.com · 2026-05-10T09:49:59)*
+  > As of mid-2025, &lt;strong&gt;no browser ships random()&lt;/strong&gt; in its stable release channel.
 - [Let’s Use the Emergent CSS random() Function in all the Browsers \| daily.dev](https://daily.dev/posts/let-s-use-the-emergent-css-random-function-in-all-the-browsers-yi8ggjuka) *(daily.dev · 2026-09-13T19:59:16)*
-  > Safari became the first browser to support the CSS random() spec, shipping it in &lt;strong&gt;late 2025&lt;/strong&gt; as part of an update focused on solving common UI use cases with HTML and CSS alone, reducing reliance on JavaScript or third-party frameworks...
-- [Creating natural variation with the CSS random() function - ICS MEDIA](https://ics.media/en/entry/261001) *(ics.media · 2026-09-30T15:00:00)*
-  > Since it is used as a CSS value, you can work directly with units appropriate to each property, including lengths, angles, times, and percentages. The following example &lt;strong&gt;selects a value between 100px and 300px&lt;/strong&gt;.
-- [CSS Indexes](https://drafts.csswg.org/indexes) *(drafts.csswg.org · 2026-08-11T00:00:00)*
-  > in css-values-5, for random(), random-item(), &lt;random-key&gt; in css-view-transitions-2, for @view-transition/navigation · in css-will-change-1, for will-change · in css2, for &lt;top&gt;, &lt;right&gt;, &lt;bottom&gt;, &lt;left&gt; in css2, for c...
-- [CSS Expressive Generalizations and Gadgetry Level 1](https://drafts.csswg.org/css-egg) *(drafts.csswg.org · 2023-02-21T00:00:00)*
-  > \[CSS-VALUES-5\] &lt;strong&gt;introduces random() to generate random values&lt;/strong&gt;.
-- [\[dev-platform\] Intent to Prototype: CSS random() math function](http://www.mail-archive.com/dev-platform@mozilla.org/msg01893.html) *(mail-archive.com)*
-  > \*Summary\*: The CSS \*random()\* ... math function allows authors to &lt;strong&gt;introduce randomness into their styles, generating a random value in a given range (with an optional increment) that is usable anywhere that math functions can be specified&lt;/st...
-- [Let’s Use the Emergent CSS random() Function in all the Browsers – Ohh Rex Dino Design](https://o-rex.com/lets-use-the-emergent-css-random-function-in-all-the-browsers) *(o-rex.com · 2026-08-31T15:12:19)*
-  > I don’t feel like complicating the polyfill to support a CSS syntax that isn’t implemented in any browser — evidently I only give myself permission to do that once a year. But now that we have a version of CSS random() in Chromium which also supports...
-- [Rolling the Dice with CSS random() : r/webdev](https://www.reddit.com/r/webdev/comments/1mzm945/rolling_the_dice_with_css_random) *(reddit.com)*
-  > A community dedicated to all things web development: both front-end and back-end. For more design-related questions, try /r/web\_design.
+  > Safari became the first browser to support the CSS random() spec, &lt;strong&gt;shipping it in late 2025&lt;/strong&gt; as part of an update focused on solving common…
+- [CSS random() Polyfill Brings Native Randomness to Every Browser \| Art Direction Daily](https://artdirectiondaily.com/issues/2026-08-31-css-rolls-its-own-dice.html) *(artdirectiondaily.com · 2026-08-31T00:00:00)*
+  > Lee Meyer&#x27;s &lt;strong&gt;css-random&lt;/strong&gt;-polyfill closes the gap: write the expression into a custom property and every other browser resolves it too…
+- [\[webkit-changes\] \[WebKit/WebKit\] b3ba78: Implement CSS Values 5 random()](https://www.mail-archive.com/webkit-changes@lists.webkit.org/msg224753.html) *(mail-archive.com)*
+  > A conservative approach was take ... we use the existence of any &lt;strong&gt;random&lt;/strong&gt; key map on an element as indicator that the element&#x27;s style should not be shared.
+- [Chrome 156 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/156) *(chromestatus.com · 2026-10-20T00:00:00)*
+  > By default, each &lt;strong&gt;random&lt;/strong&gt;() &lt;strong&gt;function&lt;/strong&gt; resolves to a new, distinct value.
+- [WebKit Features for Safari 26.5 \| WebKit](https://webkit.org/blog/17938/webkit-features-for-safari-26-5) *(webkit.org · 2026-05-11T18:20:26)*
+  > We were proud to be the first browser to ship the new &lt;strong&gt;CSS random() function last December, in Safari 26.2&lt;/strong&gt;.
+- [WebKit Features for Safari 26.2 \| WebKit](https://webkit.org/blog/17640/webkit-features-for-safari-26-2) *(webkit.org · 2026-02-04T21:58:19)*
+  > Safari 26.2 brings &lt;strong&gt;three new functions — random()&lt;/strong&gt;, sibling-index() and sibling-count().
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -124,52 +122,52 @@ The following external publications and discussions explicitly link to or cite t
   > \[blink-dev\] Intent to Ship: CSS random() function Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: CSS random() function 'Munira Tursunova' via blink-dev Wed, 26 Aug 2026 12:48:09 -0700 \*Contact emails\* \[email&#160;protecte...
 - [Re: \[blink-dev\] Intent to Ship: CSS random() function](http://www.mail-archive.com/blink-dev@chromium.org/msg17344.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5324559251275776`)*
   > Re: \[blink-dev\] Intent to Ship: CSS random() function Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: CSS random() function Yoav Weiss (@Shopify) Wed, 02 Sep 2026 08:13:20 -0700 LGTM2 On Wed, Sep 2, 2026 at 5:12 PM Ric...
-- [Updates for Chrome 156 beta by Elchi3 · Pull Request #30754 · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/pull/30754) *(github.com)* *(Cites: `https://chromestatus.com/feature/5324559251275776`)*
-  > css.types.random (https://&lt;strong&gt;chromestatus.com/feature/5324559251275776&lt;/strong&gt;)
 - [Re: \[blink-dev\] Intent to Ship: CSS random() function](http://www.mail-archive.com/blink-dev@chromium.org/msg17343.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5324559251275776`)*
   > Re: \[blink-dev\] Intent to Ship: CSS random() function Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: CSS random() function Rick Byers Wed, 02 Sep 2026 08:12:47 -0700 LGTM1 On Wed, Aug 26, 2026 at 3:47 PM 'Munira Tursu...
 - [Re: \[blink-dev\] Intent to Ship: CSS random() function](http://www.mail-archive.com/blink-dev@chromium.org/msg17350.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5324559251275776`)*
   > Re: \[blink-dev\] Intent to Ship: CSS random() function Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: CSS random() function Daniel Bratell Wed, 02 Sep 2026 10:43:42 -0700 LGTM3 /Daniel On 2026-09-02 17:12, Yoav Weiss (...
 - [CSS Random() Snow](https://codepen.io/DenDionigi/pen/ogxJdqr) *(codepen.io)* *(Cites: `https://webkit.org/blog/17285/rolling-the-dice-with-css-random`)*
-  > &lt;!-- The Content --&gt; &lt;section class=&quot;main&quot;&gt; &lt;div class=&quot;intro&quot;&gt; &lt;h1&gt;Winter has come&lt;/h1&gt; &lt;h2&gt;Just relax and enjoy life.&lt;/h2&gt; &lt;p&gt;This demo has also a new CSS feature called ...
+  > …snow.&lt;/p&gt; &lt;a &lt;strong&gt;href=&quot;//webkit.org/blog/17285/rolling-the-dice-with-css-random&lt;/strong&gt;/&quot; class=&quot;btn&quot; target=&quot;blank&quot; aria-label=&quot;discover…
 - [Jon Davis (@jondavis@mastodon.social) - Mastodon](https://mastodon.social/@jondavis) *(mastodon.social)* *(Cites: `https://webkit.org/blog/17285/rolling-the-dice-with-css-random`)*
-  > Learn more from the WebKit team.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://&lt;strong&gt;webkit.org/blog/17285/rolling-the-dice-with-css-random&lt;/strong&gt;/&quot; target=&quot;\_blank&quot; rel=&quot;nofollow noopener&quot; translate=&quot;no&quot;&...
-- [2071165 - \[css-random\] Implement CSS random() behind pref](https://bugzilla.mozilla.org/show_bug.cgi?id=2071165) *(bugzilla.mozilla.org)* *(Cites: `https://webkit.org/blog/17285/rolling-the-dice-with-css-random`)*
-  > https://&lt;strong&gt;webkit.org/blog/17285/rolling-the-dice-with-css-random&lt;/strong&gt;/
+  > Jon Davis&lt;p&gt;The &lt;strong&gt;WebKit blog&lt;/strong&gt; talks about &quot;&lt;strong&gt;Rolling the Dice with CSS random&lt;/strong&gt;()&quot;. 97 Posts, 72 Following, 1.48K Followers · Web technologies evangelist…
 - [CSS value random() · Issue #7349 · Fyrd/caniuse · GitHub](https://github.com/Fyrd/caniuse/issues/7349) *(github.com · 2025-07-23T06:10:52)* *(Cites: `https://webkit.org/blog/17285/rolling-the-dice-with-css-random`)*
-  > Seems to be supported in Safari 26: https://&lt;strong&gt;webkit.org/blog/17285/rolling-the-dice-with-css-random&lt;/strong&gt;/ jensimmons · on Jan 5, 2026 · Contributor · More actions · We shipped support for random() in Safari 26.2. release notes \| ...
-- [Re: \[blink-dev\] Intent to Ship: CSS random() function](http://www.mail-archive.com/blink-dev@chromium.org/msg17357.html) *(mail-archive.com)* *(Cites: `https://webkit.org/blog/17285/rolling-the-dice-with-css-random`)*
-  > Re: \[blink-dev\] Intent to Ship: CSS random() function Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: CSS random() function Vladimir Levin Wed, 02 Sep 2026 13:03:37 -0700 LGTM3 On Wednesday, September 2, 2026 at 11:13:...
+  > …Sep 15, 2025 Contributor More actions Seems to be supported in Safari 26: &lt;strong&gt;https://webkit.org/blog/17285/rolling-the-dice-with-css-random&lt;/strong&gt;/
+- [Note: graphe de rado et nombres univers - TOPISTO Bookmarks](https://topisto.net/bookmarks/doc/html/Static%20analysis?iiquNw=) *(topisto.net)* *(Cites: `https://webkit.org/blog/17285/rolling-the-dice-with-css-random`)*
+  > &lt;strong&gt;https://webkit.org/blog/17285/rolling-the-dice-with-css-random&lt;/strong&gt;/ August 24, 2025 at 1:13:27 AM GMT+2 · permalien · · · https://youtu.be/cdAMq2KcF4w?si=eAQyruhJIutc-0a2 · Bridge web site to…
+- [2071165 - \[css-random\] Implement CSS random() behind pref](https://bugzilla.mozilla.org/show_bug.cgi?id=2071165) *(bugzilla.mozilla.org)* *(Cites: `https://webkit.org/blog/17285/rolling-the-dice-with-css-random`)*
+  > 2071165 - \[css-random\] Implement CSS random() behind pref Mozilla Home Privacy Cookies Legal Bugzilla Log In Log In with GitHub or Remember me Create an Account &middot; Forgot Password Browse Advanced Search New Bug Reports Documentation P...
 - [FrontEnd Development – Telegram](https://t.me/s/fedevelopment/9807) *(t.me)* *(Cites: `https://webkit.org/blog/17285/rolling-the-dice-with-css-random`)*
-  > Rolling the Dice with CSS random() ... will let you &lt;strong&gt;create a random animation delay, layout content at a random place on the screen, create a random color, or anything you want — all without any JavaScript&lt;/strong&gt;....
-- [CSS random() function · Issue #715 · mdn/mdn · GitHub](https://github.com/mdn/mdn/issues/715) *(github.com · 2025-08-24T12:16:41)* *(Cites: `https://css-tricks.com/almanac/functions/r/random`)*
+  > …create a random color, or anything you want — all without any JavaScript. - &lt;strong&gt;https://webkit.org/blog/17285/rolling-the-dice-with-css-random&lt;/strong&gt; #css
+- [CSS random() function · Issue #715 · mdn/mdn · GitHub](https://github.com/mdn/mdn/issues/715) *(github.com · 2025-08-24T12:16:41)* *(Cites: `https://webkit.org/blog/17285/rolling-the-dice-with-css-random`)*
   > CSS random() function · Issue #715 · mdn/mdn · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refresh your session. You signed out in another t...
 - [Synchronize with BCD v8.1.5 by OnkarRuikar · Pull Request #46068 · mdn/content · GitHub](https://github.com/mdn/content/pull/46068) *(github.com)* *(Cites: `https://css-tricks.com/almanac/functions/r/random`)*
-  > URL: /en-US/docs/Web/CSS/Reference/Values/random Title: random() CSS function · https://&lt;strong&gt;css-tricks.com/almanac/functions/r/random&lt;/strong&gt;/ (1 time) https://drafts.csswg.org/css-values-4/ (1 time) https://drafts.csswg.org/css-values...
-- [r/css on Reddit: New features and functions introduced in the CSS Values and Units Module Level 5](https://www.reddit.com/r/css/comments/1fp41lo/new_features_and_functions_introduced_in_the_css) *(reddit.com · 2024-09-25T13:09:07)* *(Cites: `https://www.w3.org/TR/css-values-5/#random`)*
-  > For reference, this is a link to the W3C Working Draft: https://&lt;strong&gt;www.w3.org/TR/css-values-5&lt;/strong&gt;/ I also wrote an article with a little bit more information than those slides (and less technical than the specs): https://alvaromon...
+  > URL: /en-US/docs/Web/CSS/Reference/Values/random Title: random() CSS function · &lt;strong&gt;https://css-tricks.com/almanac/functions/r/random/ (1 time)&lt;/strong&gt;…
+- [Re: \[blink-dev\] Intent to Ship: CSS random() function](http://www.mail-archive.com/blink-dev@chromium.org/msg17357.html) *(mail-archive.com)* *(Cites: `https://css-tricks.com/almanac/functions/r/random`)*
+  > Re: \[blink-dev\] Intent to Ship: CSS random() function Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: CSS random() function Vladimir Levin Wed, 02 Sep 2026 13:03:37 -0700 LGTM3 On Wednesday, September 2, 2026 at 11:13:...
 - [Rolling the dice with CSS random() \| Hacker News](https://news.ycombinator.com/item?id=44977833) *(news.ycombinator.com · 2025-08-25T04:14:08)* *(Cites: `https://www.w3.org/TR/css-values-5/#random`)*
-  > https://www.sitepoint.com/the-cicada-principle-and-why-it-ma · https://lea.verou.me/blog/2020/07/the-cicada-principle-revis
+  > Spec: &lt;strong&gt;https://www.w3.org/TR/css-values-5/#randomness&lt;/strong&gt; · Only Safari supports it for now, it seems.
 
 ## 📚 Platform Documentation & Specifications
 
+- [&lt;random-key&gt; CSS type - MDN Web Docs - Mozilla](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random-key) *(developer.mozilla.org)*
+- [mozilla.org](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random-item) *(developer.mozilla.org)*
 - [random() CSS function - MDN Web Docs - Mozilla](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random) *(developer.mozilla.org)*
-- [Updates for Chrome 156 beta by Elchi3 · Pull Request #30754 · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/pull/30754) *(github.com)*
-- [2071165 - \[css-random\] Implement CSS random() behind pref](https://bugzilla.mozilla.org/show_bug.cgi?id=2071165) *(bugzilla.mozilla.org)*
 - [CSS value random() · Issue #7349 · Fyrd/caniuse · GitHub](https://github.com/Fyrd/caniuse/issues/7349) *(github.com)*
+- [2071165 - \[css-random\] Implement CSS random() behind pref](https://bugzilla.mozilla.org/show_bug.cgi?id=2071165) *(bugzilla.mozilla.org)*
 - [CSS random() function · Issue #715 · mdn/mdn · GitHub](https://github.com/mdn/mdn/issues/715) *(github.com)*
 - [Synchronize with BCD v8.1.5 by OnkarRuikar · Pull Request #46068 · mdn/content · GitHub](https://github.com/mdn/content/pull/46068) *(github.com)*
-- [&lt;random-key&gt; CSS type - CSS \| MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random-key) *(developer.mozilla.org)*
-- [CSS Values and Units Module Level 5](https://www.w3.org/TR/2024/WD-css-values-5-20240913) *(w3.org)*
+- [CSS Values and Units Module Level 5](https://www.w3.org/TR/2024/WD-css-values-5-20240903) *(w3.org)*
 - [CSS WG Blog – Introducing CSS Values and Units Level 5!](https://www.w3.org/blog/CSS/2024/09/13/css-values-5-fpwd) *(w3.org)*
-- [Re: \[csswg-drafts\] \[css-values\] random() function (#2826) from Tab Atkins Jr. via GitHub on 2023-01-25 (public-css-archive@w3.org from January 2023)](https://lists.w3.org/Archives/Public/public-css-archive/2023Jan/0779.html) *(lists.w3.org)*
-- [IRC log of css on 2025-03-19](https://www.w3.org/2025/03/19-css-irc) *(w3.org)*
+- [2092915 - \[css-values\] Implement random-item() behind \`layout.css.random-item.enabled\` pref](https://bugzilla.mozilla.org/show_bug.cgi?id=2092915) *(bugzilla.mozilla.org)*
+- [\[css-values\] random() function · Issue #2826 · w3c/csswg-drafts · GitHub](https://github.com/w3c/csswg-drafts/issues/2826) *(github.com)*
+- [\[css-values-5\] Make specifying limits more convenient in random function · Issue #13457 · w3c/csswg-drafts · GitHub](https://github.com/w3c/csswg-drafts/issues/13457) *(github.com)*
+- [\[css-values-5\] Does \`random()\` simplify to a value at specified value time for a \`fixed &lt;number&gt;\` key? · Issue #14478 · w3c/csswg-drafts · GitHub](https://github.com/w3c/csswg-drafts/issues/14478) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 68 result(s) found across 13 planned queries — **42 verified relevant**
+- **Brave Search:** 69 result(s) found across 13 planned queries — **44 verified relevant**
   - `"chromestatus.com/feature/5324559251275776" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (6 returned)
   - `"webkit.org/blog/17285/rolling-the-dice-with-css-random" -site:webkit.org` *(Reverse Citation)* — *Inbound citations linking to Explainer* (8 returned)
   - `"css-tricks.com/almanac/functions/r/random" -site:css-tricks.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (7 returned)
@@ -179,14 +177,14 @@ The following external publications and discussions explicitly link to or cite t
   - `"random-key" OR "random()" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"CSS random() function" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"CSS random() function" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"CSS random function" OR "css random()" tutorial examples` — *Practical developer tutorials and articles on using the CSS random() function for generative styling.* (8 returned)
-  - `"random()" "css-values-5" OR "random-key" site:w3.org OR site:drafts.csswg.org` — *Technical specification details and formal syntax for CSS random() and caching keys.* (8 returned)
-  - `"CSS random" OR "random()" engine support OR webkit OR chromium "intent to"` — *Tracking browser engine implementations, WebKit announcements, and intent-to-ship threads.* (8 returned)
-  - `"CSS random()" OR "rolling the dice with CSS random" site:news.ycombinator.com OR site:reddit.com/r/webdev` — *Community discussions, hacker news threads, and developer sentiment around native CSS random functionality.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 11 result(s) found — **9 verified relevant**
-- **Twitter / X API v2:** *found 0 tweet(s)*
+  - `"CSS random() function" OR "rolling the dice with css random" tutorial guide` — *Discovers developer tutorials, practical guides, and blog posts demonstrating how to use the CSS random() function.* (8 returned)
+  - `"random()" "css-values-5" OR "w3.org/TR/css-values" syntax spec` — *Searches for formal specification documents and API syntax details for CSS random() and random-key caching controls.* (8 returned)
+  - `"CSS random() function" OR "css random" implementation status site:webkit.org OR site:chromestatus.com OR site:mozilla.org` — *Tracks browser engine support, implementation announcements, and platform adoption across WebKit, Chromium, and Gecko.* (8 returned)
+  - `"CSS random" OR "CSS random function" site:news.ycombinator.com OR site:reddit.com/r/webdev OR site:github.com/w3c/csswg-drafts` — *Finds developer feedback, community debates, and CSS Working Group issue threads regarding the random() function proposal.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 13 result(s) found — **11 verified relevant**
+- **Twitter / X API v2:** *HTTP 402*
 - **Tweets found by web search:** 6 result(s) found — **1 verified relevant**
-- **Dev.to Community Blogs:** 4 result(s) found — **1 verified relevant**
+- **Dev.to Community Blogs:** 6 result(s) found — **2 verified relevant**
 - **Hacker News Algolia:** 7 result(s) found — **0 verified relevant**
 - **Standards Positions:** 1 result(s) found — **1 verified relevant**
 - **Engine Bug Trackers:** 3 result(s) found — **1 verified relevant**
@@ -200,7 +198,7 @@ The following external publications and discussions explicitly link to or cite t
 - **Specification:** ✔ Formally verified
 - **Explainers:** 2 document(s) analyzed
 - **Standards Discussion Comments:** 5 engineer comment(s) read
-- **Web Page Excerpts Ingested:** 7 page(s)
+- **Web Page Excerpts Ingested:** 8 page(s)
 
 ## Useful Links
 

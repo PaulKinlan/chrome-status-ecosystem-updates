@@ -1,6 +1,6 @@
 # WebAppLaunch: user activation on focus-existing launch delivery
 
-> **Report Week:** 2026-W49 | **Milestone:** Chrome 160 | **Category:** Enabled by default
+> **Report Week:** 2026-W50 | **Milestone:** Chrome 160 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ launch\_handler "focus-existing" routes every launch into the most recently used
 
 ## Ecosystem Status
 
-- **Momentum:** Emerging (no earlier number to compare with yet; footprint 160 points)
+- **Momentum:** Emerging (no earlier number to compare with yet; footprint 150 points)
 - **Standards Alignment:** Chromium-Led
 - **Sentiment:** Cautiously Optimistic
-- **Executive Take:** This feature grants transient user activation to an installed PWA's existing window when a launch is delivered via the \`focus-existing\` client mode of the Web App Launch Handler API. Introduced in Chrome 160, it resolves a major developer limitation where \`launchQueue\` consumers were unable to invoke activation-gated APIs like \`window.open()\` or \`requestFullscreen()\`. While Chromium continues to enhance its desktop PWA capabilities, the feature remains exclusive to Chromium as non-Chromium engines have not adopted the underlying Launch Handler spec.
+- **Executive Take:** Enabled by default in Chrome 160 across desktop and Android platforms, this feature grants transient user activation to an existing PWA window when focused via the Launch Handler API's focus-existing mode. This allows installed single-window and multi-document web applications to execute activation-gated APIs—such as window.open() or element.requestFullscreen()—directly inside the launchQueue consumer callback. While the change resolves long-standing functionality gaps for desktop-class web applications, engine adoption remains exclusive to Chromium.
 
 ### Recommendations
-- Actionable Advice: PWA development teams utilizing \`launch\_handler: { "client\_mode": "focus-existing" }\` should leverage this capability progressively to call activation-gated APIs when handling incoming launch parameters. For non-Chromium environments lacking Launch Handler support, teams must maintain fallback single-window navigation patterns or UI prompts.
+- Actionable Advice: PWA developers should embrace this pattern progressively by querying navigator.userActivation.isActive within launchQueue.setConsumer() before calling activation-gated methods. Applications should continue offering explicit fallback user interaction buttons for non-installed contexts or browsers without Launch Handler support.
 - Shipping enabled by default in Chrome 160. Developers can begin adopting in production with progressive feature detection.
 - Non-Chromium browser engines (WebKit/Gecko) have not formally signaled support. Wrap calls in conditional feature checks.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
@@ -31,24 +31,26 @@ launch\_handler "focus-existing" routes every launch into the most recently used
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [chrome-platform-showcase.com](https://chrome-platform-showcase.com/v160/webapplaunch-user-activation-on-focus-existing-launch-delivery) *(chrome-platform-showcase.com)*
-  > \*\*WebAppLaunch: user activation on focus-existing launch delivery\*\* addresses a key limitation in Progressive Web App (PWA) launch handling Because the consumer script ran without user activation, developers could not invoke activation-gated APIs—suc...
-- [Launch Handler API  \|  Web Platform  \|  Chrome for Developers](https://developer.chrome.com/docs/web-platform/launch-handler) *(developer.chrome.com)*
-  > When a PWA configures its Web App Manifest with \`"launch\_handler": { "client\_mode": "focus-existing" }\`, any incoming launch (triggered by a file open, protocol link, OS shortcut, or share action) routes to the PWA’s already open window rather than s...
-- [netlify.app](https://mdn2.netlify.app/en-us/docs/glossary/transient_activation) *(mdn2.netlify.app)*
-  > \*\*Source:\*\* \*MDN Web Docs (Transient Activation & Launch Handler API)\* \*\*Key Takeaway:\*\* MDN documentation frames transient activation as a critical security window mechanism designed to prevent malicious background popups while allowing legitimate u...
+- [chrome-platform-showcase.com](https://chrome-platform-showcase.com/v160/webapplaunch-user-activation-on-focus-existing-launch-delivery/consumer-activation-probe) *(chrome-platform-showcase.com)*
+  > \*\*Target Milestone:\*\* Enabled by default in Chrome 160 (across Windows, macOS, Linux, ChromeOS, and Android) \*\*Kill Switch:\*\* Can be toggled off via \`--disable-features=WebAppLaunchHandlerUserActivation\` for debugging or fallback testing
+- [chrome-platform-showcase.com](https://chrome-platform-showcase.com/v160/webapplaunch-user-activation-on-focus-existing-launch-delivery/launch-to-present) *(chrome-platform-showcase.com)*
+  > This meant web apps were unable to call activation-gated browser APIs—such as \`window.open()\` (blocked as a popup), \`element.requestFullscreen()\`, or clipboard access—in response to the launch event \*\*File Launchers:\*\* Media players or presentation a...
+- [chrome-platform-showcase.com](https://chrome-platform-showcase.com/v160/webapplaunch-user-activation-on-focus-existing-launch-delivery/conformance) *(chrome-platform-showcase.com)*
+  > With this update, transient user activation is automatically granted directly inside the \`launchQueue.setConsumer()\` callback upon delivery \*\*Behavior Details:\*\* Transient activation (\`navigator.userActivation.isActive = true\`) is only granted to exi...
+- [chromestatus.com](https://chromestatus.com/feature/5191118118584320/activity) *(chromestatus.com)*
+  > Developer guides emphasize checking \`navigator.userActivation.isActive\` inside \`launchQueue.setConsumer()\` to cleanly execute user-gated actions
 - [\[blink-dev\] Web-Facing Change PSA: WebAppLaunch: user activation on focus-existing launch delivery](http://www.mail-archive.com/blink-dev@chromium.org/msg18005.html) *(mail-archive.com)*
   > \[blink-dev\] Web-Facing Change PSA: WebAppLaunch: user activation on focus-existing launch delivery Skip to site navigation (Press enter) \[blink-dev\] Web-Facing Change PSA: WebAppLaunch: user activation on focus-existing launch delivery Chromestatus W...
 - [\[PWA\] Grant transient user activation when LaunchParams are delivered to an existing client (focus-existing launch handler) \[583976233\] - Chromium](https://issues.chromium.org/issues/583976233) *(issues.chromium.org)*
   > Chromium Sign in
 - [Chrome 160 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/160) *(chromestatus.com)*
-  > &lt;strong&gt;Grants transient user activation to an installed web app&#x27;s existing window when a launch is delivered into it through the launch\_handler &quot;focus-existing&quot; client mode&lt;/strong&gt;. Today the launchQueue consumer runs without activat...
+  > Grants transient &lt;strong&gt;user activation&lt;/strong&gt; to an installed web app&#x27;s existing window when a &lt;strong&gt;launch is delivered&lt;/strong&gt; into it through the launch\_handler…
 - [Chrome Release 160](https://chromestatuslite.com) *(chromestatuslite.com)*
-  > &lt;strong&gt;Grants transient user activation to an installed web app&#x27;s existing window when a launch is delivered into it through the launch\_handler &quot;focus-existing&quot; client mode&lt;/strong&gt;. Today the launchQueue consumer runs without activat...
+  > Grants transient &lt;strong&gt;user activation&lt;/strong&gt; to an installed web app&#x27;s existing window when a &lt;strong&gt;launch is delivered&lt;/strong&gt; into it through the launch\_handler &quot;focus-existing&quot; client mode.
 - [Chrome 160 demos — Chrome Platform Showcase](https://chrome-platform-showcase.com/v160) *(chrome-platform-showcase.com)*
-  > &lt;strong&gt;Grants transient user activation to an installed web app&#x27;s existing window when a launch is delivered into it through the launch\_handler &quot;focus-existing&quot; client mode&lt;/strong&gt;.
+  > WebAppLaunch: user activation on focus-existing launch delivery &lt;strong&gt;Grants transient user activation to an installed web app&#x27;s existing window when a launch is delivered into it through the&lt;/strong&gt;…
 - [blink-dev - Google Groups](https://groups.google.com/a/chromium.org/g/blink-dev) *(groups.google.com)*
-  > Web-Facing Change PSA: WebAppLaunch: user activation on focus-existing launch delivery · Contact emails dmu...@google.com Explainer https://github.com/WICG/web-app-launch/blob/main/unread, Web-Facing Change PSA: WebAppLaunch: user activation on focus...
+  > Nov 11 · Web-Facing Change PSA: &lt;strong&gt;WebAppLaunch: user activation on focus-existing launch delivery&lt;/strong&gt; · Blink is the rendering engine used by Chromium.
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -62,18 +64,16 @@ The following external publications and discussions explicitly link to or cite t
 ## 📚 Platform Documentation & Specifications
 
 - [github.com](https://github.com/WICG/web-app-launch/issues/99) *(github.com)*
-- [mozilla.org](https://developer.mozilla.org/en-US/docs/Glossary/Transient_activation) *(developer.mozilla.org)*
+- [github.com](https://github.com/WICG/web-app-launch/issues/104) *(github.com)*
 - [Weekly hardening 2026-11-22: coverage sweep of the "demo pending" features by PaulKinlan · Pull Request #30 · PaulKinlan/chrome-platform-showcase · GitHub](https://github.com/PaulKinlan/chrome-platform-showcase/pull/30) *(github.com)*
 - [Weekly hardening 2026-11-15: pending-feature builds, v153 critiques, v149 goal-setting fixes by PaulKinlan · Pull Request #29 · PaulKinlan/chrome-platform-showcase · GitHub](https://github.com/PaulKinlan/chrome-platform-showcase/pull/29) *(github.com)*
 - [Combine the six open weekly hardening PRs into one, and stop routines rebuilding the same features by PaulKinlan · Pull Request #31 · PaulKinlan/chrome-platform-showcase · GitHub](https://github.com/PaulKinlan/chrome-platform-showcase/pull/31) *(github.com)*
-- [Give launch queue consumer a user activation effect when user opens a file or a shortcut · Issue #141 · WICG/manifest-incubations · GitHub](https://github.com/WICG/manifest-incubations/issues/141) *(github.com)*
-- [sw\_launch\_event: add the multiple-but-limited windows use case by dmurph · Pull Request #100 · WICG/web-app-launch · GitHub](https://github.com/WICG/web-app-launch/pull/100) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 58 result(s) found across 12 planned queries — **12 verified relevant**
+- **Brave Search:** 62 result(s) found across 12 planned queries — **9 verified relevant**
   - `"chromestatus.com/feature/5191118118584320" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (2 returned)
   - `"github.com/WICG/web-app-launch/blob/main/launch_handler.md" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (7 returned)
   - `"wicg.github.io/web-app-launch" -site:wicg.github.io` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
@@ -82,14 +82,14 @@ The following external publications and discussions explicitly link to or cite t
   - `"window.open" OR "github.com" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"WebAppLaunch: user activation on focus-existing launch delivery" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"WebAppLaunch: user activation on focus-existing launch delivery" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"launch_handler" "focus-existing" "user activation"` — *Find tutorials and articles discussing how focus-existing mode grants user activation for PWA launch handling.* (8 returned)
-  - `"launchQueue.setConsumer" "focus-existing" "requestFullscreen" OR "window.open"` — *Search for code examples calling activation-gated APIs inside launchQueue handlers.* (8 returned)
-  - `site:github.com/WICG/web-app-launch "focus-existing" "user activation"` — *Locate specification discussions and GitHub issues about transient user activation for launch\_handler.* (0 returned)
-  - `"launch_handler" "focus-existing" Chromium OR Chrome OR Edge "user activation"` — *Track browser vendor intent-to-ship posts, release notes, and browser support for WebAppLaunch activation.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 7 result(s) found — **5 verified relevant**
-- **Twitter / X API v2:** *found 1 tweet(s)*
-- **Tweets found by web search:** 4 result(s) found — **0 verified relevant**
-- **Dev.to Community Blogs:** 1 result(s) found — **0 verified relevant**
+  - `"launch_handler" "focus-existing" PWA guide OR tutorial` — *Finds tutorials and developer guides covering PWA launch handling with focus-existing mode.* (7 returned)
+  - `"launchQueue.setConsumer" "focus-existing" "LaunchParams"` — *Searches for real-world JavaScript code snippets using launchQueue and launch\_handler.* (8 returned)
+  - `"focus-existing" "user activation" "launch_handler" site:chromestatus.com OR "intent to ship"` — *Tracks browser implementation status and intent to ship for transient user activation on focus-existing launch.* (2 returned)
+  - `site:github.com/WICG "launch_handler" "focus-existing" "user activation"` — *Discovers standard specification discussions and issue threads about user activation in web-app-launch.* (0 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 9 result(s) found — **6 verified relevant**
+- **Twitter / X API v2:** *HTTP 402*
+- **Tweets found by web search:** 3 result(s) found — **0 verified relevant**
+- **Dev.to Community Blogs:** 2 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 0 result(s) found — **0 verified relevant**
 - **Engine Bug Trackers:** 0 result(s) found — **0 verified relevant**
@@ -97,6 +97,7 @@ The following external publications and discussions explicitly link to or cite t
 - **NPM Registry:** 5 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "app-launch-handler", shared with 1 other ChromeStatus feature(s)*
 - **Web Platform Tests (wpt.fyi):** *group "app-launch-handler" has no test results*
+- **Sources cited by the AI synthesis:** 4 result(s) found — **4 verified relevant**
 
 ### Content Inspected
 

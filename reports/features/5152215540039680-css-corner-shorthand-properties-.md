@@ -1,6 +1,6 @@
 # CSS corner shorthand properties 
 
-> **Report Week:** 2026-W49 | **Milestone:** Chrome 160 | **Category:** Enabled by default
+> **Report Week:** 2026-W50 | **Milestone:** Chrome 160 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ Currently, setting both the radius and shape of a corner requires two separate d
 
 ## Ecosystem Status
 
-- **Momentum:** Emerging (+40 points since 2026-11-02; footprint 270 points)
+- **Momentum:** Quiet (-10 points since 2026-11-09; footprint 290 points)
 - **Standards Alignment:** Multi-Engine Consensus
 - **Sentiment:** Cautiously Optimistic
-- **Executive Take:** The CSS corner shorthand properties (including \`corner\` and per-corner variants like \`corner-top-left\`) streamline UI styling by unifying \`border-radius\` and \`corner-shape\` into single declarations. Following W3C CSS Working Group resolutions, Chromium enabled these shorthands by default in Chrome 160, building on its initial \`corner-shape\` release. The feature promises to eliminate legacy \`clip-path\` and SVG masking hacks for complex geometries like squircles, scoops, and bevels across modern design systems.
+- **Executive Take:** CSS corner shorthand properties consolidate corner size (border-radius) and corner geometry (corner-shape) into single, ergonomic declarations following resolutions in the W3C CSS Working Group. Chromium leads implementation with default support enabled in Chrome 160, streamlining advanced UI effects like squircles, bevels, and scoops. While WebKit and Mozilla maintain positive official standards positions, full cross-browser interop remains limited as non-Chromium implementations progress.
 
 ### Recommendations
-- Actionable Advice: Development teams can safely adopt CSS corner shorthands today by practicing progressive enhancement—providing a standard \`border-radius\` fallback and wrapping \`corner\` declarations inside \`@supports\` feature queries. For mission-critical design systems requiring exact visual parity across all browsers immediately, teams should pair native CSS declarations with lightweight SVG or clip-path polyfills.
+- Actionable Advice: Development teams can safely adopt CSS corner shorthands as a progressive enhancement today, as non-supporting browsers gracefully fall back to standard \`border-radius\` rounding without breaking box layout. Where precise non-circular geometry is mandatory across all target browsers, teams should maintain fallback strategies or polyfills until interop widens.
 - Shipping enabled by default in Chrome 160. Developers can begin adopting in production with progressive feature detection.
 - Standards Activity (WebKit): Latest discussion from @smfr: "We think that \`corner-shape\` will be useful to allow for bevel, and superellipse (aka squircle), but we believe that more complex corner shapes are be..."
 - Standards Activity (Mozilla): Latest discussion from @dholbert: "&gt; @dholbert fwiw, I'm not so sure about it. \`corner-shape: angle\` messing with \`border-radius\` feels wrong somehow (even if it's the simplest way to s..."
@@ -33,30 +33,28 @@ Currently, setting both the radius and shape of a corner requires two separate d
 
 *group-level data: web-features [`corner-shape`](https://webstatus.dev/features/corner-shape)*
 
-- Share of tests passing in the web-features group `corner-shape` on [wpt.fyi](https://wpt.fyi/results?q=feature:corner-shape) (via webstatus.dev) — stable: Chrome 76.4% · Edge 77.3% · Firefox 9.9% · Safari 8.9%; experimental: Chrome 87.7% · Edge 89.2% · Firefox 55.2% · Safari 74.9%
+- Share of tests passing in the web-features group `corner-shape` on [wpt.fyi](https://wpt.fyi/results?q=feature:corner-shape) (via webstatus.dev) — stable: Chrome 76.5% · Edge 77.5% · Firefox 10.3% · Safari 9.3%; experimental: Chrome 87.7% · Edge 89.2% · Firefox 55.4% · Safari 74.5%
 - **WebKit:** support ([standards position](https://github.com/WebKit/standards-positions/issues/229))
 - **Mozilla:** positive ([standards position](https://github.com/mozilla/standards-positions/issues/823))
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [webdevsimplified.com](https://blog.webdevsimplified.com/2026-05/corner-shape) *(blog.webdevsimplified.com)*
-  > Historically, customizing both the curvature size and geometric shape of an element's corner required declaring separate properties: \`border-radius\` (or \`border-top-left-radius\`) alongside \`corner-shape\` (or \`corner-top-left-shape\`) Examples include ...
 - [google.com](https://issuetracker.google.com/issues/550924692) *(issuetracker.google.com)*
-  > The \*\*CSS Corner Shorthand Properties\*\* feature—part of the \*\*CSS Borders and Box Decorations Module Level 4\*\* spec—simplifies this by combining radius and shape values into single declarations \*\*Main Shorthand:\*\* \`corner\` (e.g., \`corner: 20px squirc...
-- [Chrome 155 beta  \|  Blog  \|  Chrome for Developers](https://developer.chrome.com/blog/chrome-155-beta?hl=en) *(developer.chrome.com)*
-  > Chrome officially announced the implementation of the CSS corner shorthand properties, showing how \`corner-top-left: 20px squircle\` replaces two separate declarations
-- [What Can We Actually Do With corner-shape? \| CSS-Tricks](https://css-tricks.com/what-can-we-actually-do-with-corner-shape) *(css-tricks.com)*
-  > CSS-Tricks featured several guides explaining why corner shapes and shorthands are major upgrades over legacy techniques
-- [css-tricks.com](https://css-tricks.com/using-css-corner-shape-for-folded-corners) *(css-tricks.com)*
-  > CSS-Tricks featured several guides explaining why corner shapes and shorthands are major upgrades over legacy techniques
-- [thoughtbot.com](https://thoughtbot.com/blog/when-to-use-and-not-use-css-shorthand-properties) *(thoughtbot.com)*
-  > Focuses on code readability and ergonomics While shorthand properties like \`corner-top-left\` streamline CSS files, Thoughtbot evaluates the trade-off between explicit longhands vs. intuitive directional shorthands in modern design systems
-- [youtube.com](https://www.youtube.com/watch?v=AhBL2MYlQj0) *(youtube.com)*
-  > Video walkthroughs cover practical applications of \`corner-shape\` shorthands Examples include speech bubbles (mixing \`round\` and \`square\` corners), sale badges, custom card containers, and animated squircle transitions without needing extra DOM eleme...
+  > The W3C CSS Working Group (CSS Borders and Box Decorations Module Level 4) introduced the \*\*CSS corner shorthand properties\*\* to resolve ergonomic friction in modern UI styling The corner shorthand suite consolidates radius and shape into a single de...
 - [youtube.com](https://www.youtube.com/watch?v=kmfBt1gBAXQ) *(youtube.com)*
-  > Video walkthroughs cover practical applications of \`corner-shape\` shorthands Examples include speech bubbles (mixing \`round\` and \`square\` corners), sale badges, custom card containers, and animated squircle transitions without needing extra DOM eleme...
-- [CSS corner-shape in Chrome 157: Squircles, Bevels and Scoops Without clip-path \| Trade Assistance LLC](https://trade-assistance.com/blog/css-corner-shape-squircle-bevel-chrome-157-corner-shorthand) *(trade-assistance.com)*
-  > \*\*Elimination of \`clip-path\` Hacks:\*\* Developers strongly celebrate that shapes like beveled corners or notched tags no longer require cutting elements off using \`clip-path\`, which historically chopped off outer \`box-shadow\` or \`border\` styling
+  > The status entry highlights how these shorthands make styling complex UI elements (like notched banners or squircle cards) much cleaner in CSS without needing verbose multi-line rules \*\*Replacing Hacks\*\*: Community articles celebrate moving away from...
+- [I Love the New CSS corner-shape Property](https://blog.webdevsimplified.com/2026-05/corner-shape) *(blog.webdevsimplified.com)*
+  > The status entry highlights how these shorthands make styling complex UI elements (like notched banners or squircle cards) much cleaner in CSS without needing verbose multi-line rules \*\*Replacing Hacks\*\*: Community articles celebrate moving away from...
+- [medium.com](https://pixicstudio.medium.com/css-corner-shape-the-ui-property-most-developers-havent-tried-yet-606b3ee4e3fc) *(pixicstudio.medium.com)*
+  > \*\*Summary\*\*: MDN reference pages detail how the shorthand parses combinations of lengths/percentages and shape keywords (\`round\`, \`squircle\`, \`bevel\`, \`scoop\`, \`notch\`, \`square\`, or \`superellipse(...)\`) MDN highlights that corner shapes only render w...
+- [corner-shape \| CSS-Tricks](https://css-tricks.com/almanac/properties/c/corner-shape) *(css-tricks.com)*
+  > \*\*Summary\*\*: MDN reference pages detail how the shorthand parses combinations of lengths/percentages and shape keywords (\`round\`, \`squircle\`, \`bevel\`, \`scoop\`, \`notch\`, \`square\`, or \`superellipse(...)\`) \*\*Source\*\*: \*CSS-Tricks, Master.dev, DEV Commun...
+- [dev.to](https://dev.to/devsmitra/css-corner-shape-next-level-corners-for-your-ui-26db) *(dev.to)*
+  > \*\*Summary\*\*: MDN reference pages detail how the shorthand parses combinations of lengths/percentages and shape keywords (\`round\`, \`squircle\`, \`bevel\`, \`scoop\`, \`notch\`, \`square\`, or \`superellipse(...)\`) \*\*Source\*\*: \*CSS-Tricks, Master.dev, DEV Commun...
+- [cssportal.com](https://www.cssportal.com/css-properties/corner-shape.php) *(cssportal.com)*
+  > MDN highlights that corner shapes only render when a non-zero corner radius is supplied, making the shorthand (\`corner-top-left: 20px notch\`) an ideal paired syntax \*\*Interoperability & Fallbacks\*\*: Developer posts (such as tutorials on \*Master.dev\* ...
+- [js.org](https://squircle.js.org/blog/squircles-in-css) *(squircle.js.org)*
+  > \*\*Ecosystem Sentiment\*\*: Developers praise the addition of logical shorthands (\`corner-block-start\`, \`corner-inline-end\`) for internationalized layouts (RTL/LTR), while recommending \`@supports (corner: 10px squircle)\` fallbacks during progressive bro...
 - [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17569.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Alex Russell Mon, 28 Sep 2026 16:48:56 -0700 Thanks for the update. LGTM1. O...
 - [\[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17509.html) *(mail-archive.com)*
@@ -65,22 +63,30 @@ Currently, setting both the radius and shape of a corner requires two separate d
   > \[blink-dev\] Intent to Ship: CSS corner shorthand properties Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: CSS corner shorthand properties Helmut Januschka Fri, 18 Sep 2026 06:34:29 -0700 \*Contact emails\* \[email&#160;protected\] \*Ex...
 - [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17570.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties 'Dan Clark' via blink-dev Mon, 28 Sep 2026 16:48:58 -0700 LGTM2 On Monday, S...
-- [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17574.html) *(mail-archive.com)*
-  > Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Mike Taylor Mon, 28 Sep 2026 19:23:42 -0700 LGTM3 On 9/28/26 4:48 p.m., 'Dan...
 - [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17545.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Helmut Januschka Thu, 24 Sep 2026 03:12:34 -0700 ok was faster than i though...
+- [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17574.html) *(mail-archive.com)*
+  > Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Mike Taylor Mon, 28 Sep 2026 19:23:42 -0700 LGTM3 On 9/28/26 4:48 p.m., 'Dan...
 - [Chrome 160 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/160) *(chromestatus.com)*
-  > sampler: https://&lt;strong&gt;static.januschka.com/i-425897047&lt;/strong&gt;/
+  > sampler: &lt;strong&gt;https://static.januschka.com/i-425897047&lt;/strong&gt;/ · CL: https://chromium-review.googlesource.com/c/chromium/src/+/7747994
 - [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17637.html) *(mail-archive.com)*
-  > &gt;&gt;&gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt;&gt; Best, &gt;&gt;&gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt;&gt; Alex &gt;&gt;&gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt;&gt; On Friday, September 18, 2026 at 6:33:46 AM UTC-7 \[email protected\] &gt;&gt;&gt;&gt;&gt;&...
-- [Chrome Release 157](https://chromestatuslite.com/?version=157) *(chromestatuslite.com)*
-  > These &lt;strong&gt;allow setting both border-radius and corner-shape for individual corners in a single declaration&lt;/strong&gt;. Additionally, corners is retained as a compat alias for the corner shorthand. sampler: https://static.januschka.com/i-425897047/ ...
-- [Chrome Release 160](https://chromestatuslite.com) *(chromestatuslite.com)*
-  > These &lt;strong&gt;allow setting both border-radius and corner-shape for individual corners in a single declaration&lt;/strong&gt;. Additionally, corners is retained as a compat alias for the corner shorthand. sampler: https://static.januschka.com/i-425897047/ ...
+  > &lt;strong&gt;https://static.januschka.com/i-425897047&lt;/strong&gt; · Additionally, corners is retained as a compat &gt;&gt;&gt;&gt;&gt;&gt;&gt; alias &gt;&gt;&gt;&gt;&gt;&gt;&gt; for the corner shorthand.
 - [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17538.html) *(mail-archive.com)*
-  > &gt;&gt; &gt;&gt; Best, &gt;&gt; &gt;&gt; Alex &gt;&gt; &gt;&gt; On Friday, September 18, 2026 at 6:33:46 AM UTC-7 \[email protected\] &gt;&gt; wrote: &gt;&gt; &gt;&gt;&gt; \*Contact emails\* &gt;&gt;&gt; \[email protected\] &gt;&gt;&gt; &gt;&gt;&gt; \*Expl...
+  > &lt;strong&gt;https://static.januschka.com/i-425897047&lt;/strong&gt; · Additionally, corners is retained as a compat alias &gt;&gt;&gt; for the corner shorthand.
+- [Chrome Release 157](https://chromestatuslite.com/?version=157) *(chromestatuslite.com)*
+  > sampler: &lt;strong&gt;https://static.januschka.com/i-425897047&lt;/strong&gt;/ CL: https://chromium-review.googlesource.com/c/chromium/src/+/7747994 #
+- [Chrome 155 beta  \|  Blog  \|  Chrome for Developers](https://developer.chrome.com/blog/chrome-155-beta?hl=en) *(developer.chrome.com)*
+  > These allow setting both border-radius and &lt;strong&gt;corner&lt;/strong&gt;-shape for individual corners in a single declaration.
+- [Chrome 155 beta \| Chrome for Developers (@ChromiumDev) on X](https://x.com/ChromiumDev/article/2105325011116646507) *(x.com · 2026-09-30T15:48:01)*
+  > Additionally, corners is retained ... · for the &lt;strong&gt;corner shorthand&lt;/strong&gt;. This feature also includes caching controls.
+- [CSS corner-shape in Chrome 157: Squircles, Bevels and Scoops Without clip-path \| Trade Assistance LLC](https://trade-assistance.com/blog/css-corner-shape-squircle-bevel-chrome-157-corner-shorthand) *(trade-assistance.com · 2026-11-04T00:00:00)*
+  > Takeaways: &lt;strong&gt;Always set a border-radius; without it the property does nothing&lt;/strong&gt;.
 - [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17987.html) *(mail-archive.com)*
-  > Skip to site navigation (Press enter) · Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties · Helmut Januschka Tue, 10 Nov 2026 00:43:09 -0800 · what a ride: https://chromium-review.googlesource.com/c/chromium/src/+/8775919 is landing...
+  > to &lt;strong&gt;add a corner shorthand that combines both properties&lt;/strong&gt;, making it · Skip to site navigation (Press enter) · Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties · Helmut…
+- [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17531.html) *(mail-archive.com)*
+  > &lt;strong&gt;https://github.com/w3c/csswg-drafts/issues/11623#issuecomment-2982179370&lt;/strong&gt; ) · Additionally, corners is retained as a compat alias &gt;&gt; for the corner shorthand.
+- [Chrome 157 リリースノート - Chrome Platform Status](https://chromestatus.com/release-notes/157?hl=ja) *(chromestatus.com · 2026-11-04T08:08:26)*
+  > これにより、1つの宣言で個々の&lt;strong&gt;コーナーのborder-radiusとcorner-shapeの両方を設定できます&lt;/strong&gt;。
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -96,34 +102,31 @@ The following external publications and discussions explicitly link to or cite t
   > \[blink-dev\] Intent to Ship: CSS corner shorthand properties Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: CSS corner shorthand properties Helmut Januschka Fri, 18 Sep 2026 06:34:29 -0700 \*Contact emails\* \[email&#160;prot...
 - [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17570.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5152215540039680`)*
   > Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties 'Dan Clark' via blink-dev Mon, 28 Sep 2026 16:48:58 -0700 LGTM2 On...
-- [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17574.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5152215540039680`)*
-  > Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Mike Taylor Mon, 28 Sep 2026 19:23:42 -0700 LGTM3 On 9/28/26 4:48 ...
 - [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17545.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5152215540039680`)*
   > Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Helmut Januschka Thu, 24 Sep 2026 03:12:34 -0700 ok was faster tha...
+- [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17574.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5152215540039680`)*
+  > Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties Mike Taylor Mon, 28 Sep 2026 19:23:42 -0700 LGTM3 On 9/28/26 4:48 ...
 - [Chrome 160 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/160) *(chromestatus.com)* *(Cites: `https://static.januschka.com/i-425897047`)*
-  > sampler: https://&lt;strong&gt;static.januschka.com/i-425897047&lt;/strong&gt;/
+  > sampler: &lt;strong&gt;https://static.januschka.com/i-425897047&lt;/strong&gt;/ · CL: https://chromium-review.googlesource.com/c/chromium/src/+/7747994
 - [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17637.html) *(mail-archive.com)* *(Cites: `https://static.januschka.com/i-425897047`)*
-  > &gt;&gt;&gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt;&gt; Best, &gt;&gt;&gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt;&gt; Alex &gt;&gt;&gt;&gt;&gt;&gt; &gt;&gt;&gt;&gt;&gt;&gt; On Friday, September 18, 2026 at 6:33:46 AM UTC-7 \[email protected\] &gt;&gt;&gt...
-- [Chrome Release 157](https://chromestatuslite.com/?version=157) *(chromestatuslite.com)* *(Cites: `https://static.januschka.com/i-425897047`)*
-  > These &lt;strong&gt;allow setting both border-radius and corner-shape for individual corners in a single declaration&lt;/strong&gt;. Additionally, corners is retained as a compat alias for the corner shorthand. sampler: https://static.januschka.com/i-4...
-- [Chrome Release 160](https://chromestatuslite.com) *(chromestatuslite.com)* *(Cites: `https://static.januschka.com/i-425897047`)*
-  > These &lt;strong&gt;allow setting both border-radius and corner-shape for individual corners in a single declaration&lt;/strong&gt;. Additionally, corners is retained as a compat alias for the corner shorthand. sampler: https://static.januschka.com/i-4...
+  > &lt;strong&gt;https://static.januschka.com/i-425897047&lt;/strong&gt; · Additionally, corners is retained as a compat &gt;&gt;&gt;&gt;&gt;&gt;&gt; alias &gt;&gt;&gt;&gt;&gt;&gt;&gt; for the corner shorthand.
 - [Re: \[blink-dev\] Re: Intent to Ship: CSS corner shorthand properties](http://www.mail-archive.com/blink-dev@chromium.org/msg17538.html) *(mail-archive.com)* *(Cites: `https://static.januschka.com/i-425897047`)*
-  > &gt;&gt; &gt;&gt; Best, &gt;&gt; &gt;&gt; Alex &gt;&gt; &gt;&gt; On Friday, September 18, 2026 at 6:33:46 AM UTC-7 \[email protected\] &gt;&gt; wrote: &gt;&gt; &gt;&gt;&gt; \*Contact emails\* &gt;&gt;&gt; \[email protected\] &gt;&gt;&gt; &gt;&gt;...
+  > &lt;strong&gt;https://static.januschka.com/i-425897047&lt;/strong&gt; · Additionally, corners is retained as a compat alias &gt;&gt;&gt; for the corner shorthand.
+- [Chrome Release 157](https://chromestatuslite.com/?version=157) *(chromestatuslite.com)* *(Cites: `https://static.januschka.com/i-425897047`)*
+  > sampler: &lt;strong&gt;https://static.januschka.com/i-425897047&lt;/strong&gt;/ CL: https://chromium-review.googlesource.com/c/chromium/src/+/7747994 #
 - [\[css-borders-4\] Fix corner-shape \|\| border-radius order to match resolution in #11623 by kbabbitt · Pull Request #14607 · w3c/csswg-drafts · GitHub](https://github.com/w3c/csswg-drafts/pull/14607) *(github.com)* *(Cites: `https://drafts.csswg.org/css-borders-4/#corner-shaping`)*
-  > \[css-borders-4\] Fix corner-shape \|\| border-radius order to match reso… … ... @noamr could you ptal? The order doesn&#x27;t matter for parsing but I believe it does for serialization, so this brings the spec in line with the resolution. ... ...
+  > &lt;strong&gt;https://drafts.csswg.org/css-borders-4/#corner-shorthands&lt;/strong&gt; The corner and corner- shorthands were implemented from the pre-2025-08 prototype grammar…
 
 ## 📚 Platform Documentation & Specifications
 
 - [CSS corner shorthand properties · Issue #1367 · GoogleChrome/modern-web-guidance-src · GitHub](https://github.com/GoogleChrome/modern-web-guidance-src/issues/1367) *(github.com)*
 - [\[css-borders-4\] Fix corner-shape \|\| border-radius order to match resolution in #11623 by kbabbitt · Pull Request #14607 · w3c/csswg-drafts · GitHub](https://github.com/w3c/csswg-drafts/pull/14607) *(github.com)*
-- [\[css-borders-4\] corner-shape initial value ("round") is strange in some cases (e.g. bevel) · Issue #11623 · w3c/csswg-drafts · GitHub](https://github.com/w3c/csswg-drafts/issues/11623) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 57 result(s) found across 12 planned queries — **18 verified relevant**
+- **Brave Search:** 57 result(s) found across 12 planned queries — **20 verified relevant**
   - `"chromestatus.com/feature/5152215540039680" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (8 returned)
   - `"static.januschka.com/i-425897047" -site:static.januschka.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (8 returned)
   - `"drafts.csswg.org/css-borders-4" -site:drafts.csswg.org` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
@@ -132,21 +135,21 @@ The following external publications and discussions explicitly link to or cite t
   - `"css                                                                                                                                                                                                                                                            /* before: two declarations needed */                                                                                                                                                                                                                           border-top-left-radius: 20px;                                                                                                                                                                                                                                   corner-shape-top-left: squircle;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 /* after: single corner shorthand */                                                                                                                                                                                                                            corner-top-left: 20px squircle;" OR "static.januschka" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (0 returned)
   - `"CSS corner shorthand properties " (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"CSS corner shorthand properties " (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (7 returned)
-  - `"corner-top-left" OR "corner-shape" css tutorial "border-radius"` — *Finds practical developer guides and tutorials explaining CSS corner shorthand syntax and corner-shape integration.* (8 returned)
-  - `"corner-top-left:" OR "corners:" OR "corner-block-start:" css example` — *Searches for real-world CSS code snippets and syntax examples demonstrating corner shorthand properties.* (8 returned)
-  - `"css-borders-4" OR "w3c/csswg-drafts/issues/11623" "corner" shorthand` — *Discovers specification discussions and CSSWG issue threads regarding the design and resolution of corner shorthands.* (8 returned)
-  - `"corner-shape" OR "corner-top-left" "Chromium" OR "CSSWG" squircle` — *Tracks web engine implementation progress, announcements, and web developer sentiment regarding corner shaping shorthands.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 15 result(s) found — **9 verified relevant**
-- **Twitter / X API v2:** *found 0 tweet(s)*
+  - `"corner-top-left" OR "corner-bottom-right" "corner-shape" CSS shorthand` — *Finds developer tutorials, guides, and blog posts demonstrating the new CSS corner shorthand properties.* (8 returned)
+  - `"corner-top-left:" "squircle" OR "border-radius" CSS example` — *Discovers syntax examples and practical CSS declarations combining corner radius and corner-shape into a single shorthand.* (8 returned)
+  - `"csswg-drafts" "11623" OR "corner shorthand" "corner-shape"` — *Tracks CSS Working Group discussions, GitHub issues, and Web Standards feedback regarding the corner shorthand specification.* (8 returned)
+  - `"corner shorthand" OR "corner-shape" site:chromestatus.com OR site:caniuse.com OR site:webkit.org` — *Monitors browser implementation status and platform tracking pages for CSS corner shorthands across major browser engines.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 12 result(s) found — **8 verified relevant**
+- **Twitter / X API v2:** *HTTP 402*
 - **Tweets found by web search:** 6 result(s) found — **0 verified relevant**
-- **Dev.to Community Blogs:** 1 result(s) found — **0 verified relevant**
+- **Dev.to Community Blogs:** 4 result(s) found — **1 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 2 result(s) found — **2 verified relevant**
 - **Engine Bug Trackers:** 2 result(s) found — **0 verified relevant**
 - **Baseline (baseline.dev):** *limited*
 - **NPM Registry:** 5 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "corner-shape", shared with 0 other ChromeStatus feature(s)*
-- **Web Platform Tests (wpt.fyi):** *group "corner-shape": Chrome 76.4% passing (stable)*
+- **Web Platform Tests (wpt.fyi):** *group "corner-shape": Chrome 76.5% passing (stable)*
 
 ### Content Inspected
 

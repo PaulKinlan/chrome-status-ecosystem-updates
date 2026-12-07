@@ -1,6 +1,6 @@
 # IndexedDB: SQLite backend
 
-> **Report Week:** 2026-W49 | **Milestone:** Chrome 156 | **Category:** Enabled by default
+> **Report Week:** 2026-W50 | **Milestone:** Chrome 156 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ Chromium's IndexedDB implementation suffers from poor reliability and maintainab
 
 ## Ecosystem Status
 
-- **Momentum:** Emerging (+40 points since 2026-10-26; footprint 241 points)
+- **Momentum:** Moderate (+50 points since 2026-11-09; footprint 231 points)
 - **Standards Alignment:** Multi-Engine Consensus
 - **Sentiment:** Cautiously Optimistic
-- **Executive Take:** Chromium is overhauling its internal IndexedDB storage backend by replacing its legacy LevelDB implementation with SQLite, starting in Chrome 156 by default for newly created data stores. Because both Mozilla Gecko (Firefox) and Apple WebKit (Safari) have long used SQLite as their native IndexedDB backend, Chromium's rewrite aligns all major engine architectures without modifying the web-exposed W3C IndexedDB standard. The multi-step transition targets data corruption fixes and maintainability improvements rather than new API capabilities.
+- **Executive Take:** Chromium's internal rewrite of IndexedDB onto a SQLite backend replaces its legacy LevelDB and flat-file architecture to eliminate long-standing reliability and data corruption issues in offline-first web applications. The web-visible IndexedDB JavaScript API remains entirely unchanged while bringing internal behavior into alignment with Firefox and Safari. Chrome 156 enables SQLite by default for newly created data stores, leaving existing LevelDB stores untouched until a future migration phase.
 
 ### Recommendations
-- Actionable Advice: Web developers do not need to rewrite standard IndexedDB JavaScript calls, but teams building offline-first PWAs, Electron, or WebView2 applications should test their storage routines against the \`IdbSqliteOnDiskRollout\` flag. Applications that access browser profile folders directly for disk usage reporting, backup, or cleanup must update their scripts to accommodate SQLite files and \`.wal\` sidecars alongside legacy LevelDB directories.
+- Actionable Advice: Application teams do not need to alter their IndexedDB JavaScript code, but they should update automated integration tests to run against clean browser profiles and incognito windows to exercise the new SQLite code path. Testing storage routines in Firefox or Safari provides an ideal benchmark for how the app will behave in Chromium under the new backend.
 - Shipping enabled by default in Chrome 156. Developers can begin adopting in production with progressive feature detection.
 - Strong multi-vendor alignment across Chromium, Gecko, and WebKit indicating high likelihood of eventual web baseline.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
@@ -28,7 +28,7 @@ Chromium's IndexedDB implementation suffers from poor reliability and maintainab
 
 *group-level data: web-features [`indexeddb`](https://webstatus.dev/features/indexeddb), shared with 16 other ChromeStatus features*
 
-- Share of tests passing in the web-features group `indexeddb` on [wpt.fyi](https://wpt.fyi/results?q=feature:indexeddb) (via webstatus.dev) — stable: Chrome 99.5% · Edge 99.5% · Firefox 98.9% · Safari 95.8%; experimental: Chrome 99.5% · Edge 99.5% · Firefox 98.9% · Safari 99.5%
+- Share of tests passing in the web-features group `indexeddb` on [wpt.fyi](https://wpt.fyi/results?q=feature:indexeddb) (via webstatus.dev) — stable: Chrome 99.5% · Edge 99.5% · Firefox 98.9% · Safari 95.8%; experimental: Chrome 99.5% · Edge 99.5% · Firefox 98.9% · Safari 99.4%
 
 ## Community Discussions & Social Pulse
 
@@ -36,53 +36,49 @@ Chromium's IndexedDB implementation suffers from poor reliability and maintainab
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [gendn.dev](http://gendn.dev/v149/indexeddb-sqlite-backend) *(gendn.dev)*
-  > Chromium has undertaken a major internal rewrite of its \*\*IndexedDB\*\* engine, replacing the legacy backend—a hybrid of LevelDB and flat files—with \*\*SQLite\*\* LevelDB is unmaintained and suffered from corruption bugs, tombstone performance degradation...
-- [Chrome 156 IndexedDB SQLite Migration: What You Need to Know \| Alexander Burgos](https://alexanderburgos.netlify.app/blog/chrome-156-indexeddb-sqlite-migration) *(alexanderburgos.netlify.app)*
-  > \*\*No Web API Changes:\*\* Web developers do not need to change their code The W3C IndexedDB API, asynchronous transactions, object stores, and cursors remain identical
-- [chromium.org](https://issues.chromium.org/issues/40253999) *(issues.chromium.org)*
-  > LevelDB is unmaintained and suffered from corruption bugs, tombstone performance degradation, and complex failure states with large stored objects/blobs
-- [chromestatus.com](https://chromestatus.com/feature/5126896685809664) *(chromestatus.com)*
-  > \*\*Step 1 (In-Memory / Incognito):\*\* Shipped for in-memory and incognito contexts
+- [IndexedDB: SQLite backend (in-memory contexts)](https://chromestatus.com/feature/5126896685809664) *(chromestatus.com)*
+  > Chromium has rewritten its internal \*\*IndexedDB\*\* engine to use \*\*SQLite\*\* as its storage backend, replacing the legacy implementation built on a hybrid of LevelDB and flat files \*\*Motivation & Reliability:\*\* The primary driver for this architectural...
 - [Chrome 156 Moves IndexedDB to SQLite: What Changes for Your Offline-First App \| Trade Assistance LLC](https://trade-assistance.com/blog/indexeddb-sqlite-backend-chrome-156) *(trade-assistance.com)*
-  > \*\*Step 2 (Chrome 156):\*\* Applied to \*\*new data stores\*\* created by users (or when site data is cleared) Existing LevelDB stores remain untouched on disk during this phase
-- [reddit.com](https://www.reddit.com/r/Database/comments/1px6hhu/chrome_devtools_extension_to_browse_and_debug) *(reddit.com)*
-  > \*\*SQLite-in-WASM vs Native SQLite:\*\* Local-first syncing frameworks (e.g., PowerSync, ElectricSQL, and WASM-SQLite builders) noted the interesting stack architecture where SQLite compiled to WASM often writes to IndexedDB, which is now natively persi...
+  > Chromium has rewritten its internal \*\*IndexedDB\*\* engine to use \*\*SQLite\*\* as its storage backend, replacing the legacy implementation built on a hybrid of LevelDB and flat files \*\*No Web API Changes:\*\* The web-facing IndexedDB JavaScript API (\`index...
+- [chromium.org](https://issues.chromium.org/issues/40253999) *(issues.chromium.org)*
+  > LevelDB suffered from unmaintained code bases, issues like tombstone accumulation, data corruption, and missing data reports from complex offline-first Web Apps For years, web apps building complex SQLite-over-IndexedDB wrappers faced performance cli...
+- [Chrome 156 IndexedDB SQLite Migration: What You Need to Know \| Alexander Burgos](https://alexanderburgos.netlify.app/blog/chrome-156-indexeddb-sqlite-migration) *(alexanderburgos.netlify.app)*
+  > Replacing it with SQLite brings ACID compliance, standardized Write-Ahead Logging (WAL), and a more predictable data recovery model \*\*No Web API Changes:\*\* The web-facing IndexedDB JavaScript API (\`indexedDB.open()\`, \`IDBTransaction\`, object stores, ...
+- [Web-Facing Change PSA: IndexedDB: SQLite backend](https://groups.google.com/a/chromium.org/g/blink-dev/c/jS0khnC5IWA) *(groups.google.com)*
+  > \*\*Browser Convergence:\*\* With Chrome transitioning to SQLite, Chromium aligns with Firefox (Gecko) and Safari (WebKit), both of which already use SQLite as their underlying backend for IndexedDB However, the change resolves a minor standards-complian...
+- [windowsforum.com](https://windowsforum.com/news/chrome-156-uses-sqlite-for-new-indexeddb-stores-windows-update-and-testing-guide.449458) *(windowsforum.com)*
+  > \*\*"Split-Brain" Rollout Risks:\*\* Technical articles emphasize that because Step 2 only affects \*new\* databases, developers will temporarily operate in a "split-brain" environment where some users are on LevelDB while new users (or fresh profiles) run...
 - [powersync.com](https://powersync.com/blog/sqlite-persistence-on-the-web) *(powersync.com)*
-  > \*\*SQLite-in-WASM vs Native SQLite:\*\* Local-first syncing frameworks (e.g., PowerSync, ElectricSQL, and WASM-SQLite builders) noted the interesting stack architecture where SQLite compiled to WASM often writes to IndexedDB, which is now natively persi...
-- [Web-Facing Change PSA: IndexedDB: SQLite backend](https://groups.google.com/a/chromium.org/g/blink-dev/c/jS0khnC5IWA) *(groups.google.com · 2026-04-24T00:00:00)*
-  > Web-Facing Change PSA: IndexedDB: SQLite backend Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Web-Facing Change PSA: IndexedDB: SQLite backe...
+  > \*\*Sources:\*\* \*PowerSync\*, \*Hacker News\*, and Web Storage Tooling blogs \*\*Summary & Insights:\*\* The local-first community (PWA sync engines, WASM-SQLite project maintainers, absurd-sql/wa-sqlite ecosystem) reacted positively to the change
 - [Re: \[blink-dev\] Web-Facing Change PSA: IndexedDB: SQLite backend](http://www.mail-archive.com/blink-dev@chromium.org/msg16362.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Web-Facing Change PSA: IndexedDB: SQLite backend Skip to site navigation (Press enter) Re: \[blink-dev\] Web-Facing Change PSA: IndexedDB: SQLite backend Daniel Herr Sat, 25 Apr 2026 00:10:41 -0700 So we killed Web SQL because everyone ...
 - [\[blink-dev\] Web-Facing Change PSA: IndexedDB: SQLite backend](http://www.mail-archive.com/blink-dev@chromium.org/msg16359.html) *(mail-archive.com)*
   > \[blink-dev\] Web-Facing Change PSA: IndexedDB: SQLite backend Skip to site navigation (Press enter) \[blink-dev\] Web-Facing Change PSA: IndexedDB: SQLite backend 'Evan Stade' via blink-dev Fri, 24 Apr 2026 12:03:06 -0700 Contact emails \[email&#160;prot...
 - [Re: \[EXTERNAL\] Re: \[blink-dev\] Web-Facing Change PSA: IndexedDB: SQLite backend](http://www.mail-archive.com/blink-dev@chromium.org/msg16371.html) *(mail-archive.com)*
   > Re: \[EXTERNAL\] Re: \[blink-dev\] Web-Facing Change PSA: IndexedDB: SQLite backend Skip to site navigation (Press enter) Re: \[EXTERNAL\] Re: \[blink-dev\] Web-Facing Change PSA: IndexedDB: SQLite backend 'Evan Stade' via blink-dev Mon, 27 Apr 2026 13:02:53...
-- [Web-Facing Change PSA: IndexedDB: SQLite backend (in-memory contexts)](https://groups.google.com/a/chromium.org/g/blink-dev/c/jEDGJfRibfM) *(groups.google.com)*
-  > There is no change to the Web API. This is expected to improve reliability and, to a lesser extent, performance. For now this is applied only to in-memory contexts such as Incognito mode in Chromium and Google Chrome. This limits the impact of any ne...
 - [Re: \[EXTERNAL\] Re: \[blink-dev\] Web-Facing Change PSA: IndexedDB: SQLite backend (in-memory contexts)](http://www.mail-archive.com/blink-dev@chromium.org/msg15413.html) *(mail-archive.com)*
-  > The later step where persisted ... to SQLite, will have higher associated risks and will have its own PSA. Is there a link to a demo? I wonder if this creates a new Incognito mode oracle. Gecko: No signal WebKit: No signal Web developers: No signals ...
+  > is &lt;strong&gt;no change to the Web API&lt;/strong&gt;. · This is expected to improve reliability and, to a · lesser extent, performance.
+- [\[blink-dev\] Web-Facing Change PSA: IndexedDB: SQLite backend (in-memory contexts)](http://www.mail-archive.com/blink-dev@chromium.org/msg15389.html) *(mail-archive.com)*
+  > Specification https://www.w3.org/TR/IndexedDB Summary &lt;strong&gt;Chromium&#x27;s IndexedDB implementation is rewritten on top of SQLite&lt;/strong&gt;, to replace the previous implementation that uses a hybrid of…
+- [Web-Facing Change PSA: IndexedDB: SQLite backend (in-memory contexts)](https://groups.google.com/a/chromium.org/g/blink-dev/c/jEDGJfRibfM) *(groups.google.com)*
+  > &lt;strong&gt;There is no change to the Web API&lt;/strong&gt;. This is expected to improve reliability and, to a lesser extent, performance.
 - [Chrome 156 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/156) *(chromestatus.com · 2026-10-20T00:00:00)*
-  > Chromium&#x27;s IndexedDB implementation is rewritten on top of SQLite, to replace the previous implementation that uses a hybrid of LevelDB and flat files. There is no change to the Web API.
+  > …reliability and, to a lesser extent, performance. For now this is applied to new data stores. &lt;strong&gt;This is step 2 of a multi-phase rollout&lt;/strong&gt;.
 - [Chrome 156 Moves IndexedDB to SQLite: What Changes](https://www.digitbin.com/chrome-156-indexeddb-sqlite) *(digitbin.com · 2026-10-21T06:44:25)*
-  > &lt;strong&gt;Chrome 156&lt;/strong&gt; is stable on desktop and rolling out on Android, with new IndexedDB data stored in SQLite, CSS random() and a WebRTC logging tool.
-- [Chrome 156 Uses SQLite for New IndexedDB Stores: Windows Update and Testing Guide](https://windowsforum.com/news/chrome-156-uses-sqlite-for-new-indexeddb-stores-windows-update-and-testing-guide.449458) *(windowsforum.com · 2026-10-22T00:02:55)*
-  > Chrome 156’s IndexedDB change replaces the storage engine, not the interface websites use: &lt;strong&gt;Chromium now uses SQLite for new stores&lt;/strong&gt;, while existing LevelDB data stays untouched.
+  > According to the Chrome Status release notes for version 156, the &lt;strong&gt;backend now runs on SQLite&lt;/strong&gt;, and the web API that developers call stays…
 - [Chrome 150 beta  \|  Blog  \|  Chrome for Developers](https://developer.chrome.com/blog/chrome-150-beta) *(developer.chrome.com · 2026-06-03T00:00:00)*
-  > Chromium&#x27;s IndexedDB implementation ... flat files. This change doesn&#x27;t affect the Web API. &lt;strong&gt;This rewrite is expected to improve reliability and, to a lesser extent, performance&lt;/strong&gt;....
-- [Potential Sandbox Escape via missing SQLite corruption guard in IndexedDB \[513858286\] - Chromium](https://issues.chromium.org/issues/513858286) *(issues.chromium.org)*
-  > Overview: A missing corruption check in SQLite&#x27;s accessPayload function allows a compromised renderer to overwrite arbitrary cached b-tree pages in the browser process. This is reachable via the &lt;strong&gt;IndexedDB SQLite&lt;/strong&gt; backend during b...
-- [522842bc0684a249c9cdfa42ed47d5d1140b28e1 - chromium/src - Git at Google](https://chromium.googlesource.com/chromium/src/+/522842bc0684a249c9cdfa42ed47d5d1140b28e1) *(chromium.googlesource.com · 2025-10-30T00:00:00)*
-  > They are only logged when on-disk LevelDB is in use, since SQLite is never used so far, meaning logging in both cases would add code complexity with zero functional benefit. Note that there is already logic which checks this for LevelDB, and emits to...
-- [Android SelectFileDialog /proc/self/fd/N ClipData bypass leaks browser files \[574508556\] - Chromium](https://issues.chromium.org/issues/574508556) *(issues.chromium.org)*
-  > Storage in this build: IndexedDB and Local Storage are SQLite-backed (IndexedDB/&lt;origin&gt;/&lt;id&gt;, -wal; LocalStorage, LocalStorage-wal).
+  > &lt;strong&gt;Chromium&#x27;s IndexedDB implementation is rewritten on top of SQLite&lt;/strong&gt; to replace the previous implementation that uses a hybrid of LevelDB…
+- [Chrome 145  \|  Release notes  \|  Chrome for Developers](https://developer.chrome.com/release-notes/145?hl=en) *(developer.chrome.com · 2026-02-10T00:00:00)*
+  > &lt;strong&gt;Chromium&#x27;s IndexedDB implementation has been rewritten on top of SQLite&lt;/strong&gt;, to replace the previous implementation that uses a hybrid of…
+- [Write code to migrate from LevelDB to SQLite \[419264073\] - Chromium](https://issues.chromium.org/issues/419264073) *(issues.chromium.org · 2025-05-21T00:00:00)*
+  > And it only fails on a couple browser tests related to &lt;strong&gt;corruption where the migration fails due to the DB being corrupted&lt;/strong&gt;.
+- [Re: \[EXTERNAL\] Re: \[blink-dev\] Web-Facing Change PSA: IndexedDB: SQLite backend (in-memory contexts)](http://www.mail-archive.com/blink-dev@chromium.org/msg15409.html) *(mail-archive.com)*
+  > &lt;strong&gt;Chromium&#x27;s IndexedDB implementation is rewritten on top of SQLite, to replace&lt;/strong&gt; · the previous implementation that uses a hybrid of LevelDB and flat files.
 
 ## 🔗 Inbound Citations & Reverse Links
 
 The following external publications and discussions explicitly link to or cite this feature's specification, explainer, or ChromeStatus entry:
 
-- [Web-Facing Change PSA: IndexedDB: SQLite backend](https://groups.google.com/a/chromium.org/g/blink-dev/c/jS0khnC5IWA) *(groups.google.com · 2026-04-24T00:00:00)* *(Cites: `https://chromestatus.com/feature/5161589557821440`)*
-  > Web-Facing Change PSA: IndexedDB: SQLite backend Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Web-Facing Change PSA: IndexedDB: SQ...
 - [IndexedDB: SQLite backend · Issue #38 · getsentry/browser-updates-radar · GitHub](https://github.com/getsentry/browser-updates-radar/issues/38) *(github.com · 2026-09-28T08:15:45)* *(Cites: `https://chromestatus.com/feature/5161589557821440`)*
   > IndexedDB: SQLite backend · Issue #38 · getsentry/browser-updates-radar · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refresh your session. ...
 - [Re: \[blink-dev\] Web-Facing Change PSA: IndexedDB: SQLite backend](http://www.mail-archive.com/blink-dev@chromium.org/msg16362.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5161589557821440`)*
@@ -101,7 +97,7 @@ The following external publications and discussions explicitly link to or cite t
 
 ### Searches Executed
 
-- **Brave Search:** 70 result(s) found across 11 planned queries — **16 verified relevant**
+- **Brave Search:** 62 result(s) found across 11 planned queries — **17 verified relevant**
   - `"chromestatus.com/feature/5161589557821440" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (5 returned)
   - `"www.w3.org/TR/IndexedDB" -site:www.w3.org` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
   - `"IndexedDB: SQLite backend" API` — *Core feature API query* (8 returned)
@@ -109,28 +105,29 @@ The following external publications and discussions explicitly link to or cite t
   - `"chromestatus.com" OR "multi-phase" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"IndexedDB: SQLite backend" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"IndexedDB: SQLite backend" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"IndexedDB" "SQLite backend" Chromium OR Chrome` — *Find official announcements and ecosystem coverage on Chrome migrating the IndexedDB storage engine from LevelDB to SQLite.* (8 returned)
-  - `"IndexedDB" "SQLite" LevelDB performance OR reliability site:developer.chrome.com OR site:web.dev` — *Discover Chrome developer articles and technical writeups explaining the motivation, performance, and reliability impacts of SQLite-backed IndexedDB.* (6 returned)
-  - `"IndexedDB" "SQLite" site:news.ycombinator.com OR site:reddit.com/r/webdev` — *Track web developer community sentiment, discussions, and feedback regarding Chromium replacing LevelDB with SQLite for IndexedDB.* (8 returned)
-  - `"IndexedDB" "SQLite" site:chromium.googlesource.com OR site:issues.chromium.org` — *Find Chromium issue tracker entries, design documents, and technical implementation details for the SQLite IndexedDB backend.* (8 returned)
+  - `"IndexedDB" "SQLite backend" OR "LevelDB" Chromium` — *Find technical blog posts and architectural deep-dives explaining Chromium's transition from LevelDB to SQLite for IndexedDB.* (8 returned)
+  - `"IndexedDB" "SQLite" site:chromestatus.com OR site:developer.chrome.com` — *Discover official Chromium updates, release milestones, and platform status tracking for the multi-phase SQLite rollout.* (8 returned)
+  - `"IndexedDB" ("SQLite" OR "LevelDB") (corruption OR reliability OR migration)` — *Uncover developer discussions, bug reports, and feedback regarding database corruption and reliability improvements with SQLite.* (8 returned)
+  - `"IndexedDB" "SQLite" "differences" OR "behavioral" Chromium backend` — *Locate documentation and developer notes covering potential behavioral edge cases or differences in the SQLite-backed IndexedDB engine.* (8 returned)
 - **Google Search Grounding (gemini-3.8-flash):** 9 result(s) found — **8 verified relevant**
-- **Twitter / X API v2:** *found 0 tweet(s)*
+- **Twitter / X API v2:** *HTTP 402*
 - **Tweets found by web search:** 8 result(s) found — **0 verified relevant**
 - **Dev.to Community Blogs:** 0 result(s) found — **0 verified relevant**
-- **Hacker News Algolia:** 6 result(s) found — **1 verified relevant**
+- **Hacker News Algolia:** 8 result(s) found — **1 verified relevant**
 - **Standards Positions:** 0 result(s) found — **0 verified relevant**
 - **Engine Bug Trackers:** 0 result(s) found — **0 verified relevant**
 - **Baseline (baseline.dev):** *widely*
 - **NPM Registry:** 6 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "indexeddb", shared with 16 other ChromeStatus feature(s)*
 - **Web Platform Tests (wpt.fyi):** *group "indexeddb": Chrome 99.5% passing (stable)*
+- **Sources cited by the AI synthesis:** 5 result(s) found — **3 verified relevant**
 
 ### Content Inspected
 
 - **Specification:** ✔ Formally verified
 - **Explainers:** 0 document(s) analyzed
 - **Standards Discussion Comments:** 0 engineer comment(s) read
-- **Web Page Excerpts Ingested:** 7 page(s)
+- **Web Page Excerpts Ingested:** 9 page(s)
 
 ## Useful Links
 

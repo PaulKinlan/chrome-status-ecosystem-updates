@@ -1,6 +1,6 @@
 # Disconnect WebSockets on BFCache entry
 
-> **Report Week:** 2026-W49 | **Milestone:** Chrome 157 | **Category:** Stepped rollout
+> **Report Week:** 2026-W50 | **Milestone:** Chrome 157 | **Category:** Stepped rollout
 
 ## Overview
 
@@ -12,13 +12,13 @@ Currently, any active WebSocket connection forces the browser to discard the pag
 
 ## Ecosystem Status
 
-- **Momentum:** Moderate (+90 points since 2026-11-02; footprint 290 points)
+- **Momentum:** High (+130 points since 2026-11-02; footprint 330 points)
 - **Standards Alignment:** Multi-Engine Consensus
 - **Sentiment:** Cautiously Optimistic
-- **Executive Take:** Disconnecting active WebSockets upon Back/Forward Cache (BFCache) entry represents a major optimization shift that permits real-time web applications to participate in instant back and forward navigation. Chromium's rollout aligns its implementation with WebKit's existing behavior and ongoing standardization efforts within a WHATWG HTML specification pull request. Engine consensus across browser vendors is strong, as this design mirrors established BFCache teardown patterns previously defined for WebTransport.
+- **Executive Take:** The web ecosystem is unifying around unblocking Back/Forward Cache (BFCache) eligibility for pages with active WebSockets by automatically closing open socket connections upon cache entry. Historically, active WebSockets forced browsers to discard cached pages, but standardizing automatic disconnection aligns WebSockets with WebTransport and enables instant back-and-forward navigation. With Chrome and Edge executing a phased rollout and deprecating legacy enterprise override policies by version 157, cross-browser consensus has reached full alignment.
 
 ### Recommendations
-- Actionable Advice: Web development teams should verify that their WebSocket abstraction layers listen for standard \`onclose\` and \`onerror\` events or inspect \`event.persisted\` during \`pageshow\` to seamlessly trigger reconnection routines. Enterprise developers using legacy internal tools should update frontends to handle disconnections before enterprise opt-out policies are fully deprecated.
+- Actionable Advice: Web development teams should verify that client application architectures handle standard \`error\` and \`close\` events or check \`pageshow\` (\`event.persisted\`) to trigger automatic WebSocket reconnection upon page restore. Teams maintaining legacy internal applications without reconnection logic should update their WebSocket transport layers before administrative policy overrides are fully retired in Chrome 157.
 - Standards Activity (Mozilla): Latest discussion from @jesup: "I'm in favor; this is in line with what we've defined for WebTransport (@jan-ivar fyi)..."
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
 
@@ -29,46 +29,42 @@ Currently, any active WebSocket connection forces the browser to discard the pag
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [appspot.com](https://cr-status.appspot.com/feature/5068439115923456) *(cr-status.appspot.com)*
-  > The web platform feature \*\*"Disconnect WebSockets on BFCache entry"\*\* changes how browsers handle pages utilizing active WebSocket connections during back/forward navigations When the user navigates back to the page and it is restored from BFCache, t...
-- [New in Chrome 149  \|  Blog  \|  Chrome for Developers](https://developer.chrome.com/blog/new-in-chrome-149) *(developer.chrome.com)*
-  > When users navigated away, the page was discarded instead of cached in memory, meaning hitting "Back" or "Forward" forced a full page reload \*\*The New Behavior:\*\* Browsers now allow pages with active WebSockets to enter BFCache
-- [reddit.com](https://www.reddit.com/r/PACSAdmin/comments/1xmqm0n/philips_vuepacs_client_crashes_often_since) *(reddit.com)*
-  > To accomplish this safely while freezing the page, the browser \*\*proactively disconnects active WebSockets\*\* the moment the page enters the cache Ecosystem chatter—particularly among enterprise administrators managing specialized software (such as me...
-- [chromium.org](https://issues.chromium.org/issues/531545512) *(issues.chromium.org)*
-  > When the user navigates back to the page and it is restored from BFCache, the application is expected to handle re-establishing the connection (reconnection logic) \*\*Enterprise Opt-Out / Grace Period:\*\* To mitigate potential breakages in legacy enter...
-- [chrome.com](https://developer.chrome.com/blog/chrome-149-beta?hl=en) *(developer.chrome.com)*
-  > Documented initially around Chrome 149, browser release updates emphasize that this modification significantly improves instant page-navigation performance across web apps that rely heavily on real-time data or notifications
+- [Microsoft Edge Browser Policy Documentation BackForwardCacheForWebSocketsAllowed \| Microsoft Learn](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/backforwardcacheforwebsocketsallowed) *(learn.microsoft.com)*
+  > For legacy enterprise environments, Chrome and Edge introduced the \`BackForwardCacheForWebSocketsAllowed\` policy to preserve the old blocking behavior temporarily, with deprecation scheduled for version 157 \*\*Microsoft Edge & Chrome Enterprise Policy...
+- [microsoft.com](https://learn.microsoft.com/ga-ie/deployedge/microsoft-edge-policies/backforwardcacheforwebsocketsallowed) *(learn.microsoft.com)*
+  > \*\*Microsoft Edge & Chrome Enterprise Policy:\*\* \`BackForwardCacheForWebSocketsAllowed\`
+- [WebSockets and bfcache: Chrome 150 Still Said 'websocket' — jangwook.net Archive](https://jangwook.net/en/blog/en/websocket-bfcache-eligibility-remeasure) *(jangwook.net)*
+  > \*\*Developer Blog Post:\*\* \*"WebSockets and bfcache: Chrome 150 Still Said 'websocket'"\* (jangwook.net) \*\*Summary:\*\* An investigation into browser release rollouts and DevTools telemetry APIs (\`notRestoredReasons\`)
+- [google.com](https://issuetracker.google.com/issues/472063700/resources) *(issuetracker.google.com)*
+  > Previously, this inadvertently blocked millions of site pages from taking advantage of instant back/forward navigation unless developers wrote complex \`pagehide\` connection teardowns
 - [Web-Facing Change PSA: Disconnect WebSockets on BFCache entry](https://groups.google.com/a/chromium.org/g/blink-dev/c/52nlr8z3Png) *(groups.google.com · 2026-04-17T00:00:00)*
   > Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Web-Facing Change PSA: Disconnect...
 - [Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry](http://www.mail-archive.com/blink-dev@chromium.org/msg16331.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Skip to site navigation (Press enter) Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry 'Gilberto Cocchi' via blink-dev Fri, 17 Apr 2026 08:01:0...
 - [Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry](http://www.mail-archive.com/blink-dev@chromium.org/msg16330.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Skip to site navigation (Press enter) Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Adam Rice Fri, 17 Apr 2026 05:56:53 -0700 Robust users o...
-- [Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry](http://www.mail-archive.com/blink-dev@chromium.org/msg16329.html) *(mail-archive.com)*
-  > Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Skip to site navigation (Press enter) Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Yoav Weiss (@Shopify) Fri, 17 Apr 2026 04:08:34 -0700 Wh...
 - [\[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry](http://www.mail-archive.com/blink-dev@chromium.org/msg16328.html) *(mail-archive.com)*
   > \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Skip to site navigation (Press enter) \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Chromestatus Fri, 17 Apr 2026 03:17:18 -0700 Contact emails \[ema...
+- [New in Chrome 149  \|  Blog  \|  Chrome for Developers](https://developer.chrome.com/blog/new-in-chrome-149) *(developer.chrome.com · 2026-06-02T00:00:00)*
+  > Disconnect &lt;strong&gt;WebSockets on bfcache entry lets pages with active WebSocket connections enter the Back/Forward Cache&lt;/strong&gt;.
 - [Chrome 149  \|  Release notes  \|  Chrome for Developers](https://developer.chrome.com/release-notes/149) *(developer.chrome.com · 2026-06-02T00:00:00)*
-  > &lt;strong&gt;By closing connections on bfcache entry instead of marking the document as ineligible, the browser allows pages with active WebSockets to be stored and restored&lt;/strong&gt;. Tracking bug #467838624 \| ChromeStatus.com entry \| Spec · Extends the G...
+  > Active &lt;strong&gt;WebSocket&lt;/strong&gt; connections no longer prevent a page from entering the Back/Forward Cache (&lt;strong&gt;bfcache&lt;/strong&gt;).
+- [Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry](http://www.mail-archive.com/blink-dev@chromium.org/msg16329.html) *(mail-archive.com)*
+  > &lt;strong&gt;By closing connections on BFCache entry&lt;/strong&gt; &gt; instead of marking the document as ineligible, the browser allows pages &gt; with active websockets to be stored and restored.
+- [Handling Bfcache With Active WebSocket Connections In React: A Complete Tutorial \| Neuraldemy](https://neuraldemy.com/handling-bfcache-with-active-websocket-connections-in-react) *(neuraldemy.com · 2026-10-12T09:31:48)*
+  > How this hook works: connect() and disconnect(): &lt;strong&gt;These helpers open and close the WebSocket cleanly without leaving dangling references&lt;/strong&gt;.
 - [Chrome 149 beta  \|  Blog  \|  Chrome for Developers](https://developer.chrome.com/blog/chrome-149-beta) *(developer.chrome.com · 2026-05-06T00:00:00)*
-  > Active WebSocket connections no ... (bfcache). &lt;strong&gt;By closing connections on bfcache entry instead of marking the document as ineligible, the browser allows pages with active websockets to be stored and restored&lt;/strong&gt;....
+  > By closing connections on &lt;strong&gt;bfcache entry&lt;/strong&gt; instead of marking the document as ineligible, the browser allows pages with active &lt;strong&gt;websockets&lt;/strong&gt; to…
 - [Back/forward cache  \|  Articles  \|  web.dev](https://web.dev/articles/bfcache) *(web.dev · 2026-10-16T00:00:00)*
-  > As a result, some browsers won&#x27;t attempt to put a page in bfcache in the following scenarios: Pages with an open IndexedDB connection. Pages with in-progress fetch() or XMLHttpRequest. Pages with an open WebSocket or WebRTC connection. Chrome (a...
+  > If your page is using any of these APIs, we strongly recommend &lt;strong&gt;closing connections and removing or disconnecting observers during the&lt;/strong&gt;…
+- [bfcache Optimization: 2026 Guide \| Web Perf Clinic](https://webperfclinic.com/article/bfcache-optimization-guide-instant-back-navigation) *(webperfclinic.com · 2026-06-02T00:52:10)*
+  > Close open connections: &lt;strong&gt;Tear down WebSockets, WebTransport, and WebRTC connections in pagehide and reconnect in pageshow&lt;/strong&gt;
 - [bfcache: The Instant Back Button Your Site Is Probably Blocking - DEV Community](https://dev.to/grimicorn/bfcache-the-instant-back-button-your-site-is-probably-blocking-67a) *(dev.to · 2026-11-03T11:11:09)*
-  > If you just want fresh content, no-cache or max-age=0 makes the browser revalidate normal loads without costing you bfcache. Open connections. Some browsers won&#x27;t cache a page holding an open IndexedDB connection, an in-flight fetch(), or a WebR...
+  > &lt;strong&gt;Chrome (as of 149) and Safari no longer block on open WebSockets&lt;/strong&gt;, but other browsers still do.
 - [Explore New Chrome Enterprise Browser, Core, Premium Features](https://chromeenterprise.google/intl/en_us/resources/release-notes/?ver=152&featId=5148353408139264) *(chromeenterprise.google · 2026-11-04T13:09:25)*
-  > Chrome is changing its behavior to allow pages with active WebSocket connections to enter the Back/Forward Cache. To achieve this, &lt;strong&gt;active WebSockets are now disconnected when a page is cached&lt;/strong&gt;. Previously, active WebSocket connections...
-- [WebSockets and bfcache: Chrome 150 Still Said 'websocket' — jangwook.net Archive](https://jangwook.net/en/blog/en/websocket-bfcache-eligibility-remeasure) *(jangwook.net · 2026-07-24T00:00:00)*
-  > &lt;strong&gt;Always branch on event.&lt;/strong&gt;persisted === true in pageshow. When the browser closes the WebSocket to freeze the page, the restored view comes back with a dead connection. In that branch, reconnect and re-fetch the values that went stale w...
-- [Microsoft Edge Browser Policy Documentation BackForwardCacheForWebSocketsAllowed \| Microsoft Learn](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/backforwardcacheforwebsocketsallowed) *(learn.microsoft.com · 2026-10-22T17:02:38)*
-  > Active WebSocket connections previously ... cache, but &lt;strong&gt;Microsoft Edge has changed this behavior to disconnect the WebSockets instead, allowing the page to be cached and restoring it in a disconnected state&lt;/strong&gt;....
-- [\[bfcache\] Pages with closed WebSocket should be bfcache-able \[chromium/src : main\]](https://groups.google.com/a/chromium.org/g/blink-reviews/c/2ZXSXvCFwFA) *(groups.google.com)*
-  > to Yuzu Saijo, blink-...@chromium.org, ... required from: Fergal Daly, Yuzu Saijo, Yutaka Hirano. ... Patch Set #3, Line 12: &lt;strong&gt;Pages that close WebSocket connections should be eligible for bfcache&lt;/strong&gt;....
-- [Explore New Chrome Enterprise Browser, Core, Premium Features](https://chromeenterprise.google/intl/fil_PH/resources/release-notes) *(chromeenterprise.google · 2026-10-07T00:00:00)*
-  > To achieve this, &lt;strong&gt;active WebSockets are now disconnected when a page is cached&lt;/strong&gt;. Previously, active WebSocket connections prevented pages from entering BFCache. To revert to the previous behavior (preventing pages with active WebSocket...
-- [Handling Bfcache With Active WebSocket Connections In React: A Complete Tutorial \| Neuraldemy](https://neuraldemy.com/handling-bfcache-with-active-websocket-connections-in-react) *(neuraldemy.com)*
-  > Handling Bfcache With Active WebSocket Connections In React: A Complete Tutorial \| Neuraldemy Join our WhatsApp Channel Cart / &#36; 0.00 No products in the cart. Visit Support Portal No Result View All Result Monday, November 30, 2026 Home Tutorials...
+  > To achieve this, &lt;strong&gt;active WebSockets are now disconnected when a page is cached&lt;/strong&gt;.
+- [Back/Forward Cache (bfcache) \| WebPerf Snippets](https://webperf-snippets.nucliweb.net/Loading/Back-Forward-Cache) *(webperf-snippets.nucliweb.net · 2026-05-21T00:00:00)*
+  > …(event) =&gt; { &lt;strong&gt;if (event.persisted) { // Reconnect after bfcache restore&lt;/strong&gt; ws = new WebSocket(&quot;wss://web.dev&quot;); } });
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -78,37 +74,41 @@ The following external publications and discussions explicitly link to or cite t
   > Disconnect WebSockets on BFCache entry · Issue #40 · getsentry/browser-updates-radar · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refresh y...
 - [Web-Facing Change PSA: Disconnect WebSockets on BFCache entry](https://groups.google.com/a/chromium.org/g/blink-dev/c/52nlr8z3Png) *(groups.google.com · 2026-04-17T00:00:00)* *(Cites: `https://chromestatus.com/feature/5068439115923456`)*
   > Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Web-Facing Change PSA: ...
-- [Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry](http://www.mail-archive.com/blink-dev@chromium.org/msg16331.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5068439115923456`)*
-  > Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Skip to site navigation (Press enter) Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry 'Gilberto Cocchi' via blink-dev Fri, 17 Apr 20...
-- [Chrome 149 active WebSockets no longer stop pages entering bfcache by chrisdavidmills · Pull Request #30179 · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/pull/30179) *(github.com)* *(Cites: `https://chromestatus.com/feature/5068439115923456`)*
-  > Chrome 149 active WebSockets no longer stop pages entering bfcache by chrisdavidmills · Pull Request #30179 · mdn/browser-compat-data · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed i...
 - [Disconnect WebSockets on BFCache entry · Issue #1262 · GoogleChrome/modern-web-guidance-src · GitHub](https://github.com/GoogleChrome/modern-web-guidance-src/issues/1262) *(github.com · 2026-08-12T17:37:25)* *(Cites: `https://chromestatus.com/feature/5068439115923456`)*
   > Disconnect WebSockets on BFCache entry · Issue #1262 · GoogleChrome/modern-web-guidance-src · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to re...
+- [Chrome 149 active WebSockets no longer stop pages entering bfcache by chrisdavidmills · Pull Request #30179 · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/pull/30179) *(github.com)* *(Cites: `https://chromestatus.com/feature/5068439115923456`)*
+  > Chrome 149 active WebSockets no longer stop pages entering bfcache by chrisdavidmills · Pull Request #30179 · mdn/browser-compat-data · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed i...
+- [Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry](http://www.mail-archive.com/blink-dev@chromium.org/msg16331.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5068439115923456`)*
+  > Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Skip to site navigation (Press enter) Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry 'Gilberto Cocchi' via blink-dev Fri, 17 Apr 20...
 - [Document Chrome bfcache support for websockets and unload by tunetheweb · Pull Request #30473 · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/pull/30473) *(github.com)* *(Cites: `https://chromestatus.com/feature/5068439115923456`)*
-  > websocket - https://&lt;strong&gt;chromestatus.com/feature/5068439115923456&lt;/strong&gt;. unload: https://chromestatus.com/feature/5579556305502208 · https://developer.chrome.com/docs/web-platform/deprecating-unload · https://developer.chrome.com/doc...
+  > Document Chrome bfcache support for websockets and unload by tunetheweb · Pull Request #30473 · mdn/browser-compat-data · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another...
 - [Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry](http://www.mail-archive.com/blink-dev@chromium.org/msg16330.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5068439115923456`)*
   > Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Skip to site navigation (Press enter) Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Adam Rice Fri, 17 Apr 2026 05:56:53 -0700 Robu...
-- [Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry](http://www.mail-archive.com/blink-dev@chromium.org/msg16329.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5068439115923456`)*
-  > Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Skip to site navigation (Press enter) Re: \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Yoav Weiss (@Shopify) Fri, 17 Apr 2026 04:08:3...
-- [\[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry](http://www.mail-archive.com/blink-dev@chromium.org/msg16328.html) *(mail-archive.com)* *(Cites: `https://github.com/whatwg/html/pull/12349`)*
+- [\[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry](http://www.mail-archive.com/blink-dev@chromium.org/msg16328.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5068439115923456`)*
   > \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Skip to site navigation (Press enter) \[blink-dev\] Web-Facing Change PSA: Disconnect WebSockets on BFCache entry Chromestatus Fri, 17 Apr 2026 03:17:18 -0700 Contact e...
 - [Weekly github digest (HTML specs) from W3C Webmaster via GitHub API on 2026-04-13 (public-html@w3.org from April 2026)](https://lists.w3.org/Archives/Public/public-html/2026Apr/0001.html) *(lists.w3.org)* *(Cites: `https://github.com/whatwg/html/pull/12349`)*
-  > whatwg/html/issues/617 ... (by marcoscaceres) https://github.com/whatwg/html/pull/12353 - 12352 (by Nikfuad) https://github.com/whatwg/html/pull/12352 - 12349 (by llannasatoll) https://&lt;strong&gt;github.com/whatwg/html/pull/12349&lt;/strong&gt; - 12...
+  > 12349 (by llannasatoll) &lt;strong&gt;https://github.com/whatwg/html/pull/12349&lt;/strong&gt; 12348 (by bakkot) · whatwg/html/issues/617 ... (by marcoscaceres) https://github.com/whatwg/html/pull/12353 - 12352 (by…
 
 ## 📚 Platform Documentation & Specifications
 
+- [github.com](https://github.com/whatwg/html/issues/12085) *(github.com)*
+- [mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/Monitoring_bfcache_blocking_reasons) *(developer.mozilla.org)*
+- [Notifications: WebSocket connection blocks pages from back/forward cache (bfcache) eligibility · Issue #45149 · Automattic/jetpack](https://github.com/Automattic/jetpack/issues/45149) *(github.com)*
 - [Disconnect WebSockets on BFCache entry · Issue #40 · getsentry/browser-updates-radar · GitHub](https://github.com/getsentry/browser-updates-radar/issues/40) *(github.com)*
-- [Chrome 149 active WebSockets no longer stop pages entering bfcache by chrisdavidmills · Pull Request #30179 · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/pull/30179) *(github.com)*
 - [Disconnect WebSockets on BFCache entry · Issue #1262 · GoogleChrome/modern-web-guidance-src · GitHub](https://github.com/GoogleChrome/modern-web-guidance-src/issues/1262) *(github.com)*
+- [Chrome 149 active WebSockets no longer stop pages entering bfcache by chrisdavidmills · Pull Request #30179 · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/pull/30179) *(github.com)*
 - [Document Chrome bfcache support for websockets and unload by tunetheweb · Pull Request #30473 · mdn/browser-compat-data · GitHub](https://github.com/mdn/browser-compat-data/pull/30473) *(github.com)*
 - [Weekly github digest (HTML specs) from W3C Webmaster via GitHub API on 2026-04-13 (public-html@w3.org from April 2026)](https://lists.w3.org/Archives/Public/public-html/2026Apr/0001.html) *(lists.w3.org)*
-- [Proposal: Unblock bfcache for active WebSockets by disconnecting on entry · Issue #12085 · whatwg/html · GitHub](https://github.com/whatwg/html/issues/12085) *(github.com)*
+- [WebSocket does not reconnect on Chrome 149 after switching apps on mobile · Issue #6804 · phoenixframework/phoenix](https://github.com/phoenixframework/phoenix/issues/6804) *(github.com)*
+- [Determine interaction with back forward cache · Issue #326 · w3c/webtransport · GitHub](https://github.com/w3c/webtransport/issues/326) *(github.com)*
+- [WebSocket BFCache integration (Disconnect on entry) · Issue #648 · WebKit/standards-positions · GitHub](https://github.com/WebKit/standards-positions/issues/648) *(github.com)*
+- [GitHub - rakina/bfcache-explainer · GitHub](https://github.com/rakina/bfcache-explainer) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 52 result(s) found across 11 planned queries — **20 verified relevant**
+- **Brave Search:** 55 result(s) found across 11 planned queries — **26 verified relevant**
   - `"chromestatus.com/feature/5068439115923456" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (8 returned)
   - `"github.com/whatwg/html/pull/12349" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Specification* (3 returned)
   - `"Disconnect WebSockets on BFCache entry" API` — *Core feature API query* (8 returned)
@@ -116,19 +116,19 @@ The following external publications and discussions explicitly link to or cite t
   - `"chromeenterprise.google" OR "developer.chrome" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Disconnect WebSockets on BFCache entry" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"Disconnect WebSockets on BFCache entry" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"bfcache" "websocket" "reconnect" OR "pageshow" guide OR tutorial` — *Find developer tutorials and guides on handling BFCache restoration and WebSocket reconnection strategies.* (8 returned)
-  - `"BackForwardCacheForWebSocketsAllowed" OR ("bfcache" "WebSocket" "close")` — *Search for code patterns, enterprise policy configurations, and spec-compliant handling of WebSockets during BFCache entry.* (8 returned)
-  - `"Disconnect WebSockets on BFCache" OR "BackForwardCacheForWebSocketsAllowed"` — *Track official Chrome announcements, enterprise policy deprecation timelines, and web ecosystem adoption.* (8 returned)
-  - `site:stackoverflow.com OR site:reddit.com "bfcache" "websocket" disconnect OR closed` — *Discover community discussions, developer sentiment, and troubleshooting around WebSockets breaking or closing in BFCache.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 5 result(s) found — **5 verified relevant**
-- **Twitter / X API v2:** *found 0 tweet(s)*
-- **Tweets found by web search:** 4 result(s) found — **0 verified relevant**
-- **Dev.to Community Blogs:** 4 result(s) found — **1 verified relevant**
+  - `"WebSocket" AND ("bfcache" OR "back/forward cache") reconnect OR "pageshow"` — *Search for tutorials and developer guides explaining how to handle WebSocket reconnections when pages are restored from BFCache.* (8 returned)
+  - `"pageshow" "persisted" AND ("WebSocket" OR "ws") "close" OR "reconnect"` — *Find JavaScript implementation patterns for detecting BFCache restoration and managing WebSocket state.* (8 returned)
+  - `"BackForwardCacheForWebSocketsAllowed" OR "Disconnect WebSockets on BFCache entry"` — *Search for Chrome enterprise policy updates, Intent to Ship announcements, and feature adoption timelines.* (8 returned)
+  - `("bfcache" OR "back/forward cache") "WebSocket" site:github.com OR site:chromium.org OR site:news.ycombinator.com` — *Discover web developer and browser engine discussions regarding disconnecting active WebSockets when entering BFCache.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 8 result(s) found — **7 verified relevant**
+- **Twitter / X API v2:** *HTTP 402*
+- **Tweets found by web search:** 5 result(s) found — **0 verified relevant**
+- **Dev.to Community Blogs:** 2 result(s) found — **1 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 2 result(s) found — **2 verified relevant**
 - **Engine Bug Trackers:** 0 result(s) found — **0 verified relevant**
 - **Baseline (baseline.dev):** *untracked*
-- **NPM Registry:** 6 result(s) found — **0 verified relevant**
+- **NPM Registry:** 7 result(s) found — **0 verified relevant**
 - **web-features mapping:** *not in a web-features group*
 - **Web Platform Tests (wpt.fyi):** *not in a web-features group*
 - **Sources cited by the AI synthesis:** 5 result(s) found — **5 verified relevant**
@@ -138,7 +138,7 @@ The following external publications and discussions explicitly link to or cite t
 - **Specification:** ✔ Formally verified
 - **Explainers:** 0 document(s) analyzed
 - **Standards Discussion Comments:** 4 engineer comment(s) read
-- **Web Page Excerpts Ingested:** 10 page(s)
+- **Web Page Excerpts Ingested:** 8 page(s)
 
 ## Useful Links
 
