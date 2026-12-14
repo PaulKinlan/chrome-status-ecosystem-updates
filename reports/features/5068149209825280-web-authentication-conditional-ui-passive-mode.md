@@ -1,6 +1,6 @@
 # Web Authentication Conditional UI Passive Mode
 
-> **Report Week:** 2026-W50 | **Milestone:** Chrome 159 (first listed in Chrome 157) | **Category:** Origin trial
+> **Report Week:** 2026-W51 | **Milestone:** Chrome 159 (first listed in Chrome 157) | **Category:** Origin trial
 
 ## Overview
 
@@ -12,13 +12,13 @@ This is an enhancement to the WebAuthn API that is useful in the following situa
 
 ## Ecosystem Status
 
-- **Momentum:** Emerging (+40 points since 2026-11-16; footprint 295 points)
+- **Momentum:** Quiet (-30 points since 2026-11-16; footprint 225 points)
 - **Standards Alignment:** Chromium-Led
 - **Sentiment:** Cautiously Optimistic
-- **Executive Take:** Web Authentication Conditional UI Passive Mode (also known as Ambient mode) extends passkey conditional mediation to arbitrary web pages without requiring an HTML sign-in form or autofill input field. Currently progressing through a Chromium origin trial (Chrome 159 to 170) alongside active W3C WebAuthn specification proposals, the API aims to solve the passkey discovery problem by showing non-modal ambient sign-in suggestions. While Chromium actively leads the effort, cross-browser consensus remains pending formal evaluations from Safari and Firefox engineers.
+- **Executive Take:** Web Authentication Conditional UI Passive Mode (previously referred to as Ambient UI) extends WebAuthn conditional mediation to surface non-modal passkey sign-in prompts on arbitrary content pages without requiring an explicit HTML login form. The feature is currently part of the WebAuthn Level 4 development track in the W3C and is running as a Chromium origin trial approved from Chrome 159 through 170. Broader browser consensus remains pending, with Gecko and WebKit tracking open standards-position requests without concrete implementation commitments.
 
 ### Recommendations
-- Actionable Advice: Web development and identity teams should experiment with Passive Mode during the Chrome origin trial to prototype ambient re-authentication flows, while continuing to rely on form-based Conditional UI and explicit modal WebAuthn requests as baseline fallbacks for broad cross-browser support.
+- Actionable Advice: Development teams should test passive mediation via Chromium's origin trial or feature flags to explore frictionless re-authentication on non-login pages, but design it strictly as a progressive enhancement. Production architectures must continue relying on standard login forms and conditional autofill as the baseline experience until multi-engine support materializes.
 - In active Origin Trial in Chrome 159. Validate API ergonomics in staging/pilot environments before general availability.
 - Standards Activity (Mozilla): Latest discussion from @zcorpan: "@jschanck can you propose a position? Chromium has an origin trial planned for M159 to M170...."
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
@@ -32,31 +32,23 @@ This is an enhancement to the WebAuthn API that is useful in the following situa
 
 *group-level data: web-features [`webauthn`](https://webstatus.dev/features/webauthn), shared with 19 other ChromeStatus features*
 
-- Share of tests passing in the web-features group `webauthn` on [wpt.fyi](https://wpt.fyi/results?q=feature:webauthn) (via webstatus.dev) — stable: Chrome 100% · Edge 100% · Firefox 62% · Safari 26%; experimental: Chrome 100% · Edge 100% · Firefox 68% · Safari 30%
+- Share of tests passing in the web-features group `webauthn` on [wpt.fyi](https://wpt.fyi/results?q=feature:webauthn) (via webstatus.dev) — stable: Chrome 98% · Edge 96% · Firefox 68% · Safari 26%; experimental: Chrome 100% · Edge 98% · Firefox 68% · Safari 32%
 - **Mozilla:** positive ([standards position](https://github.com/mozilla/standards-positions/issues/163))
 
 ## 📰 Ecosystem Blogs & Articles
 
+- [WebAuthn Passive Mode: Passkey Sign-in without Forms](https://www.corbado.com/blog/webauthn-passive-mode) *(corbado.com)*
+  > WebAuthn Passive Mode: Passkey Sign-in without Forms Free New: the 58-page Authentication Analytics Whitepaper on the 10 login KPIs that matter Download Back to Overview Copy Page Copy Page Copied WebAuthn Passive Mode: Passkey Sign-in without Forms ...
 - [Intent to Experiment: Web Authentication Conditional UI Passive Mode](https://groups.google.com/a/chromium.org/g/blink-dev/c/r966iWtg1UM/m/PryvAu7jAQAJ) *(groups.google.com)*
   > Intent to Experiment: Web Authentication Conditional UI Passive Mode Groups Groups Search Conversations All groups and messages Send feedback to Google Help Training Sign in Groups Groups &#xE5C4; &#xE899; &#xE408; &#xE409; Intent to Experiment: Web ...
-- [Passkey Autofill and Conditional UI Implementation Guide](https://nhimg.org/passkey-conditional-ui-autofill-guide) *(nhimg.org)*
-  > \*\*No Form Required:\*\* Traditional Conditional Mediation requires an HTML \`&lt;input autocomplete="username webauthn"&gt;\` field inside a sign-in form \*\*Solving the "Discovery Problem":\*\* The developer community has widely acknowledged that passkey adoption...
-- [appspot.com](https://img480-dot-cr-status.appspot.com/feature/5068149209825280) *(img480-dot-cr-status.appspot.com)*
-  > \*\*Non-Modal UI:\*\* When a user visits a site where they possess valid credentials (passkeys or saved passwords), the browser renders an unobtrusive, non-modal ambient UI (such as an omnibox chip or floating prompt) \*\*Overview:\*\* Chromium engineers for...
-- [Web Authentication Conditional UI Passive Mode — Chrome 157 — chrome platform showcase](https://chrome-platform-showcase.com/v157/web-authentication-conditional-ui-passive-mode) *(chrome-platform-showcase.com)*
-  > Web Authentication Conditional UI Passive Mode — Chrome 157 — chrome platform showcase 'passive' is accepted even with the flag off). - runtime\_enabled\_features.json5: WebAuthenticationAmbient, status "experimental", origin\_trial\_feature\_name "WebAut...
-- [chrome.com](https://developer.chrome.com/docs/modern-web-guidance/guides/security/passkey-authentication) *(developer.chrome.com)*
-  > \*\*Source:\*\* \*Chrome for Developers\* & GitHub Pages Demos \*\*Overview:\*\* Practical integration examples show developers how to feature-detect \`uiMode\` capability alongside modern WebAuthn capabilities like the Signal API
-- [chrome.com](https://developer.chrome.com/docs/modern-web-guidance/guides/security/passkey-management) *(developer.chrome.com)*
-  > \*\*Overview:\*\* Practical integration examples show developers how to feature-detect \`uiMode\` capability alongside modern WebAuthn capabilities like the Signal API
-- [\[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode](http://www.mail-archive.com/blink-dev@chromium.org/msg18003.html) *(mail-archive.com)*
-  > \[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode Skip to site navigation (Press enter) \[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode Chromestatus Wed, 11 Nov 2026 08:51:53 -0800 Conta...
 - [\[blink-dev\] Intent to Prototype: Web Authentication Ambient UI](http://www.mail-archive.com/blink-dev@chromium.org/msg16932.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Prototype: Web Authentication Ambient UI Skip to site navigation (Press enter) \[blink-dev\] Intent to Prototype: Web Authentication Ambient UI Chromestatus Tue, 07 Jul 2026 14:11:22 -0700 Contact emails \[email&#160;protected\] Exp...
+- [\[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode](http://www.mail-archive.com/blink-dev@chromium.org/msg18003.html) *(mail-archive.com)*
+  > \[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode Skip to site navigation (Press enter) \[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode Chromestatus Wed, 11 Nov 2026 08:51:53 -0800 Conta...
 - [Re: \[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode](http://www.mail-archive.com/blink-dev@chromium.org/msg18007.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode Mike Taylor Wed, 11 Nov 2026 12:45:04 -080...
-- [Chrome 159 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/159) *(chromestatus.com)*
-  > &lt;strong&gt;Credentials can be simultaneously made available in Passive Mode UI and autofill UI with a single JavaScript call&lt;/strong&gt;, if used on a page with a sign-in form.
+- [Chrome 159 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/159) *(chromestatus.com · 2026-12-08T14:17:39)*
+  > &lt;strong&gt;Credentials can be simultaneously made available in Passive Mode UI and autofill UI with a single JavaScript call&lt;/strong&gt;, if used on a page with…
 - [blink-dev - Google Groups](https://groups.google.com/a/chromium.org/g/blink-dev) *(groups.google.com)*
   > Intent to Experiment: &lt;strong&gt;Web Authentication Conditional&lt;/strong&gt; UI Passive Mode LGTM to experiment from 159 to 170 inclusive.
 
@@ -64,37 +56,36 @@ This is an enhancement to the WebAuthn API that is useful in the following situa
 
 The following external publications and discussions explicitly link to or cite this feature's specification, explainer, or ChromeStatus entry:
 
-- [\[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode](http://www.mail-archive.com/blink-dev@chromium.org/msg18003.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5068149209825280`)*
-  > \[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode Skip to site navigation (Press enter) \[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode Chromestatus Wed, 11 Nov 2026 08:51:53 -...
 - [\[blink-dev\] Intent to Prototype: Web Authentication Ambient UI](http://www.mail-archive.com/blink-dev@chromium.org/msg16932.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5068149209825280`)*
   > \[blink-dev\] Intent to Prototype: Web Authentication Ambient UI Skip to site navigation (Press enter) \[blink-dev\] Intent to Prototype: Web Authentication Ambient UI Chromestatus Tue, 07 Jul 2026 14:11:22 -0700 Contact emails \[email&#160;prot...
+- [\[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode](http://www.mail-archive.com/blink-dev@chromium.org/msg18003.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5068149209825280`)*
+  > \[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode Skip to site navigation (Press enter) \[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode Chromestatus Wed, 11 Nov 2026 08:51:53 -...
 - [Re: \[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode](http://www.mail-archive.com/blink-dev@chromium.org/msg18007.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5068149209825280`)*
   > Re: \[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Experiment: Web Authentication Conditional UI Passive Mode Mike Taylor Wed, 11 Nov 2026 12:...
+- [Web Authentication: Conditional UI without Autofill · Issue #1475 · mozilla/standards-positions · GitHub](https://github.com/mozilla/standards-positions/issues/1475) *(github.com · 2026-10-27T21:29:04)* *(Cites: `https://chromestatus.com/feature/5068149209825280`)*
+  > Web Authentication: Conditional UI without Autofill · Issue #1475 · mozilla/standards-positions · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload t...
 - [Re: \[webauthn\] Allow Conditional Mediation without autofill (#2144) from Ken Buchanan via GitHub on 2026-10-05 (public-webauthn@w3.org from October 2026)](https://lists.w3.org/Archives/Public/public-webauthn/2026Oct/0011.html) *(lists.w3.org)* *(Cites: `https://github.com/w3c/webauthn/pull/2485`)*
   > I&#x27;ve put up &lt;strong&gt;https://github.com/w3c/webauthn/pull/2485&lt;/strong&gt; with this proposal. -- GitHub Notification of comment by kenrb Please view or discuss this issue at…
 
 ## 📚 Platform Documentation & Specifications
 
-- [Allow Conditional Mediation without autofill · Issue #2144](https://github.com/w3c/webauthn/issues/2144) *(github.com)*
+- [github.com](https://github.com/w3c/webauthn/issues/2144) *(github.com)*
 - [Web Authentication: Conditional UI without Autofill · Issue #1475 · mozilla/standards-positions · GitHub](https://github.com/mozilla/standards-positions/issues/1475) *(github.com)*
-- [github.com](https://github.com/w3ctag/design-reviews/issues/1291) *(github.com)*
-- [github.com](https://github.com/WebKit/standards-positions/issues/729) *(github.com)*
 - [Re: \[webauthn\] Allow Conditional Mediation without autofill (#2144) from Ken Buchanan via GitHub on 2026-10-05 (public-webauthn@w3.org from October 2026)](https://lists.w3.org/Archives/Public/public-webauthn/2026Oct/0011.html) *(lists.w3.org)*
+- [Weekly hardening 2026-11-15: pending-feature builds, v153 critiques, v149 goal-setting fixes by PaulKinlan · Pull Request #29 · PaulKinlan/chrome-platform-showcase · GitHub](https://github.com/PaulKinlan/chrome-platform-showcase/pull/29) *(github.com)*
 - [Combine the six open weekly hardening PRs into one, and stop routines rebuilding the same features by PaulKinlan · Pull Request #31 · PaulKinlan/chrome-platform-showcase · GitHub](https://github.com/PaulKinlan/chrome-platform-showcase/pull/31) *(github.com)*
-- [Add CredentialUiMode/passive in support of Conditional UI without Autofill by kenrb · Pull Request #307 · w3c/webappsec-credential-management · GitHub](https://github.com/w3c/webappsec-credential-management/pull/307) *(github.com)*
-- [Track passive passkey prompt standard and browser/Better Auth readiness · Issue #46 · lukasz-karolewski/resume-coach · GitHub](https://github.com/lukasz-karolewski/resume-coach/issues/46) *(github.com)*
+- [Weekly hardening 2026-11-22: coverage sweep of the "demo pending" features by PaulKinlan · Pull Request #30 · PaulKinlan/chrome-platform-showcase · GitHub](https://github.com/PaulKinlan/chrome-platform-showcase/pull/30) *(github.com)*
+- [WebAuthn Conditional UI without autofill · Issue #729 · WebKit/standards-positions · GitHub](https://github.com/WebKit/standards-positions/issues/729) *(github.com)*
 - [Update conditional UI without autofill explainer by kenrb · Pull Request #2483 · w3c/webauthn · GitHub](https://github.com/w3c/webauthn/pull/2483) *(github.com)*
 - [Update Conditional UI without autofill explainer by kenrb · Pull Request #2486 · w3c/webauthn · GitHub](https://github.com/w3c/webauthn/pull/2486) *(github.com)*
-- [Enable nonintrusive passkey sign-in via WebAuthn autofill · Issue #45 · lukasz-karolewski/resume-coach · GitHub](https://github.com/lukasz-karolewski/resume-coach/issues/45) *(github.com)*
-- [Explainer: WebAuthn Ambient Signin UI · w3c/webauthn Wiki · GitHub](https://github.com/w3c/webauthn/wiki/Explainer:-WebAuthn-Ambient-Signin-UI) *(github.com)*
-- [Home · w3c/webauthn Wiki · GitHub](https://github.com/w3c/webauthn/wiki) *(github.com)*
-- [Add Immediate uiMode by kenrb · Pull Request #2291 · w3c/webauthn · GitHub](https://github.com/w3c/webauthn/pull/2291) *(github.com)*
+- [Track passive passkey prompt standard and browser/Better Auth readiness · Issue #46 · lukasz-karolewski/resume-coach · GitHub](https://github.com/lukasz-karolewski/resume-coach/issues/46) *(github.com)*
+- [feat(passive-ui-mode): add Ambient sign-in (Passive UI mode) demo page by tsunoyu · Pull Request #252 · GoogleChromeLabs/project-sesame · GitHub](https://github.com/GoogleChromeLabs/project-sesame/pull/252) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 51 result(s) found across 12 planned queries — **19 verified relevant**
+- **Brave Search:** 52 result(s) found across 12 planned queries — **16 verified relevant**
   - `"chromestatus.com/feature/5068149209825280" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (5 returned)
   - `"github.com/w3c/webauthn/blob/main/explainers/conditional-ui-without-autofill.md" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (3 returned)
   - `"github.com/w3c/webauthn/pull/2485" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Specification* (4 returned)
@@ -103,20 +94,21 @@ The following external publications and discussions explicitly link to or cite t
   - `"navigator.credentials" OR "sign-in" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Web Authentication Conditional UI Passive Mode" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"Web Authentication Conditional UI Passive Mode" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (2 returned)
-  - `"WebAuthn" "passive mode" OR "ambient mode" passkey tutorial OR guide` — *Find developer tutorials and guides explaining how to implement WebAuthn passive or ambient mode for passkeys.* (0 returned)
-  - `"navigator.credentials.get" "passive" OR "ambient" OR "conditional" code example` — *Locate code snippets and API syntax examples demonstrating navigator.credentials.get with passive mediation.* (8 returned)
-  - `"conditional-ui-without-autofill" OR "WebAuthn" "passive mode" browser support OR implementation` — *Track browser vendor adoption, shipping status, and ecosystem updates for passive mode passkey sign-in.* (8 returned)
-  - `site:github.com/w3c/webauthn "passive" OR "ambient" OR "2485"` — *Search W3C WebAuthn GitHub repository for specification discussions and issues related to passive conditional UI.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 12 result(s) found — **10 verified relevant**
+  - `"passive mode" OR "ambient" webauthn "conditional UI" passkey` — *Discovers developer guides, tutorials, and technical explainers covering the ambient or passive mode conditional UI in WebAuthn.* (6 returned)
+  - `navigator.credentials.get "conditional-mediation" OR "conditional" "passive" OR "ambient" passkeys` — *Finds code snippets, implementation examples, and WebIDL usage demonstrating how to invoke navigator.credentials.get with passive or ambient mediation.* (8 returned)
+  - `"conditional-ui-without-autofill" OR "ambient passkeys" site:github.com OR site:developer.chrome.com` — *Tracks platform announcements, standard progress, and adoption updates across Chromium documentation and official GitHub repositories.* (8 returned)
+  - `"passive mode" webauthn "navigator.credentials.get" -site:github.com` — *Surfaces community discourse, ecosystem sentiment, and blog posts analyzing friction reduction and UX trade-offs of WebAuthn passive mode outside of GitHub.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 4 result(s) found — **3 verified relevant**
 - **Twitter / X API v2:** *HTTP 402*
-- **Dev.to Community Blogs:** 3 result(s) found — **0 verified relevant**
+- **Dev.to Community Blogs:** 1 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 2 result(s) found — **2 verified relevant**
 - **Engine Bug Trackers:** 0 result(s) found — **0 verified relevant**
 - **Baseline (baseline.dev):** *widely*
 - **NPM Registry:** 6 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "webauthn", shared with 19 other ChromeStatus feature(s)*
-- **Web Platform Tests (wpt.fyi):** *group "webauthn": Chrome 100% passing (stable)*
+- **Web Platform Tests (wpt.fyi):** *group "webauthn": Chrome 98% passing (stable)*
+- **Sources cited by the AI synthesis:** 4 result(s) found — **3 verified relevant**
 
 ### Content Inspected
 

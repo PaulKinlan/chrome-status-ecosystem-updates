@@ -1,6 +1,6 @@
 # Case-sensitive anchor name matching in quirks mode
 
-> **Report Week:** 2026-W50 | **Milestone:** Chrome 160 | **Category:** Enabled by default
+> **Report Week:** 2026-W51 | **Milestone:** Chrome 160 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,37 +12,37 @@ In quirks mode, Chromium performs case-insensitive anchor name matching for frag
 
 ## Ecosystem Status
 
-- **Momentum:** Emerging (no earlier number to compare with yet; footprint 110 points)
+- **Momentum:** Emerging (no earlier number to compare with yet; footprint 100 points)
 - **Standards Alignment:** Multi-Engine Consensus
 - **Sentiment:** Positive
-- **Executive Take:** Case-sensitive anchor name matching in quirks mode standardizes fragment navigation across all document compatibility modes in Chromium, aligning Chrome with Safari, Firefox, and the WHATWG HTML specification. Chromium was previously the sole major browser engine performing case-insensitive matching for fragment links in quirks mode documents lacking a standard DOCTYPE. Chromium telemetry confirmed the legacy fallback active on only ~0.0001% of page loads, confirming full cross-browser interoperability with negligible web compatibility impact.
+- **Executive Take:** Case-sensitive anchor name matching in quirks mode eliminates a long-standing interoperability discrepancy by bringing Chromium into full parity with Gecko, WebKit, and the WHATWG HTML standard. Previously, Chromium maintained legacy case-insensitive anchor matching for URL fragments on pages lacking a modern doctype, unlike other major browsers that strictly enforce case sensitivity. With Chrome Platform Status confirming its rollout in Chrome 160 backed by telemetry indicating minimal web-compat exposure (~0.0001% of page loads), the update achieves universal engine alignment.
 
 ### Recommendations
-- Actionable Advice: Web development teams should verify that fragment URLs exactly match target element \`id\` or \`name\` casing across legacy HTML documents. Adding a standard \`&lt;!DOCTYPE html&gt;\` tag to trigger standards mode and running link auditing tools will ensure reliable navigation across all browser engines.
+- Actionable Advice: Ensure all HTML documents begin with a standard \`&lt;!DOCTYPE html&gt;\` preamble to prevent quirks mode entirely, and audit existing legacy fragments to guarantee that hash URLs match anchor names or element IDs case-sensitively. No polyfills are required or recommended.
 - Shipping enabled by default in Chrome 160. Developers can begin adopting in production with progressive feature detection.
 - Strong multi-vendor alignment across Chromium, Gecko, and WebKit indicating high likelihood of eventual web baseline.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [chrome-platform-showcase.com](https://chrome-platform-showcase.com/v150/case-sensitive-anchor-name-matching-in-quirks-mode/migration-auditor) *(chrome-platform-showcase.com)*
-  > \*\*"Case-sensitive anchor name matching in quirks mode"\*\* standardizes fragment navigation across all document compatibility modes \*\*The Change:\*\* Fragment navigation matching (such as navigating to \`#Foo\` via URL hash or anchor link) is now \*\*strictl...
-- [appspot.com](https://img480-dot-cr-status.appspot.com/feature/5085237991309312) *(img480-dot-cr-status.appspot.com)*
-  > For example, clicking a link targeting \`#Foo\` could match \`&lt;a name="foo"&gt;\` This change aligns Chromium directly with the HTML Specification and competitor browsers, eliminating a long-standing interop gap
-- [chromium.org](https://issues.chromium.org/40829784) *(issues.chromium.org)*
-  > \*\*Motivation & Interoperability:\*\* Safari (WebKit) and Firefox (Gecko) have always enforced strict case-sensitive anchor matching regardless of document mode The tracking entry notes that while quirks mode exists to support legacy web content, mainta...
+- [googlesource.com](https://chromium.googlesource.com/chromium/src/+/6ce8ca9d0c26fa7bd545f66604cd54d2e32994aa%5E%21) *(chromium.googlesource.com)*
+  > In HTML fragment navigation (e.g., navigating to \`https://example.com/page#Foo\`), browsers search the DOM for a target element—historically either an element with a matching \`id="Foo"\` or an anchor tag with a matching \`name\` attribute (\`&lt;a name="Foo"...
+- [chrome.com](https://developer.chrome.com/docs/modern-web-guidance/guides/html/html) *(developer.chrome.com)*
+  > However, in \*\*quirks mode\*\* (triggered when a page lacks a modern \`&lt;!DOCTYPE html&gt;\` declaration), Chromium engines historically retained legacy case-insensitive matching for anchor names (e.g., \`#Foo\` would match \`&lt;a name="foo"&gt;\`) Official web guidan...
 - [Chrome 160 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/160) *(chromestatus.com)*
-  > \*\*Source:\*\* \*Chrome Platform Status & Chrome Release Notes\* The status entry points directly to Chromium Tracking Bug \`#40829784\`
-- [stackoverflow.com](https://stackoverflow.com/questions/54073197/case-sensitive-anchor-issue-on-chrome) *(stackoverflow.com)*
-  > Web developers had previously reported edge cases where deep links or fragment navigations worked properly in Chrome/Edge, but failed to scroll on Safari or Firefox due to slight casing discrepancies in \`&lt;a name="..."&gt;\` attributes
+  > \*\*Chrome Platform Status Entry:\*\* Titled \*"Case-sensitive anchor name matching in quirks mode"\* (tracked under \*\*Chromium Bug #40829784\*\*) \*\*Chrome 160 Release Notes:\*\* The feature officially shipped enabled by default across Desktop, Android, and An...
+- [googlesource.com](https://chromium.googlesource.com/chromium/src.git/+/cc3c4855c0448b7c9b6d3a745a271e25fdae1d63) *(chromium.googlesource.com)*
+  > \*\*Web Platform Tests (WPT):\*\* Dedicated WPT suites were upstreamed to test and verify case-sensitive anchor name matching across all rendering modes
+- [chromestatus.com](https://chromestatus.com) *(chromestatus.com)*
+  > The change appears primarily in browser release roundups and developer digests (such as \*Chrome 160 Release Notes\* and ecosystem blogs summarizing browser engine updates) alongside more prominent Chrome 160 features (e.g., CSS corner shorthand proper...
+- [Chrome Release 160](https://chromestatuslite.com) *(chromestatuslite.com)*
+  > The change appears primarily in browser release roundups and developer digests (such as \*Chrome 160 Release Notes\* and ecosystem blogs summarizing browser engine updates) alongside more prominent Chrome 160 features (e.g., CSS corner shorthand proper...
+- [tutkit.com](https://www.tutkit.com/en/news/1310-chrome-160-beta-css-corners-corner) *(tutkit.com)*
+  > The change appears primarily in browser release roundups and developer digests (such as \*Chrome 160 Release Notes\* and ecosystem blogs summarizing browser engine updates) alongside more prominent Chrome 160 features (e.g., CSS corner shorthand proper...
 - [\[blink-dev\] Web-Facing Change PSA: Case-sensitive anchor name matching in quirks mode](http://www.mail-archive.com/blink-dev@chromium.org/msg17803.html) *(mail-archive.com)*
   > \[blink-dev\] Web-Facing Change PSA: Case-sensitive anchor name matching in quirks mode Skip to site navigation (Press enter) \[blink-dev\] Web-Facing Change PSA: Case-sensitive anchor name matching in quirks mode Chromestatus Tue, 20 Oct 2026 09:34:42 -...
-- [Chrome Release 160](https://chromestatuslite.com) *(chromestatuslite.com)*
-  > &lt;strong&gt;Anchor name matching for fragment navigation will become case-sensitive in quirks mode&lt;/strong&gt;, matching the behavior in standards mode.
 - [Chrome 160 demos — Chrome Platform Showcase](https://chrome-platform-showcase.com/v160) *(chrome-platform-showcase.com)*
   > Case-sensitive anchor name matching in quirks mode &lt;strong&gt;Anchor name matching for fragment navigation will become case-sensitive in quirks mode&lt;/strong&gt;, matching the behavior in standards mode.
-- [third\_party/blink/renderer/core/dom/tree\_scope.h - chromium/src - Git at Google](https://chromium.googlesource.com/chromium/src/+/HEAD/third_party/blink/renderer/core/dom/tree_scope.h) *(chromium.googlesource.com)*
-  > // &lt;strong&gt;not case sensitive in quirks mode&lt;/strong&gt; for historical compatibility reasons.
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -55,14 +55,13 @@ The following external publications and discussions explicitly link to or cite t
 
 ## 📚 Platform Documentation & Specifications
 
-- [mozilla.org](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Quirks_mode_and_standards_mode) *(developer.mozilla.org)*
 - [Case-sensitive anchor name matching in quirks mode (Chrome) · Issue #53 · getsentry/browser-updates-radar · GitHub](https://github.com/getsentry/browser-updates-radar/issues/53) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 47 result(s) found across 11 planned queries — **6 verified relevant**
+- **Brave Search:** 70 result(s) found across 11 planned queries — **5 verified relevant**
   - `"chromestatus.com/feature/5085237991309312" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (4 returned)
   - `"html.spec.whatwg.org/multipage/browsing-the-web.html" -site:html.spec.whatwg.org` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
   - `"Case-sensitive anchor name matching in quirks mode" API` — *Core feature API query* (6 returned)
@@ -70,14 +69,14 @@ The following external publications and discussions explicitly link to or cite t
   - `"0.0001" OR "case-sensitive" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Case-sensitive anchor name matching in quirks mode" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"Case-sensitive anchor name matching in quirks mode" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"quirks mode" "anchor name" case-sensitive fragment navigation` — *Find developer blog posts and articles discussing case-sensitive anchor name matching in quirks mode.* (8 returned)
-  - `"find a potential indicated element" "quirks mode"` — *Locate spec references and technical documentation on how browsers match indicated elements for fragment identifiers.* (1 returned)
-  - `"Case-sensitive anchor name matching in quirks mode" OR site:chromestatus.com "anchor name"` — *Track Chrome status updates, browser compatibility metrics, and implementation announcements.* (2 returned)
-  - `"quirks mode" "a name=" case sensitive OR case insensitive chromium issue` — *Discover browser bug tracker discussions and developer feedback on quirks mode anchor identifier case sensitivity.* (3 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 7 result(s) found — **6 verified relevant**
-- **Twitter / X API v2:** *found 8 tweet(s)*
+  - `"case-sensitive" "anchor name" "quirks mode" OR "fragment navigation"` — *Finds technical articles, developer guides, and explainers detailing changes to anchor name matching and fragment navigation in quirks mode versus standards mode.* (8 returned)
+  - `"find a potential indicated element" "quirks mode" site:whatwg.org OR site:github.com/whatwg/html` — *Locates the exact WHATWG specification algorithm, PRs, and Web platform tests (WPT) defining element identification by fragment identifier.* (8 returned)
+  - `"Case-sensitive anchor name matching in quirks mode" site:chromestatus.com OR site:developer.chrome.com` — *Searches for official Chromium intent-to-ship announcements, release notes, and deprecation schedules.* (8 returned)
+  - `"quirks mode" fragment identifier "case-sensitive" (Safari OR Firefox OR Chromium) interop` — *Discovers discussions on web compatibility risk, interop differences between browser engines, and bug tracker threads.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 8 result(s) found — **7 verified relevant**
+- **Twitter / X API v2:** *HTTP 402*
 - **Tweets found by web search:** 4 result(s) found — **0 verified relevant**
-- **Dev.to Community Blogs:** 3 result(s) found — **0 verified relevant**
+- **Dev.to Community Blogs:** 1 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 0 result(s) found — **0 verified relevant**
 - **Engine Bug Trackers:** 0 result(s) found — **0 verified relevant**
