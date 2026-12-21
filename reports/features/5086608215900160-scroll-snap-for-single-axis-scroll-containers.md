@@ -1,6 +1,6 @@
 # Scroll snap for single-axis scroll containers
 
-> **Report Week:** 2026-W51 | **Milestone:** Chrome 159 | **Category:** Enabled by default
+> **Report Week:** 2026-W52 | **Milestone:** Chrome 159 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ This is part of the single-axis scroll container feature (https://github.com/exp
 
 ## Ecosystem Status
 
-- **Momentum:** Quiet (-10 points since 2026-11-16; footprint 160 points)
+- **Momentum:** Moderate (+20 points since 2026-11-16; footprint 190 points)
 - **Standards Alignment:** Chromium-Led
 - **Sentiment:** Cautiously Optimistic
-- **Executive Take:** Scroll snap for single-axis scroll containers enables elements configured to scroll along only one axis (such as using 'overflow: auto clip') to process snap alignments strictly on that scrollable axis while propagating perpendicular snap alignments up to the nearest ancestor scroll container. Shipped by default in Chromium 159 (covering Chrome and Microsoft Edge), this resolves a long-standing limitation where a nested single-axis scroller swallowed two-dimensional snap coordinates and broke ancestor snapping. While the feature completes a crucial puzzle piece alongside single-axis scrolling and scroll-driven animations, cross-engine interoperability is still nascent as Mozilla and WebKit evaluate the specification updates.
+- **Executive Take:** The 'Scroll snap for single-axis scroll containers' feature enhances CSS Scroll Snap Level 1 by allowing single-axis scrollers (such as \`overflow: auto clip\`) to handle snap alignments independently per axis, propagating unused orthogonal snap requirements up to ancestor containers. Shipping enabled by default in Chrome 159, the feature addresses longstanding layout friction with nested carousels and complex sticky tables. However, while Chromium has pushed the specification forward, cross-engine interoperability remains in its early stages.
 
 ### Recommendations
-- Actionable Advice: Treat this feature as a progressive enhancement: author your multi-axis snap targets cleanly with standard 'scroll-snap-align' declarations, but test fallback behavior in Firefox and Safari where the clipped axis may still fail to propagate to parent scrollers until broad multi-engine support lands.
+- Actionable Advice: Developers should adopt this feature using progressive enhancement techniques, ensuring layouts gracefully degrade to standard two-axis snapping or un-snapped scrolling in older or non-Chromium engines. Teams building complex components like sticky data tables or nested horizontal carousels should test single-axis snap behavior in Chrome 159+ while tracking Gecko and WebKit progress.
 - Shipping enabled by default in Chrome 159. Developers can begin adopting in production with progressive feature detection.
 - Standards Activity (Mozilla): Latest discussion from @hiikezoe: "Looks basically reasonable to me.    That's said, it seems that the spec change hasn't yet clarified mixed up writing mode cases. From a sentence of t..."
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
@@ -32,23 +32,29 @@ This is part of the single-axis scroll container feature (https://github.com/exp
 
 *group-level data: web-features [`scroll-snap`](https://webstatus.dev/features/scroll-snap), shared with 4 other ChromeStatus features*
 
-- Share of tests passing in the web-features group `scroll-snap` on [wpt.fyi](https://wpt.fyi/results?q=feature:scroll-snap) (via webstatus.dev) — stable: Chrome 91.4% · Edge 88.2% · Firefox 83.3% · Safari 69.9%; experimental: Chrome 97.3% · Edge 94.1% · Firefox 83.3% · Safari 74.7%
-- **Chrome usage:** 0.22% of page loads ([use counter](https://chromestatus.com/metrics/webfeature/timeline/popularity/59))
+- Share of tests passing in the web-features group `scroll-snap` on [wpt.fyi](https://wpt.fyi/results?q=feature:scroll-snap) (via webstatus.dev) — stable: Chrome 90.4% · Edge 87.2% · Firefox 82.4% · Safari 75%; experimental: Chrome 97.3% · Edge 94.1% · Firefox 90% · Safari 77.1%
+- **Chrome usage:** 0.21% of page loads ([use counter](https://chromestatus.com/metrics/webfeature/timeline/popularity/59))
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [Ready for developer testing: Single-axis scroll containers  \|  Blog  \|  Chrome for Developers](https://developer.chrome.com/blog/single-axis-scroll-containers-ready-for-testing) *(developer.chrome.com)*
-  > Historically, CSS scroll containers were effectively two-dimensional Even when developers configured a single axis to scroll (e.g., \`overflow-x: auto; overflow-y: clip\`), the scroll snapping mechanism captured \`scroll-snap-align\` rules on \*\*both axes...
-- [microsoft.com](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/release-notes/159) *(learn.microsoft.com)*
-  > Because the container could not scroll on the clipped axis, alignment on that axis would break or get swallowed \*\*Microsoft Edge 159 Web Platform Notes\*\*
+- [chromestatus.com](https://chromestatus.com/release-notes/156) *(chromestatus.com)*
+  > \*\*"Scroll snap for single-axis scroll containers"\*\* is an enhancement to the CSS Scroll Snap Module (specifically \`css-scroll-snap-1\`) designed to work seamlessly alongside \*\*single-axis scroll containers\*\* (e.g., containers styled with \`overflow-x: ...
+- [stacklumen.com](https://www.stacklumen.com/blog/chrome-159-beta) *(stacklumen.com)*
+  > \*\*Release Coverage:\*\* The feature formally entered testing in the \*\*Chrome 159 Beta\*\* and is shipping enabled-by-default in \*\*Chrome 159\*\*
 - [Chrome 159 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/159) *(chromestatus.com)*
-  > Snap alignment declarations for the perpendicular, non-scrolling axis \*\*propagate upward\*\* to the nearest ancestor scroll container that scrolls in that direction (such as an outer vertical wrapper or the document viewport) \*\*Chrome Platform Status &...
-- [chrome-platform-showcase.com](https://chrome-platform-showcase.com/v157/scroll-snap-for-single-axis-scroll-containers/writing-mode-handoff) *(chrome-platform-showcase.com)*
-  > \*\*Chrome Platform Showcase & Explainer Demos\*\* Google's explainer repository (\`explainers-by-googlers/single-axis-scroll-snap\`) provides live test probes demonstrating scroll hand-offs and edge cases like writing-mode interactions
+  > \*\*Release Notes Detail:\*\* Chrome's release notes highlight this as a complementary release to single-axis scroll containers (which began rolling out in Chrome 156) The notes clarify that developers no longer have to worry about nested carousels or ho...
+- [web.dev](https://web.dev/blog/web-platform-11-2026) *(web.dev)*
+  > \*\*"New to the Web Platform" (web.dev):\*\* Featured in web.dev’s monthly platform roundup covering browser beta features The post categorizes "scroll snap propagation for single-axis scroll containers" alongside foundational layout refinements (such as...
+- [web.dev](https://web.dev/blog/web-platform-08-2026) *(web.dev)*
+  > The post categorizes "scroll snap propagation for single-axis scroll containers" alongside foundational layout refinements (such as \`overflow: auto clip\`, \`scroll-axis-lock\`, and background layer count independence), emphasizing it as a key fix for c...
+- [webkit.org](https://webkit.org/standards-positions) *(webkit.org)*
+  > \*\*WebKit Standards Positions:\*\* Issue \*\*#712\*\* on \`WebKit/standards-positions\` \*\*Consensus:\*\* Both Apple (WebKit) and Mozilla generally welcomed the change
 - [\[blink-dev\] Intent to Prototype: Scroll snap for single-axis scroll containers](http://www.mail-archive.com/blink-dev@chromium.org/msg17201.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Prototype: Scroll snap for single-axis scroll containers Skip to site navigation (Press enter) \[blink-dev\] Intent to Prototype: Scroll snap for single-axis scroll containers Chromestatus Mon, 17 Aug 2026 14:06:10 -0700 Contact e...
 - [Chrome Release 158](https://chromestatuslite.com/?version=158) *(chromestatuslite.com)*
   > This feature lets a &lt;strong&gt;single-axis scroll container&lt;/strong&gt; (for example, one with overflow: auto clip) handle &lt;strong&gt;scroll snap&lt;/strong&gt; area propagation and alignment separately for each axis.
+- [Microsoft Edge 159 web platform release notes (Dec. 10, 2026) - Microsoft Edge Developer documentation \| Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/release-notes/159) *(learn.microsoft.com · 2026-11-21T00:00:00)*
+  > &lt;strong&gt;Scroll snap&lt;/strong&gt; now works separately for each &lt;strong&gt;axis in single-axis scroll&lt;/strong&gt; containers, such as an element that has overflow: auto clip.
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -62,12 +68,12 @@ The following external publications and discussions explicitly link to or cite t
 ## 📚 Platform Documentation & Specifications
 
 - [Other Spec Review: Scroll snap for single-axis scroll container · Issue #1266 · w3ctag/design-reviews · GitHub](https://github.com/w3ctag/design-reviews/issues/1266) *(github.com)*
-- [GitHub - explainers-by-googlers/single-axis-scroll-containers: Single-Axis Scroll Containers explainer · GitHub](https://github.com/explainers-by-googlers/single-axis-scroll-containers) *(github.com)*
-- [github.com](https://github.com/w3c/csswg-drafts/blob/master/css-scroll-snap-1/Overview.bs) *(github.com)*
-- [\[css-scroll-snap-1\] Support scroll snap for single-axis scroll containers · Issue #1445 · mozilla/standards-positions · GitHub](https://github.com/mozilla/standards-positions/issues/1445) *(github.com)*
+- [w3.org](https://tag-github-bot.w3.org/gh/w3ctag/design-reviews/1222) *(tag-github-bot.w3.org)*
 - [\[css-scroll-snap-1\] Support scroll snap for single-axis scroll containers · Issue #712 · WebKit/standards-positions](https://github.com/WebKit/standards-positions/issues/712) *(github.com)*
+- [\[css-scroll-snap-1\] Support scroll snap for single-axis scroll containers · Issue #1445 · mozilla/standards-positions · GitHub](https://github.com/mozilla/standards-positions/issues/1445) *(github.com)*
 - [design-reviews#1266: Other Spec Review: Scroll snap for single-axis scroll container](https://tag-github-bot.w3.org/gh/w3ctag/design-reviews/1266) *(tag-github-bot.w3.org)*
 - [\[css-scroll-snap-1\] Support scroll snap for single-axis scroll containers #14018 by lcdavid94 · Pull Request #14354 · w3c/csswg-drafts · GitHub](https://github.com/w3c/csswg-drafts/pull/14354) *(github.com)*
+- [\[css-scroll-snap\] Clarify snapping behavior with multiple single-axis scrollers · Issue #14018 · w3c/csswg-drafts · GitHub](https://github.com/w3c/csswg-drafts/issues/14018) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
@@ -82,21 +88,21 @@ The following external publications and discussions explicitly link to or cite t
   - `"chromestatus.com" OR "github.com" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Scroll snap for single-axis scroll containers" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"Scroll snap for single-axis scroll containers" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"single-axis scroll" "scroll snap" OR "scroll-snap-align"` — *Finds developer tutorials and guides explaining how single-axis scroll containers interact with scroll snap alignment.* (8 returned)
-  - `"overflow: auto clip" "scroll-snap" OR "scroll-snap-type"` — *Discovers CSS code examples showing single-axis scroll container syntax combined with scroll snap properties.* (8 returned)
-  - `"single-axis scroll" OR "single-axis scroll snap" site:chromestatus.com OR site:developer.chrome.com` — *Tracks browser release announcements and feature status for single-axis scroll snap propagation.* (8 returned)
-  - `"single-axis-scroll-snap" OR "single-axis-scroll-containers" site:github.com` — *Locates spec discussions, explainers, and issue tracker feedback on GitHub regarding single-axis scroll snap.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 13 result(s) found — **9 verified relevant**
+  - `"scroll snap" ("single-axis" OR "single axis") ("overflow: auto clip" OR "overflow: clip auto")` — *Discovers articles, guides, and practical demonstrations explaining how single-axis scroll containers handle independent axis scroll snapping.* (8 returned)
+  - `"scroll-snap-type" ("overflow-x: clip" OR "overflow-y: clip" OR "overflow: auto clip") "scroll-snap-align"` — *Surfaces CSS code snippets illustrating single-axis overflow definitions combined with multi-axis scroll snap alignment.* (8 returned)
+  - `"single-axis scroll snap" OR "single-axis-scroll-snap" ("Chrome" OR "WebKit" OR "Firefox" OR "Intent to Ship")` — *Tracks browser adoption, implementation status, and release notes across major browser engines.* (8 returned)
+  - `"single-axis scroll" ("scroll-snap" OR "scroll snap") site:github.com/w3c/csswg-drafts OR site:github.com/explainers-by-googlers` — *Finds specification discussions, issue threads, and explainer feedback regarding scroll snap propagation behavior.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 12 result(s) found — **10 verified relevant**
 - **Twitter / X API v2:** *HTTP 402*
 - **Tweets found by web search:** 8 result(s) found — **0 verified relevant**
 - **Dev.to Community Blogs:** 0 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 2 result(s) found — **2 verified relevant**
-- **Engine Bug Trackers:** 1 result(s) found — **1 verified relevant**
+- **Engine Bug Trackers:** 1 result(s) found — **0 verified relevant**
 - **Baseline (baseline.dev):** *widely*
 - **NPM Registry:** 5 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "scroll-snap", shared with 4 other ChromeStatus feature(s)*
-- **Web Platform Tests (wpt.fyi):** *group "scroll-snap": Chrome 91.4% passing (stable)*
+- **Web Platform Tests (wpt.fyi):** *group "scroll-snap": Chrome 90.4% passing (stable)*
 
 ### Content Inspected
 

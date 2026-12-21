@@ -1,6 +1,6 @@
 # js-profiling in dedicated workers
 
-> **Report Week:** 2026-W51 | **Milestone:** Chrome 161 | **Category:** Origin trial
+> **Report Week:** 2026-W52 | **Milestone:** Chrome 161 | **Category:** Origin trial
 
 ## Overview
 
@@ -15,10 +15,10 @@ Modern web applications increasingly offload performance‑critical work to Dedi
 - **Momentum:** Emerging (no earlier number to compare with yet; footprint 200 points)
 - **Standards Alignment:** Chromium-Led
 - **Sentiment:** Mixed / Skeptical
-- **Executive Take:** The 'js-profiling in dedicated workers' feature, championed by Microsoft Edge engineers, extends the JavaScript Self-Profiling API into dedicated worker scopes gated by Document Policy. Scheduled for an Origin Trial in Chromium 161, the enhancement aims to unlock low-overhead CPU attribution for background computation offloaded from the main thread. However, because the underlying Self-Profiling API has been confined to Chromium since version 94, this extension remains isolated from the rest of the web platform.
+- **Executive Take:** The 'js-profiling in dedicated workers' feature extends the JavaScript Self-Profiling API to worker threads by enabling Document Policy propagation and enforcement in Dedicated Workers. Led by Microsoft Edge and Chromium engineers as an Origin Trial in Chrome 161, it aims to eliminate a major production telemetry blind spot for compute-intensive web applications. However, because the underlying JS Self-Profiling specification remains unimplemented outside Chromium, the feature inherits substantial cross-browser interoperability barriers.
 
 ### Recommendations
-- Actionable Advice: Teams maintaining intensive background worker pipelines should evaluate the feature during the Chrome Origin Trial strictly through defensive feature detection (\`'Profiler' in self\`). For production architectures requiring cross-browser observability, developers must continue relying on devtools traces and lightweight custom instrumentation rather than native self-profiling.
+- Actionable Advice: Teams running CPU-heavy logic in Web Workers should test the Origin Trial behind feature detection ('Profiler' in self) paired with the appropriate Document-Policy HTTP header, but must treat collected profiles purely as progressive real-user monitoring (RUM) telemetry rather than an architectural dependency.
 - In active Origin Trial in Chrome 161. Validate API ergonomics in staging/pilot environments before general availability.
 - Standards Activity (WebKit): Latest discussion from @monica-ch: "Thanks @kmiller68   1. UA-enforced sample limits: The \[spec\](https://wicg.github.io/js-self-profiling/#states) makes sampling best-effort and explicit..."
 - Standards Activity (Mozilla): Latest discussion from @sefeng211: "Side note: Apple was strongly against this API during TPAC 2020...."
@@ -35,25 +35,31 @@ Modern web applications increasingly offload performance‑critical work to Dedi
 *group-level data: web-features [`profiler`](https://webstatus.dev/features/profiler), shared with 2 other ChromeStatus features*
 
 - Share of tests passing in the web-features group `profiler` on [wpt.fyi](https://wpt.fyi/results?q=feature:profiler) (via webstatus.dev) — stable: Chrome 64.3% · Edge 64.3% · Firefox 0% · Safari 0%; experimental: Chrome 100% · Edge 100% · Firefox 0% · Safari 0%
-- **Chrome usage:** 0.00016% of page loads ([use counter](https://chromestatus.com/metrics/webfeature/timeline/popularity/278))
+- **Chrome usage:** 0.0003% of page loads ([use counter](https://chromestatus.com/metrics/webfeature/timeline/popularity/278))
 - **Mozilla:** no position recorded ([standards position](https://github.com/mozilla/standards-positions/issues/477)) · concerns: `security`
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [google.com](https://groups.google.com/a/chromium.org/g/blink-dev/c/BcJhW_qGFG4/m/BfzrKWV8AgAJ) *(groups.google.com)*
-  > The \*\*"js-profiling in dedicated workers"\*\* platform feature enables the JS Self-Profiling API inside dedicated worker scopes \*\*Policy gating:\*\* It relies on \`Document-Policy: js-profiling\`
+- [956688 - chromium - An open-source project to help move the web forward. - Monorail](https://bugs.chromium.org/p/chromium/issues/detail?id=956688) *(bugs.chromium.org)*
+  > This limitation existed because the API requires an explicit opt-in via \*\*Document Policy\*\* (\`Document-Policy: js-profiling\`), and Document Policy propagation to worker contexts was historically undefined
+- [chromestatus.com](https://chromestatus.com/feature/6242687411945472) *(chromestatus.com)*
+  > By extending \*\*Document Policy enforcement and inheritance to Dedicated Workers\*\*, browsers unlocked the \`js-profiling\` feature within worker threads Developers and observability tools can now obtain low-overhead, sampled CPU stack traces directly in...
 - [\[blink-dev\] Ready for Developer Testing: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg17436.html) *(mail-archive.com)*
   > \[blink-dev\] Ready for Developer Testing: js-profiling in dedicated workers Skip to site navigation (Press enter) \[blink-dev\] Ready for Developer Testing: js-profiling in dedicated workers Chromestatus Thu, 10 Sep 2026 13:21:00 -0700 Contact emails \[e...
-- [\[blink-dev\] Intent to Experiment: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg18166.html) *(mail-archive.com)*
-  > \[blink-dev\] Intent to Experiment: js-profiling in dedicated workers Skip to site navigation (Press enter) \[blink-dev\] Intent to Experiment: js-profiling in dedicated workers Chromestatus Fri, 11 Dec 2026 13:09:12 -0800 Contact emails \[email&#160;prot...
 - [\[blink-dev\] Intent to Prototype: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg15887.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Prototype: js-profiling in dedicated workers Skip to site navigation (Press enter) \[blink-dev\] Intent to Prototype: js-profiling in dedicated workers Chromestatus Thu, 19 Feb 2026 10:11:40 -0800 Contact emails \[email&#160;protec...
 - [\[blink-dev\] Ready for Developer Testing: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg16028.html) *(mail-archive.com)*
   > \[blink-dev\] Ready for Developer Testing: js-profiling in dedicated workers Skip to site navigation (Press enter) \[blink-dev\] Ready for Developer Testing: js-profiling in dedicated workers Chromestatus Fri, 06 Mar 2026 11:57:39 -0800 Contact emails \[e...
+- [\[blink-dev\] Intent to Experiment: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg18166.html) *(mail-archive.com)*
+  > \[blink-dev\] Intent to Experiment: js-profiling in dedicated workers Skip to site navigation (Press enter) \[blink-dev\] Intent to Experiment: js-profiling in dedicated workers Chromestatus Fri, 11 Dec 2026 13:09:12 -0800 Contact emails \[email&#160;prot...
 - [\[blink-dev\] Re: Intent to Experiment: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg18167.html) *(mail-archive.com)*
   > \[blink-dev\] Re: Intent to Experiment: js-profiling in dedicated workers Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Experiment: js-profiling in dedicated workers Alex Russell Fri, 11 Dec 2026 15:22:39 -0800 LGTM On Friday, Decembe...
 - [Re: \[blink-dev\] Intent to Prototype: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg15888.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Prototype: js-profiling in dedicated workers Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Prototype: js-profiling in dedicated workers 'Michal Mocny' via blink-dev Thu, 19 Feb 2026 10:27:54 -0800 Neat! Jus...
+- [dedicated-worker-data.https.html - mozsearch](https://searchfox.org/firefox-main/source/testing/web-platform/tests/js-self-profiling/with-document-policy/dedicated-worker-data.https.html) *(searchfox.org)*
+  > /js-self-&lt;strong&gt;profiling&lt;/strong&gt;/with-&lt;strong&gt;document-policy&lt;/strong&gt;/dedicated-worker-data.https.html - WPT Dashboard Interop Dashboard
+- [Chrome 161 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/161) *(chromestatus.com)*
+  > This feature &lt;strong&gt;enables the JavaScript Self‑Profiling (js-profiling) API in Dedicated Workers, while remaining gated by Document Policy&lt;/strong&gt;.
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -61,36 +67,31 @@ The following external publications and discussions explicitly link to or cite t
 
 - [\[blink-dev\] Ready for Developer Testing: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg17436.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5159559872249856`)*
   > \[blink-dev\] Ready for Developer Testing: js-profiling in dedicated workers Skip to site navigation (Press enter) \[blink-dev\] Ready for Developer Testing: js-profiling in dedicated workers Chromestatus Thu, 10 Sep 2026 13:21:00 -0700 Contact...
-- [\[blink-dev\] Intent to Experiment: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg18166.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5159559872249856`)*
-  > \[blink-dev\] Intent to Experiment: js-profiling in dedicated workers Skip to site navigation (Press enter) \[blink-dev\] Intent to Experiment: js-profiling in dedicated workers Chromestatus Fri, 11 Dec 2026 13:09:12 -0800 Contact emails \[email...
 - [\[blink-dev\] Intent to Prototype: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg15887.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5159559872249856`)*
   > \[blink-dev\] Intent to Prototype: js-profiling in dedicated workers Skip to site navigation (Press enter) \[blink-dev\] Intent to Prototype: js-profiling in dedicated workers Chromestatus Thu, 19 Feb 2026 10:11:40 -0800 Contact emails \[email&#...
 - [\[blink-dev\] Ready for Developer Testing: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg16028.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5159559872249856`)*
   > \[blink-dev\] Ready for Developer Testing: js-profiling in dedicated workers Skip to site navigation (Press enter) \[blink-dev\] Ready for Developer Testing: js-profiling in dedicated workers Chromestatus Fri, 06 Mar 2026 11:57:39 -0800 Contact...
-- [\[blink-dev\] Re: Intent to Experiment: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg18167.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5159559872249856`)*
-  > \[blink-dev\] Re: Intent to Experiment: js-profiling in dedicated workers Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Experiment: js-profiling in dedicated workers Alex Russell Fri, 11 Dec 2026 15:22:39 -0800 LGTM On Frida...
+- [\[blink-dev\] Intent to Experiment: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg18166.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5159559872249856`)*
+  > \[blink-dev\] Intent to Experiment: js-profiling in dedicated workers Skip to site navigation (Press enter) \[blink-dev\] Intent to Experiment: js-profiling in dedicated workers Chromestatus Fri, 11 Dec 2026 13:09:12 -0800 Contact emails \[email...
 - [js-profiling in dedicated workers · Issue #31 · getsentry/browser-updates-radar · GitHub](https://github.com/getsentry/browser-updates-radar/issues/31) *(github.com · 2026-09-14T08:09:52)* *(Cites: `https://chromestatus.com/feature/5159559872249856`)*
   > js-profiling in dedicated workers · Issue #31 · getsentry/browser-updates-radar · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refresh your s...
-- [Other Spec Review: Document Policy and JS Self-Profiling in Dedicated Workers · Issue #1318 · w3ctag/design-reviews · GitHub](https://github.com/w3ctag/design-reviews/issues/1318) *(github.com · 2026-12-03T22:47:13)* *(Cites: `https://chromestatus.com/feature/5159559872249856`)*
-  > Other Spec Review: Document Policy and JS Self-Profiling in Dedicated Workers · Issue #1318 · w3ctag/design-reviews · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab...
+- [\[blink-dev\] Re: Intent to Experiment: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg18167.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5159559872249856`)*
+  > \[blink-dev\] Re: Intent to Experiment: js-profiling in dedicated workers Skip to site navigation (Press enter) \[blink-dev\] Re: Intent to Experiment: js-profiling in dedicated workers Alex Russell Fri, 11 Dec 2026 15:22:39 -0800 LGTM On Frida...
 - [Re: \[blink-dev\] Intent to Prototype: js-profiling in dedicated workers](http://www.mail-archive.com/blink-dev@chromium.org/msg15888.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5159559872249856`)*
   > Re: \[blink-dev\] Intent to Prototype: js-profiling in dedicated workers Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Prototype: js-profiling in dedicated workers 'Michal Mocny' via blink-dev Thu, 19 Feb 2026 10:27:54 -0800...
 
 ## 📚 Platform Documentation & Specifications
 
-- [w3.org](https://www.w3.org/groups/other/tag/activity) *(w3.org)*
-- [js-profiling in dedicated workers · Issue #31 · getsentry/browser-updates-radar · GitHub](https://github.com/getsentry/browser-updates-radar/issues/31) *(github.com)*
 - [Other Spec Review: Document Policy and JS Self-Profiling in Dedicated Workers · Issue #1318 · w3ctag/design-reviews · GitHub](https://github.com/w3ctag/design-reviews/issues/1318) *(github.com)*
+- [js-profiling in dedicated workers · Issue #31 · getsentry/browser-updates-radar · GitHub](https://github.com/getsentry/browser-updates-radar/issues/31) *(github.com)*
 - [v147: MDN-shape upgrade for js-profiling in dedicated workers (weekly hardening remainder) by PaulKinlan · Pull Request #11 · PaulKinlan/gendn · GitHub](https://github.com/PaulKinlan/gendn/pull/11) *(github.com)*
-- [How document and permissions policies should apply to Workers · Issue #98 · w3c/tpac2026-breakouts · GitHub](https://github.com/w3c/tpac2026-breakouts/issues/98) *(github.com)*
-- [Support Document Policy in dedicated module workers by chromium-wpt-export-bot · Pull Request #65449 · web-platform-tests/wpt · GitHub](https://github.com/web-platform-tests/wpt/pull/65449) *(github.com)*
-- [GitHub - WICG/js-self-profiling: Proposal for a programmable JS profiling API for collecting JS profiles from real end-user environments · GitHub](https://github.com/WICG/js-self-profiling) *(github.com)*
+- [js-self-profiling/README.md at main · WICG/js-self-profiling · GitHub](https://github.com/WICG/js-self-profiling/blob/main/README.md) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 58 result(s) found across 12 planned queries — **11 verified relevant**
+- **Brave Search:** 63 result(s) found across 12 planned queries — **13 verified relevant**
   - `"chromestatus.com/feature/5159559872249856" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (8 returned)
   - `"github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/DocumentPolicy/DocumentPolicyInWorkers.md" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (3 returned)
   - `"wicg.github.io/js-self-profiling" -site:wicg.github.io` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
@@ -99,11 +100,11 @@ The following external publications and discussions explicitly link to or cite t
   - `"js-profiling" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"js-profiling in dedicated workers" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"js-profiling in dedicated workers" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"js-profiling" OR "js-self-profiling" "dedicated worker" (tutorial OR guide OR performance)` — *Discovers community developer guides, blogs, and performance profiling tutorials leveraging the JS Self-Profiling API inside dedicated web workers.* (8 returned)
-  - `"new Profiler(" ("worker.js" OR "DedicatedWorkerGlobalScope") "js-profiling"` — *Locates real-world JavaScript code examples and API usage demonstrating the Profiler constructor instantiated in dedicated worker scripts.* (8 returned)
-  - `"js-profiling" ("dedicated workers" OR "worker") (site:chromestatus.com OR site:developer.chrome.com OR site:webkit.org)` — *Tracks platform adoption milestones, browser release notes, and vendor implementation statuses across Chromium and WebKit.* (1 returned)
-  - `"js-self-profiling" OR "js-profiling" ("DocumentPolicyInWorkers" OR "dedicated worker") site:github.com (issues OR discussions)` — *Finds technical discussions, standardisation feedback, and issues related to Document Policy gating for workers in GitHub repositories.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 11 result(s) found — **2 verified relevant**
+  - `"js-profiling" OR "js self-profiling" "dedicated worker" tutorial OR guide` — *Find developer tutorials and guides detailing how to profile JavaScript CPU execution within dedicated workers.* (8 returned)
+  - `"new Profiler" worker "js-profiling" OR "Document-Policy" sample OR example` — *Search for real-world JavaScript code snippets and syntax for initializing the JS Self-Profiling API in background worker contexts.* (8 returned)
+  - `"js-profiling" worker chromestatus OR "Document Policy" site:chromestatus.com OR site:developer.chrome.com` — *Locate official browser implementation status updates, intent to ship announcements, and documentation for worker profiling.* (2 returned)
+  - `"js-profiling" worker OR "dedicated worker" site:github.com/WICG OR site:bugs.chromium.org` — *Identify browser standards discussions, issue tracker entries, and design feedback around bringing Document Policy and Profiler to workers.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 9 result(s) found — **3 verified relevant**
 - **Twitter / X API v2:** *HTTP 402*
 - **Tweets found by web search:** 6 result(s) found — **0 verified relevant**
 - **Dev.to Community Blogs:** 15 result(s) found — **0 verified relevant**
@@ -114,14 +115,13 @@ The following external publications and discussions explicitly link to or cite t
 - **NPM Registry:** 5 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "profiler", shared with 2 other ChromeStatus feature(s)*
 - **Web Platform Tests (wpt.fyi):** *group "profiler": Chrome 64.3% passing (stable)*
-- **Sources cited by the AI synthesis:** 4 result(s) found — **2 verified relevant**
 
 ### Content Inspected
 
 - **Specification:** ✔ Formally verified
 - **Explainers:** 1 document(s) analyzed
 - **Standards Discussion Comments:** 9 engineer comment(s) read
-- **Web Page Excerpts Ingested:** 11 page(s)
+- **Web Page Excerpts Ingested:** 8 page(s)
 
 ## Useful Links
 

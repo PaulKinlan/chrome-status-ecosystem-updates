@@ -1,6 +1,6 @@
 # Background layer count independence 
 
-> **Report Week:** 2026-W51 | **Milestone:** Chrome 159 | **Category:** Enabled by default
+> **Report Week:** 2026-W52 | **Milestone:** Chrome 159 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ The behavior defined in the "Appendix A: Coordinating List-Valued Properties" of
 
 ## Ecosystem Status
 
-- **Momentum:** Moderate (+60 points since 2026-11-16; footprint 210 points)
+- **Momentum:** Moderate (+70 points since 2026-11-16; footprint 220 points)
 - **Standards Alignment:** Multi-Engine Consensus
 - **Sentiment:** Positive
-- **Executive Take:** Background layer count independence brings Chromium 159 into strict alignment with CSS Values and Units Module Level 4, ensuring computed values for background longhands retain author-declared comma-separated counts rather than repeating or truncating to match the image layer count. Because visual rendering relies on used values and remains completely unchanged, the update is widely welcomed as an overdue interoperability fix across the web platform. Full cross-browser consensus is now achieved, ending Chromium's long-standing status as the sole diverging engine.
+- **Executive Take:** Background layer count independence aligns Chromium with CSS Values and Units Module Level 4 by ensuring the computed value of background longhands retains the author-specified list length rather than repeating or truncating it to match background-image. Shipped enabled by default in Chrome and Edge 159, this change closes a long-standing engine discrepancy and establishes complete cross-browser consistency. Developer perception is positive, with community consensus welcoming the elimination of computed-style differences across rendering engines.
 
 ### Recommendations
-- Actionable Advice: Teams do not need to adjust production CSS rules, as background rendering logic is unaffected. However, engineers should audit test suites, CSS-in-JS libraries, and scripts that query getComputedStyle() to ensure they do not assume background longhand values collapse to the background-image length.
+- Actionable Advice: No updates to stylesheet authoring are necessary because the used value that handles visual rendering and painting remains unchanged. However, teams should review snapshot tests, CSS-in-JS libraries, and scripts querying getComputedStyle to ensure they do not expect background-position or other longhands to mirror the layer count of background-image.
 - Shipping enabled by default in Chrome 159. Developers can begin adopting in production with progressive feature detection.
 - Strong multi-vendor alignment across Chromium, Gecko, and WebKit indicating high likelihood of eventual web baseline.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
@@ -32,15 +32,19 @@ The behavior defined in the "Appendix A: Coordinating List-Valued Properties" of
 ## 📰 Ecosystem Blogs & Articles
 
 - [google.com](https://groups.google.com/a/chromium.org/g/blink-dev/c/eny3Exk0b8w/m/HiXscXadAgAJ) *(groups.google.com)*
-  > \*\*Background layer count independence\*\* is a CSS web-platform interoperability fix that aligns Chromium’s implementation of coordinating list properties with the \*\*CSS Values and Units Module Level 4 (Appendix A: Coordinating List-Valued Properties)\*...
+  > \*\*Background layer count independence\*\* addresses a long-standing discrepancy between Chromium and the CSS specification (specifically \*\*CSS Values and Units Module Level 4, Appendix A: Coordinating List-Valued Properties\*\*) Truncation and repetition...
 - [Stop Assuming Background Longhands Collapse to the Image Layer Count — Chrome 159 Keeps the Author List \| by Neo Tang \| Nov, 2026 \| Medium](https://medium.com/@tangweikun123/stop-assuming-background-longhands-collapse-to-the-image-layer-count-chrome-159-keeps-the-author-4aa55149f778) *(medium.com)*
-  > \*\*Background layer count independence\*\* is a CSS web-platform interoperability fix that aligns Chromium’s implementation of coordinating list properties with the \*\*CSS Values and Units Module Level 4 (Appendix A: Coordinating List-Valued Properties)\*...
+  > \*\*Background layer count independence\*\* addresses a long-standing discrepancy between Chromium and the CSS specification (specifically \*\*CSS Values and Units Module Level 4, Appendix A: Coordinating List-Valued Properties\*\*) \*\*The Problem:\*\* In CSS, ...
+- [chromestatus.com](https://chromestatus.com/feature/5144333908049920?gate=4988223456673792) *(chromestatus.com)*
+  > Introduced via Blink by Javier Fernandez (Igalia) under Chromium tracking bug \[#40855581\](https://issues.chromium.org/issues/40855581) Shipped enabled-by-default across Desktop, Android, iOS, and WebView
 - [Chrome 159 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/159) *(chromestatus.com)*
-  > \*\*The Core Behavior\*\*: When an author declares multiple comma-separated values on \`background-\*\` longhands (such as \`background-position\`, \`background-size\`, or \`background-repeat\`), the \*\*computed value\*\* now retains the exact number of comma-separa...
+  > Shipped enabled-by-default across Desktop, Android, iOS, and WebView It was categorized alongside other CSS standards fixes (such as \`AccentColor\`/\`AccentColorText\` and \`CSSImportRule.styleSheet\`)
+- [web.dev](https://web.dev/blog/web-platform-11-2026) *(web.dev)*
+  > Featured in the Chrome beta web platform monthly digest, highlighting the fix for web developers tracking platform interoperability
+- [polypane.app](https://polypane.app/experimental-web-platform-features) *(polypane.app)*
+  > Development monitors and blogs (e.g., \*Polypane's Experimental Features tracker\* and \*Swrice\*) flagged \`CSSBackgroundLayerCountIndependence\` as an under-the-hood interoperability win that eliminates cross-browser testing differences between Chromium ...
 - [Chrome 159 Beta: New Features & How to Test It (2026)](https://swrice.com/chrome-159-beta) *(swrice.com)*
-  > \*\*Computed vs. Used Values\*\*: Previously, Chromium repeated or truncated the computed lists of \`background-\*\` longhands to match the number of layers in \`background-image\` Highlighted alongside related CSS updates (such as \`CSSImportRule.styleSheet\` ...
-- [appspot.com](https://cr-status.appspot.com/feature/5144333908049920/activity) *(cr-status.appspot.com)*
-  > Tooling authors pointed out that developer-facing docs on MDN do not require conceptual overhauls because the visible painting rules remain the same, but documentation covering computed values and JavaScript property inspection will now reflect unifo...
+  > Development monitors and blogs (e.g., \*Polypane's Experimental Features tracker\* and \*Swrice\*) flagged \`CSSBackgroundLayerCountIndependence\` as an under-the-hood interoperability win that eliminates cross-browser testing differences between Chromium ...
 - [\[blink-dev\] Intent to Ship: Background layer count independence](http://www.mail-archive.com/blink-dev@chromium.org/msg17853.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Ship: Background layer count independence Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: Background layer count independence Chromestatus Mon, 26 Oct 2026 14:56:27 -0700 Contact emails \[email&#160;protected\] S...
 - [\[blink-dev\] Intent to Prototype: Background layer count independence](http://www.mail-archive.com/blink-dev@chromium.org/msg17365.html) *(mail-archive.com)*
@@ -55,16 +59,16 @@ The behavior defined in the "Appendix A: Coordinating List-Valued Properties" of
   > Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Chris Harrelson Tue, 27 Oct 2026 22:24:48 -0700 Actually I take that...
 - [Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence](http://www.mail-archive.com/blink-dev@chromium.org/msg17883.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Daniel Bratell Wed, 28 Oct 2026 07:56:22 -0700 LGTM2 (Adoption now a...
-- [Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence](http://www.mail-archive.com/blink-dev@chromium.org/msg17884.html) *(mail-archive.com)*
-  > Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Philip Jägenstedt Wed, 28 Oct 2026 08:15:52 -0700 LGTM3 assuming the...
 - [Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence](http://www.mail-archive.com/blink-dev@chromium.org/msg17893.html) *(mail-archive.com)*
-  > &lt;strong&gt;Makes the computed value of the background- longhands keep&lt;/strong&gt; the · number of comma-separated values the author specified, instead of
+  > Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Philip Jägenstedt Wed, 28 Oct 2026 13:59:17 -0700 If none of the fai...
+- [Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence](http://www.mail-archive.com/blink-dev@chromium.org/msg17884.html) *(mail-archive.com)*
+  > &lt;strong&gt;Makes the computed value of the background- longhands keep the number&lt;/strong&gt; · of comma-separated values the author specified, instead of repeating or
 - [Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence](http://www.mail-archive.com/blink-dev@chromium.org/msg17887.html) *(mail-archive.com)*
   > …/&lt;strong&gt;WebKit/: Shipped/Shipping (https://developer.apple.com/documentation/safari-technology-preview-release-notes/stp-release-246)&lt;/strong&gt; See the bug…
 - [CSS Values and Units Module Level 4](https://w3c.github.io/csswg-drafts/css-values-4) *(w3c.github.io)*
-  > A typical example is the &lt;strong&gt;list-valued background- properties, which can specify multiple background image layers&lt;/strong&gt;.
+  > …value list, which has, for each entry, a value from each property in the group; these are &lt;strong&gt;used together to define a single effect, such as a background image layer&lt;/strong&gt; or an animation.
 - [Microsoft Edge 159 web platform release notes (Dec. 10, 2026) - Microsoft Edge Developer documentation \| Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/release-notes/159) *(learn.microsoft.com · 2026-11-21T00:00:00)*
-  > …longhand properties, such as background-repeat and background-size, now &lt;strong&gt;keep the number of comma-separated values&lt;/strong&gt; that you specified.
+  > .hero { background-image: url(a.png), url(b.png), url(c.png); &lt;strong&gt;background-repeat: no-repeat, repeat&lt;/strong&gt;; } See also: background-image CSS…
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -84,35 +88,34 @@ The following external publications and discussions explicitly link to or cite t
   > Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Chris Harrelson Tue, 27 Oct 2026 22:24:48 -0700 Actually I...
 - [Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence](http://www.mail-archive.com/blink-dev@chromium.org/msg17883.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5144333908049920`)*
   > Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Daniel Bratell Wed, 28 Oct 2026 07:56:22 -0700 LGTM2 (Adop...
-- [Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence](http://www.mail-archive.com/blink-dev@chromium.org/msg17884.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5144333908049920`)*
-  > Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Philip Jägenstedt Wed, 28 Oct 2026 08:15:52 -0700 LGTM3 as...
+- [Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence](http://www.mail-archive.com/blink-dev@chromium.org/msg17893.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5144333908049920`)*
+  > Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Skip to site navigation (Press enter) Re: \[blink-dev\] Re: Intent to Ship: Background layer count independence Philip Jägenstedt Wed, 28 Oct 2026 13:59:17 -0700 If none ...
 
 ## 📚 Platform Documentation & Specifications
 
-- [CSS Values and Units Module Level 4](https://www.w3.org/TR/2023/WD-css-values-4-20230406) *(w3.org)*
-- [CSS Values and Units Module Level 4](https://www.w3.org/TR/2023/WD-css-values-4-20231218) *(w3.org)*
 - [CSS WG Blog – CSS Values and Units Level 4 WD Updated](https://www.w3.org/blog/CSS/2022/10/19/css-values-4-lcwd) *(w3.org)*
+- [Weekly hardening: close the 10-feature coverage gap, fix 3 broken demos, critique batch by PaulKinlan · Pull Request #25 · PaulKinlan/chrome-platform-showcase · GitHub](https://github.com/PaulKinlan/chrome-platform-showcase/pull/25) *(github.com)*
 - [\[css-values\]\[css-backgrounds\]\[css-animations\]\[css-transitions\]\[fill-stroke\] How to handle linked list-valued properties? · Issue #7164 · w3c/csswg-drafts · GitHub](https://github.com/w3c/csswg-drafts/issues/7164) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 64 result(s) found across 11 planned queries — **19 verified relevant**
+- **Brave Search:** 60 result(s) found across 11 planned queries — **18 verified relevant**
   - `"chromestatus.com/feature/5144333908049920" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (8 returned)
   - `"drafts.csswg.org/css-values-4" -site:drafts.csswg.org` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
   - `"Background layer count independence " API` — *Core feature API query* (8 returned)
   - `"Background layer count independence " (blog OR tutorial OR guide OR "how to use")` — *Community tutorials and developer blogs* (8 returned)
   - `"drafts.csswg" OR "comma-separated" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Background layer count independence " (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
-  - `"Background layer count independence " (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (5 returned)
-  - `"coordinating list-valued properties" css values background` — *Explores developer guides and articles explaining how CSS coordinating list properties calculate computed vs used values.* (8 returned)
-  - `getComputedStyle background-size background-image "computed value" comma` — *Finds code snippets demonstrating JavaScript computed style inspection of mismatched background layer lists.* (8 returned)
-  - `"Background layer count independence" Chrome OR Chromium status` — *Tracks Chromium intent to ship, release notes, and browser compatibility updates regarding background layer count independence.* (8 returned)
-  - `site:github.com/w3c/csswg-drafts "coordinating list-valued properties" OR "linked properties"` — *Discovers CSS Working Group specification debates, resolution notes, and vendor alignment issues around Appendix A.* (4 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 6 result(s) found — **5 verified relevant**
+  - `"Background layer count independence " (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (6 returned)
+  - `"coordinating list-valued properties" "background" CSS` — *Finds technical articles, spec guides, and web platform posts explaining the behavior of coordinating list properties across multi-layer CSS backgrounds.* (8 returned)
+  - `getComputedStyle "background-size" "background-image" comma list` — *Identifies JavaScript and CSS code examples inspecting computed values of comma-separated background longhands.* (8 returned)
+  - `"Background layer count independence" OR ("coordinating list-valued properties" Chrome)` — *Surfaces Chromium Intent to Ship threads, release notes, and tracker updates tracking Chrome alignment with WebKit and Gecko.* (8 returned)
+  - `site:github.com/w3c/csswg-drafts "coordinating list-valued properties" OR "linked-properties"` — *Discovers CSS Working Group discussions, specification debates, and resolutions regarding Appendix A behavior.* (4 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 7 result(s) found — **7 verified relevant**
 - **Twitter / X API v2:** *HTTP 402*
-- **Tweets found by web search:** 3 result(s) found — **0 verified relevant**
+- **Tweets found by web search:** 4 result(s) found — **0 verified relevant**
 - **Dev.to Community Blogs:** 2 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
 - **Standards Positions:** 0 result(s) found — **0 verified relevant**
@@ -121,14 +124,14 @@ The following external publications and discussions explicitly link to or cite t
 - **NPM Registry:** 6 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "background", shared with 0 other ChromeStatus feature(s)*
 - **Web Platform Tests (wpt.fyi):** *group "background": Chrome 99.4% passing (stable)*
-- **Sources cited by the AI synthesis:** 4 result(s) found — **3 verified relevant**
+- **Sources cited by the AI synthesis:** 6 result(s) found — **6 verified relevant**
 
 ### Content Inspected
 
 - **Specification:** ✔ Formally verified
 - **Explainers:** 0 document(s) analyzed
 - **Standards Discussion Comments:** 0 engineer comment(s) read
-- **Web Page Excerpts Ingested:** 9 page(s)
+- **Web Page Excerpts Ingested:** 8 page(s)
 
 ## Useful Links
 

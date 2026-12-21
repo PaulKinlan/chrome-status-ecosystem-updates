@@ -1,6 +1,6 @@
 # ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests
 
-> **Report Week:** 2026-W51 | **Milestone:** Chrome 159 | **Category:** Enabled by default
+> **Report Week:** 2026-W52 | **Milestone:** Chrome 159 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,43 +12,41 @@ In Service Worker Navigation Preload (event.preloadResponse), Chromium already d
 
 ## Ecosystem Status
 
-- **Momentum:** Moderate (+30 points since 2026-11-16; footprint 120 points)
+- **Momentum:** Moderate (+20 points since 2026-11-16; footprint 110 points)
 - **Standards Alignment:** Chromium-Led
 - **Sentiment:** Cautiously Optimistic
-- **Executive Take:** Chrome 159 ships a targeted behavioral refinement to the Service Worker Static Routing API that rejects cancelled deduplicated network requests with a distinct TypeError string instead of generic 'Failed to fetch' errors under 'race-network-and-fetch-handler'. This change directly mirrors the legacy Service Worker Navigation Preload behavior to solve real-world telemetry noise when requests are cancelled before settling. While shipped directly via Chromium's web-compatibility process, cross-browser availability for the broader Static Routing feature set remains limited.
+- **Executive Take:** Shipped enabled by default in Chromium 159 across Google Chrome and Microsoft Edge, this refinement replaces the generic TypeError("Failed to fetch") with an explicit cancellation message when deduplicated race-network-and-fetch-handler requests abort before headers settle. The update mirrors existing Service Worker Navigation Preload behavior to prevent false-positive error reporting during offline fallback races. However, it remains a Chromium-specific behavioral adjustment, with overall cross-engine interoperability for the static routing specification still in limited availability.
 
 ### Recommendations
-- Actionable Advice: Web teams adopting 'race-network-and-fetch-handler' should progressively enhance their telemetry filters by checking for this new cancellation substring alongside existing Navigation Preload cancellation strings. However, developers must avoid tying critical offline fallback control flow strictly to error message strings, keeping generic TypeError handling intact for cross-browser reliability.
+- Actionable Advice: Teams migrating from Navigation Preload to Static Routing can immediately leverage this message in telemetry filters to silence expected race-cancellation noise in Chromium browsers. Because Safari and Firefox do not emit this distinct message, always write defensive error handlers that treat string matching as a progressive diagnostic enhancement rather than hard branching logic.
 - Shipping enabled by default in Chrome 159. Developers can begin adopting in production with progressive feature detection.
 - Non-Chromium browser engines (WebKit/Gecko) have not formally signaled support. Wrap calls in conditional feature checks.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [appspot.com](https://cr-status.appspot.com/feature/5124748525830144?gate=6357574193643520) *(cr-status.appspot.com)*
-  > When using the \*\*Service Worker Static Routing API\*\* with the \`race-network-and-fetch-handler\` source, Chromium initiates the network request simultaneously with invoking the Service Worker’s fetch handler If the fetch handler also executes \`fetch(ev...
-- [appspot.com](https://img784-dot-cr-status.appspot.com/feature/5124748525830144/activity) *(img784-dot-cr-status.appspot.com)*
-  > \*\*Scope:\*\* The error is only exposed internally within the Service Worker’s \`fetch(event.request)\` call and does not change IDL definitions or outer page APIs
-- [Static routing race-network-and-fetch-handler breaks request handling after service worker boot \[351796122\] - Chromium](https://issues.chromium.org/issues/351796122) *(issues.chromium.org)*
-  > \*\*Chromium Issue Tracker (Issue 351796122 & 340949948):\*\* \*Static routing race-network-and-fetch-handler breaks request handling after service worker boot\* Developers testing edge cases with \`race-network-and-fetch-handler\` observed race condition ca...
+- [Microsoft Edge 159 web platform release notes (Dec. 10, 2026) - Microsoft Edge Developer documentation \| Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/release-notes/159) *(learn.microsoft.com)*
+  > When \`fetch(event.request)\` is called within the handler, Chromium deduplicates the network request rather than making a duplicate call Previously, if that raced network request was aborted before response headers arrived (\`net::ERR\_ABORTED\`)—for ins...
+- [Chrome 159 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/159) *(chromestatus.com)*
+  > This behavior mirrors Service Worker Navigation Preload (\`event.preloadResponse\`) and enables service workers to differentiate expected, pre-settlement race cancellations from genuine network failures without introducing any new IDL or specification ...
+- [appspot.com](https://chromiumdash.appspot.com/commit/e825fb43d6f9d1e994a5dcf3c45df0f3437097d1) *(chromiumdash.appspot.com)*
+  > The change was implemented in Blink’s \`FetchManager::Loader::DidFail()\` under the feature flag \`kServiceWorkerRaceNetworkRequestAbortedErrorMessage\`
+- [googlesource.com](https://chromium.googlesource.com/chromium/src/+/master/third_party/blink/common/features.cc) *(chromium.googlesource.com)*
+  > The change was implemented in Blink’s \`FetchManager::Loader::DidFail()\` under the feature flag \`kServiceWorkerRaceNetworkRequestAbortedErrorMessage\` Chromium commits indicate this dedicated message serves to align static routing race mechanics with n...
 - [\[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests](http://www.mail-archive.com/blink-dev@chromium.org/msg17995.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinc...
 - [Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests](http://www.mail-archive.com/blink-dev@chromium.org/msg18002.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing:...
-- [Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests](http://www.mail-archive.com/blink-dev@chromium.org/msg17996.html) *(mail-archive.com)*
-  > Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing:...
 - [Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests](http://www.mail-archive.com/blink-dev@chromium.org/msg17998.html) *(mail-archive.com)*
+  > Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing:...
+- [Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests](http://www.mail-archive.com/blink-dev@chromium.org/msg17996.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing:...
 - [Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests](http://www.mail-archive.com/blink-dev@chromium.org/msg18000.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing:...
 - [Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests](http://www.mail-archive.com/blink-dev@chromium.org/msg18001.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing:...
-- [Chrome 159 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/159) *(chromestatus.com · 2026-12-08T14:17:39)*
-  > …with &#x27;race-network-and-fetch-handler&#x27; and calls fetch(event.request) inside its fetch handler, &lt;strong&gt;Chromium deduplicates the network request&lt;/strong&gt;.
-- [blink-dev - Google Groups](https://groups.google.com/a/chromium.org/g/blink-dev) *(groups.google.com)*
-  > Intent to Ship: &lt;strong&gt;ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests&lt;/strong&gt;
-- [Google Chrome 159.0 (160.0 Bêta, 161.0 Dev & Canary) — n’1fo\[r-matik\]](https://www.n1fo.fr/telechargements/navigateurs-internet/google-chrome) *(n1fo.fr)*
-  > Enabled by default: ServiceWorker Static Routing: &lt;strong&gt;Distinct TypeError&lt;/strong&gt; message for &lt;strong&gt;cancelled race-network-and-fetch-handler fetch() requests&lt;/strong&gt;
+- [Google Chrome 159.0 (161.0 Bêta & Dev, 162.0 Canary) — n’1fo\[r-matik\]](https://www.n1fo.fr/telechargements/navigateurs-internet/google-chrome) *(n1fo.fr)*
+  > Enabled by default: &lt;strong&gt;ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests&lt;/strong&gt;
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -58,9 +56,9 @@ The following external publications and discussions explicitly link to or cite t
   > \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests Skip to site navigation (Press enter) \[blink-dev\] Intent to Ship: ServiceWorker Static Routin...
 - [Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests](http://www.mail-archive.com/blink-dev@chromium.org/msg18002.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5124748525830144`)*
   > Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: ServiceWorker Stati...
-- [Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests](http://www.mail-archive.com/blink-dev@chromium.org/msg17996.html) *(mail-archive.com)* *(Cites: `https://crbug.com/584504247`)*
-  > Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: ServiceWorker Stati...
 - [Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests](http://www.mail-archive.com/blink-dev@chromium.org/msg17998.html) *(mail-archive.com)* *(Cites: `https://crbug.com/584504247`)*
+  > Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: ServiceWorker Stati...
+- [Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests](http://www.mail-archive.com/blink-dev@chromium.org/msg17996.html) *(mail-archive.com)* *(Cites: `https://crbug.com/584504247`)*
   > Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: ServiceWorker Stati...
 - [Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests](http://www.mail-archive.com/blink-dev@chromium.org/msg18000.html) *(mail-archive.com)* *(Cites: `https://crbug.com/584504247`)*
   > Re: \[blink-dev\] Intent to Ship: ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: ServiceWorker Stati...
@@ -71,20 +69,20 @@ The following external publications and discussions explicitly link to or cite t
 
 ### Searches Executed
 
-- **Brave Search:** 54 result(s) found across 12 planned queries — **10 verified relevant**
+- **Brave Search:** 49 result(s) found across 12 planned queries — **9 verified relevant**
   - `"chromestatus.com/feature/5124748525830144" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (2 returned)
   - `"crbug.com/584504247" -site:crbug.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (6 returned)
   - `"w3c.github.io/ServiceWorker" -site:w3c.github.io` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
-  - `"ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests" API` — *Core feature API query* (5 returned)
+  - `"ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests" API` — *Core feature API query* (4 returned)
   - `"ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests" (blog OR tutorial OR guide OR "how to use")` — *Community tutorials and developer blogs* (8 returned)
   - `"event.request" OR "event.respondwith" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"ServiceWorker Static Routing: Distinct TypeError message for cancelled race-network-and-fetch-handler fetch() requests" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"The service worker race-network-and-fetch-handler request was cancelled" OR "race-network-and-fetch-handler"` — *Find implementation snippets, tests, and code reviews handling the distinct TypeError cancellation message in Service Worker Static Routing.* (8 returned)
-  - `"race-network-and-fetch-handler" ("navigation preload" OR "preloadResponse") "service worker"` — *Discover developer guides and technical write-ups covering migration from Navigation Preload to Static Routing race mode.* (8 returned)
-  - `"Intent to Ship" "race-network-and-fetch-handler" ("TypeError" OR "Blink")` — *Track official browser vendor intent threads, Chromium release milestones, and standards adoption status.* (8 returned)
-  - `"race-network-and-fetch-handler" ("ERR_ABORTED" OR "Failed to fetch") telemetry OR error` — *Uncover developer discussions and bug reports regarding telemetry false positives and pre-settlement race cancellations.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 8 result(s) found — **3 verified relevant**
+  - `"race-network-and-fetch-handler" "was cancelled before 'fetch()' settled" OR "Intent to Ship"` — *Finds Chromium blink-dev Intent to Ship threads, browser release notes, and commit logs introducing the refined TypeError message.* (6 returned)
+  - `"race-network-and-fetch-handler" "addRoutes" "fetch(event.request)"` — *Locates real-world JavaScript code examples demonstrating ServiceWorker static routing rules combined with fetch handler request deduplication.* (8 returned)
+  - `"race-network-and-fetch-handler" ("navigation preload" OR "preloadResponse") ("Failed to fetch" OR TypeError)` — *Surfaces technical articles and migration guides comparing error handling behaviors between Navigation Preload and Static Routing.* (7 returned)
+  - `"race-network-and-fetch-handler" ("ERR_ABORTED" OR "Failed to fetch") (telemetry OR sentry OR error)` — *Discovers web developer discussions, issues, and sentiment regarding client-side telemetry noise and false-positive network error alerts.* (8 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 9 result(s) found — **4 verified relevant**
 - **Twitter / X API v2:** *HTTP 402*
 - **Dev.to Community Blogs:** 1 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
@@ -94,13 +92,14 @@ The following external publications and discussions explicitly link to or cite t
 - **NPM Registry:** 0 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "service-workers-static-routes", shared with 0 other ChromeStatus feature(s)*
 - **Web Platform Tests (wpt.fyi):** *group "service-workers-static-routes" has no test results*
+- **Sources cited by the AI synthesis:** 5 result(s) found — **2 verified relevant**
 
 ### Content Inspected
 
 - **Specification:** ✔ Formally verified
 - **Explainers:** 1 document(s) analyzed
 - **Standards Discussion Comments:** 0 engineer comment(s) read
-- **Web Page Excerpts Ingested:** 8 page(s)
+- **Web Page Excerpts Ingested:** 11 page(s)
 
 ## Useful Links
 

@@ -1,6 +1,6 @@
 # Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize
 
-> **Report Week:** 2026-W51 | **Milestone:** Chrome 160 | **Category:** Enabled by default
+> **Report Week:** 2026-W52 | **Milestone:** Chrome 160 | **Category:** Enabled by default
 
 ## Overview
 
@@ -12,13 +12,13 @@ Web Bluetooth applications currently cannot determine the largest payload accept
 
 ## Ecosystem Status
 
-- **Momentum:** Emerging (no earlier number to compare with yet; footprint 310 points)
+- **Momentum:** Quiet (0 points since 2026-11-30; footprint 360 points)
 - **Standards Alignment:** Chromium-Led
 - **Sentiment:** Cautiously Optimistic
-- **Executive Take:** The BluetoothRemoteGATTServer.maxWriteWithoutResponseSize property and its companion event dynamically expose negotiated ATT MTU write limits, solving a long-standing Web Bluetooth bottleneck where apps were forced into 20-byte chunking. Chromium is shipping this feature alongside upgrading the GATT server to an EventTarget, but the capability remains confined exclusively to Chromium-based browsers. Engine consensus is nonexistent as Mozilla and Apple continue their broad opposition to Web Bluetooth on privacy and device security grounds.
+- **Executive Take:** Shipping enabled by default in Chromium browsers including Chrome 160 and Microsoft Edge 160, BluetoothRemoteGATTServer.maxWriteWithoutResponseSize resolves the historic BLE '20-byte wall' by directly exposing the negotiated ATT payload capacity for unacknowledged writes. IoT and web-hardware developers strongly favor the feature for unlocking high-throughput data transfer without fragile platform heuristics. However, overall web engine consensus remains deeply fractured because Safari and Firefox maintain standing objections to the broader Web Bluetooth specification.
 
 ### Recommendations
-- Actionable Advice: Developers should adopt this API via feature detection and progressive enhancement, listening for the change event and using the dynamic payload size when available while maintaining a 20-byte chunking fallback for older Chrome versions or alternate environments. Teams targeting multi-engine web experiences must continue to treat Web Bluetooth as an optional enhancement or rely on native wrappers outside Chromium.
+- Actionable Advice: Teams targeting Web Bluetooth in production should implement progressive enhancement, querying maxWriteWithoutResponseSize when present and listening to maxwritewithoutresponsesizechanged while keeping a safe 20-byte chunking fallback for older environments. Because Web Bluetooth remains unavailable in Firefox and Safari, this optimization should be paired with user messaging or alternative native bridges for non-Chromium users.
 - Shipping enabled by default in Chrome 160. Developers can begin adopting in production with progressive feature detection.
 - Non-Chromium browser engines (WebKit/Gecko) have not formally signaled support. Wrap calls in conditional feature checks.
 - No verified standalone runtime polyfill available; design progressive enhancement fallbacks for non-supporting browsers.
@@ -32,17 +32,29 @@ Web Bluetooth applications currently cannot determine the largest payload accept
 *group-level data: web-features [`web-bluetooth`](https://webstatus.dev/features/web-bluetooth), shared with 12 other ChromeStatus features*
 
 - Share of tests passing in the web-features group `web-bluetooth` on [wpt.fyi](https://wpt.fyi/results?q=feature:web-bluetooth) (via webstatus.dev) — stable: Chrome 0.6% · Edge 3.2% · Firefox 0.6% · Safari 0.6%; experimental: Chrome 100% · Edge 4.5% · Firefox 0.6% · Safari 0.6%
-- **Chrome usage:** 0.000004% of page loads ([use counter](https://chromestatus.com/metrics/webfeature/timeline/popularity/105))
+- **Chrome usage:** 0.000003% of page loads ([use counter](https://chromestatus.com/metrics/webfeature/timeline/popularity/105))
 - **Mozilla:** negative ([standards position](https://github.com/mozilla/standards-positions/issues/95))
 
 ## 📰 Ecosystem Blogs & Articles
 
-- [januschka.com](https://www.januschka.com/chromium-webbluetooth-mtu.html) *(januschka.com)*
-  > Subtracting the 3-byte ATT header leaves an effective maximum payload of \*\*20 bytes\*\* for unacknowledged writes (\`writeValueWithoutResponse()\`) While modern BLE stacks negotiate larger ATT MTUs behind the scenes (often up to 517 bytes), Web Bluetooth...
+- [appspot.com](https://img464-dot-cr-status.appspot.com) *(img464-dot-cr-status.appspot.com)*
+  > Recent developer publications, platform release notes, and author blogs highlight the release and implementation of \*\*\`BluetoothRemoteGATTServer.maxWriteWithoutResponseSize\`\*\* (shipping enabled by default in \*\*Chrome 160\*\* and \*\*Microsoft Edge 160\*\*)
+- [microsoft.com](https://learn.microsoft.com/pt-br/microsoft-edge/web-platform/release-notes/160) *(learn.microsoft.com)*
+  > Recent developer publications, platform release notes, and author blogs highlight the release and implementation of \*\*\`BluetoothRemoteGATTServer.maxWriteWithoutResponseSize\`\*\* (shipping enabled by default in \*\*Chrome 160\*\* and \*\*Microsoft Edge 160\*\*)...
+- [Web Bluetooth: How Large Can a Write Be? - Helmut Januschka](https://www.januschka.com/chromium-webbluetooth-mtu.html) *(januschka.com)*
+  > \*\*The Problem ("The 20-Byte Wall"):\*\* In Bluetooth Low Energy (BLE), the default ATT Maximum Transmission Unit (MTU) is 23 bytes, leaving only 20 bytes for payload after subtracting the 3-byte ATT header Although modern devices negotiate significantl...
 - [google.com](https://groups.google.com/a/chromium.org/g/blink-dev/c/ssx-gmg5l3c/m/IxPDhdrIDwAJ) *(groups.google.com)*
-  > As a result, developers were forced to hard-code conservative 20-byte chunking or risk unpredictable write errors and silent truncation across OS platforms (notably Windows and Android) Discusses the complexity of normalizing OS-level Bluetooth stack...
+  > Developers were forced to defensively hardcode 20-byte chunks, use unreliable platform heuristics, or risk silent truncation and unhandled GATT errors (notably on Windows) \*\*Cross-Platform Challenges:\*\* Unpacks how different operating systems (CoreBl...
+- [google.com](https://groups.google.com/a/chromium.org/g/blink-dev/c/QM8hDCKgjN0/m/aWFV3Ud2CQAJ) *(groups.google.com)*
+  > \*\*\`maxwritewithoutresponsesizechanged\` event\*\*: Dispatched on \`BluetoothRemoteGATTServer\` (which was updated to inherit from \`EventTarget\`) whenever the underlying OS signals an MTU renegotiation or update \*\*Source:\*\* W3C / Web Bluetooth Community Gr...
+- [web.dev](https://web.dev/blog/web-platform-11-2026) *(web.dev)*
+  > \*\*Source:\*\* \*web.dev — "New to the web platform"\* and \*Chrome 160 Release Notes / Chrome Platform Status\* Listed as a key addition to the Web Bluetooth suite in Chrome 160
+- [Chrome 160 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/160) *(chromestatus.com)*
+  > \*\*Source:\*\* \*web.dev — "New to the web platform"\* and \*Chrome 160 Release Notes / Chrome Platform Status\* Listed as a key addition to the Web Bluetooth suite in Chrome 160
+- [microsoft.com](https://learn.microsoft.com/es-es/microsoft-edge/web-platform/release-notes/160) *(learn.microsoft.com)*
+  > Documents the addition of \`maxWriteWithoutResponseSize\` on the \`BluetoothRemoteGATTServer\` interface alongside its companion event \`maxwritewithoutresponsesizechanged\` Instructs developers targeting Edge to replace hardcoded 20-byte slicing loops wit...
 - [chromestatus.com](https://chromestatus.com/feature/5138797158334464) *(chromestatus.com)*
-  > \*\*Prerequisite Feature:\*\* To support the \`maxwritewithoutresponsesizechanged\` event, \`BluetoothRemoteGATTServer\` has been updated to inherit from \`EventTarget\` (tracked separately under Chrome Status feature 5138797158334464) \*Web Bluetooth: Make Blu...
+  > \*\*Two-Part Delivery:\*\* Explains that shipping required an architectural prerequisite: making \`BluetoothRemoteGATTServer\` an instance of \`EventTarget\` so it could natively listen for \`maxwritewithoutresponsesizechanged\`
 - [\[blink-dev\] Intent to Prototype: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize](http://www.mail-archive.com/blink-dev@chromium.org/msg17314.html) *(mail-archive.com)*
   > \[blink-dev\] Intent to Prototype: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Skip to site navigation (Press enter) \[blink-dev\] Intent to Prototype: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Helmut J...
 - [Re: \[blink-dev\] Intent to Ship: Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget](http://www.mail-archive.com/blink-dev@chromium.org/msg17603.html) *(mail-archive.com)*
@@ -55,22 +67,18 @@ Web Bluetooth applications currently cannot determine the largest payload accept
   > Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Philip Jäg...
 - [Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize](http://www.mail-archive.com/blink-dev@chromium.org/msg17914.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Helmut Jan...
-- [Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize](http://www.mail-archive.com/blink-dev@chromium.org/msg18017.html) *(mail-archive.com)*
-  > Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Helmut Jan...
 - [Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize](http://www.mail-archive.com/blink-dev@chromium.org/msg17820.html) *(mail-archive.com)*
   > Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Chris Harr...
+- [Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize](http://www.mail-archive.com/blink-dev@chromium.org/msg18017.html) *(mail-archive.com)*
+  > Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Helmut Jan...
 - [Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize](http://www.mail-archive.com/blink-dev@chromium.org/msg17823.html) *(mail-archive.com)*
   > Developers can use the Console, ... for &gt;&gt; maxwritewithoutresponsesizechanged. No dedicated DevTools panel or protocol &gt;&gt; support is required.
 - [Chrome Release 160](https://chromestatuslite.com) *(chromestatuslite.com)*
   > A maxwritewithoutresponsesizechanged event notifies applications when Chrome observes the value change, allowing applications to size chunks without assuming a 20-byte limit.
-- [Chrome 160 Release Notes - Chrome Platform Status](https://chromestatus.com/release-notes/160) *(chromestatus.com)*
-  > A maxwritewithoutresponsesizechanged event notifies applications when Chrome observes the value change, allowing applications to size chunks without…
+- [Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize](http://www.mail-archive.com/blink-dev@chromium.org/msg17841.html) *(mail-archive.com)*
+  > &lt;strong&gt;Adds BluetoothRemoteGATTServer.maxWriteWithoutResponseSize&lt;/strong&gt;, which · Filed: https://github.com/mozilla/standards-positions/issues/1473 will update feature entry as soon theres a response.
 - [Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize](http://www.mail-archive.com/blink-dev@chromium.org/msg17935.html) *(mail-archive.com)*
-  > Skip to site navigation (Press enter) · Re: \[blink-dev\] Intent to Ship: Web Bluetooth: &lt;strong&gt;BluetoothRemoteGATTServer&lt;/strong&gt;.&lt;strong&gt;maxWriteWithoutResponseSize&lt;/strong&gt; · Rick Byers Wed, 04 Nov 2026 09:14:06 -0800 ·…
-- [Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize](http://www.mail-archive.com/blink-dev@chromium.org/msg17859.html) *(mail-archive.com)*
-  > reports the &lt;strong&gt;largest payload that writeValueWithoutResponse() can send&lt;/strong&gt; in · Skip to site navigation (Press enter) · Re: \[blink-dev\] Intent to Ship: Web Bluetooth…
-- [Chrome Platform Status](https://img480-dot-cr-status.appspot.com/feature/5177569273053184?gate=6176654583005184) *(img480-dot-cr-status.appspot.com)*
-  > Chrome Platform Status
+  > https://pr-&lt;strong&gt;preview&lt;/strong&gt;.s3.amazonaws.com/hjanuschka/web-bluetooth/pull/672.html#dom-&lt;strong&gt;bluetoothremotegattserver-maxwritewithoutresponsesize&lt;/strong&gt;
 
 ## 🔗 Inbound Citations & Reverse Links
 
@@ -78,10 +86,10 @@ The following external publications and discussions explicitly link to or cite t
 
 - [\[blink-dev\] Intent to Prototype: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize](http://www.mail-archive.com/blink-dev@chromium.org/msg17314.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5177569273053184`)*
   > \[blink-dev\] Intent to Prototype: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Skip to site navigation (Press enter) \[blink-dev\] Intent to Prototype: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSiz...
-- [Web Bluetooth: maxWriteWithoutResponseSize · Issue #1810 · GoogleChrome/modern-web-guidance-src · GitHub](https://github.com/GoogleChrome/modern-web-guidance-src/issues/1810) *(github.com · 2026-10-09T21:14:08)* *(Cites: `https://chromestatus.com/feature/5177569273053184`)*
-  > Web Bluetooth: maxWriteWithoutResponseSize · Issue #1810 · GoogleChrome/modern-web-guidance-src · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload t...
 - [Document Web Bluetooth maximum write-without-response size by hjanuschka · Pull Request #46081 · mdn/content · GitHub](https://github.com/mdn/content/pull/46081) *(github.com)* *(Cites: `https://chromestatus.com/feature/5177569273053184`)*
   > Document Web Bluetooth maximum write-without-response size by hjanuschka · Pull Request #46081 · mdn/content · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or win...
+- [Web Bluetooth: maxWriteWithoutResponseSize · Issue #1810 · GoogleChrome/modern-web-guidance-src · GitHub](https://github.com/GoogleChrome/modern-web-guidance-src/issues/1810) *(github.com · 2026-10-09T21:14:08)* *(Cites: `https://chromestatus.com/feature/5177569273053184`)*
+  > Web Bluetooth: maxWriteWithoutResponseSize · Issue #1810 · GoogleChrome/modern-web-guidance-src · GitHub Skip to content Navigation Menu Sign in Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload t...
 - [Re: \[blink-dev\] Intent to Ship: Web Bluetooth: Make BluetoothRemoteGATTServer an EventTarget](http://www.mail-archive.com/blink-dev@chromium.org/msg17603.html) *(mail-archive.com)* *(Cites: `https://chromestatus.com/feature/5177569273053184`)*
   > this is a &quot;formal&quot; feature, its a formal necessity for proceeding with · &lt;strong&gt;https://chromestatus.com/feature/5177569273053184&lt;/strong&gt;
 - [\[web-bluetooth\] Pull Request: Add BluetoothRemoteGATTCharacteristic.getMTU() from Helmut Januschka via GitHub on 2026-06-18 (public-web-bluetooth-log@w3.org from June 2026)](https://lists.w3.org/Archives/Public/public-web-bluetooth-log/2026Jun/0012.html) *(lists.w3.org)* *(Cites: `https://github.com/WebBluetoothCG/web-bluetooth/pull/672`)*
@@ -102,16 +110,15 @@ The following external publications and discussions explicitly link to or cite t
   > Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize ...
 - [Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize](http://www.mail-archive.com/blink-dev@chromium.org/msg17914.html) *(mail-archive.com)* *(Cites: `https://pr-preview.s3.amazonaws.com/hjanuschka/web-bluetooth/pull/672.html#dom-bluetoothremotegattserver-maxwritewithoutresponsesize`)*
   > Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize ...
-- [Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize](http://www.mail-archive.com/blink-dev@chromium.org/msg18017.html) *(mail-archive.com)* *(Cites: `https://pr-preview.s3.amazonaws.com/hjanuschka/web-bluetooth/pull/672.html#dom-bluetoothremotegattserver-maxwritewithoutresponsesize`)*
-  > Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize ...
 - [Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize](http://www.mail-archive.com/blink-dev@chromium.org/msg17820.html) *(mail-archive.com)* *(Cites: `https://pr-preview.s3.amazonaws.com/hjanuschka/web-bluetooth/pull/672.html#dom-bluetoothremotegattserver-maxwritewithoutresponsesize`)*
+  > Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize ...
+- [Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize](http://www.mail-archive.com/blink-dev@chromium.org/msg18017.html) *(mail-archive.com)* *(Cites: `https://pr-preview.s3.amazonaws.com/hjanuschka/web-bluetooth/pull/672.html#dom-bluetoothremotegattserver-maxwritewithoutresponsesize`)*
   > Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize Skip to site navigation (Press enter) Re: \[blink-dev\] Intent to Ship: Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize ...
 
 ## 📚 Platform Documentation & Specifications
 
-- [github.com](https://github.com/whatwg/bluetooth/issues/383) *(github.com)*
-- [Web Bluetooth: maxWriteWithoutResponseSize · Issue #1810 · GoogleChrome/modern-web-guidance-src · GitHub](https://github.com/GoogleChrome/modern-web-guidance-src/issues/1810) *(github.com)*
 - [Document Web Bluetooth maximum write-without-response size by hjanuschka · Pull Request #46081 · mdn/content · GitHub](https://github.com/mdn/content/pull/46081) *(github.com)*
+- [Web Bluetooth: maxWriteWithoutResponseSize · Issue #1810 · GoogleChrome/modern-web-guidance-src · GitHub](https://github.com/GoogleChrome/modern-web-guidance-src/issues/1810) *(github.com)*
 - [\[web-bluetooth\] Pull Request: Add BluetoothRemoteGATTCharacteristic.getMTU() from Helmut Januschka via GitHub on 2026-06-18 (public-web-bluetooth-log@w3.org from June 2026)](https://lists.w3.org/Archives/Public/public-web-bluetooth-log/2026Jun/0012.html) *(lists.w3.org)*
 - [Re: \[web-bluetooth\] Add BluetoothRemoteGATTCharacteristic.getMTU() (#672) from Helmut Januschka via GitHub on 2026-06-19 (public-web-bluetooth-log@w3.org from June 2026)](https://lists.w3.org/Archives/Public/public-web-bluetooth-log/2026Jun/0014.html) *(lists.w3.org)*
 - [Re: \[web-bluetooth\] Add BluetoothRemoteGATTCharacteristic.getMTU() (#672) from David Lechner via GitHub on 2026-06-23 (public-web-bluetooth-log@w3.org from June 2026)](https://lists.w3.org/Archives/Public/public-web-bluetooth-log/2026Jun/0016.html) *(lists.w3.org)*
@@ -120,12 +127,14 @@ The following external publications and discussions explicitly link to or cite t
 - [Add BluetoothRemoteGATTServer.maxWriteWithoutResponseSize by hjanuschka · Pull Request #672 · whatwg/bluetooth · GitHub](https://github.com/whatwg/bluetooth/pull/672) *(github.com)*
 - [Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize · Issue #1473 · mozilla/standards-positions · GitHub](https://github.com/mozilla/standards-positions/issues/1473) *(github.com)*
 - [Fix Chromium issue 40686244: expose the negotiated MTU to Web Bluetooth via maxWriteWithoutResponseSize · Issue #165 · Supporters-Of-Chromium-Based-Browsers/Bug-Bounty-Program](https://github.com/Supporters-Of-Chromium-Based-Browsers/Bug-Bounty-Program/issues/165) *(github.com)*
+- [feat(bindings): link a browser to a phone or a board over Web Bluetooth by bahdotsh · Pull Request #637 · Offline-Protocol/offline-protocol-sdk · GitHub](https://github.com/Offline-Protocol/offline-protocol-sdk/pull/637) *(github.com)*
+- [\[testdriver\] Add test\_driver.bidi.bluetooth.simulate\_gatt\_mtu\_change by hjanuschka · Pull Request #64568 · web-platform-tests/wpt · GitHub](https://github.com/web-platform-tests/wpt/pull/64568) *(github.com)*
 
 ## 🔍 Investigation Audit Trail
 
 ### Searches Executed
 
-- **Brave Search:** 34 result(s) found across 13 planned queries — **23 verified relevant**
+- **Brave Search:** 37 result(s) found across 12 planned queries — **26 verified relevant**
   - `"chromestatus.com/feature/5177569273053184" -site:chromestatus.com` *(Reverse Citation)* — *Inbound citations linking to ChromeStatus entry* (4 returned)
   - `"github.com/WebBluetoothCG/web-bluetooth/pull/672" -site:github.com` *(Reverse Citation)* — *Inbound citations linking to Explainer* (8 returned)
   - `"pr-preview.s3.amazonaws.com/hjanuschka/web-bluetooth/pull/672.html" -site:pr-preview.s3.amazonaws.com` *(Reverse Citation)* — *Inbound citations linking to Specification* (8 returned)
@@ -134,12 +143,11 @@ The following external publications and discussions explicitly link to or cite t
   - `"bluetoothremotegattserver.maxwritewithoutresponsesize" OR "chromestatus.com" (javascript OR web OR css)` — *Code syntax and WebIDL method usage* (8 returned)
   - `"Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize" (adoption OR shipping OR "developer preview" OR PWA)` — *Ecosystem adoption and developer sentiment* (8 returned)
   - `"Web Bluetooth: BluetoothRemoteGATTServer.maxWriteWithoutResponseSize" (site:x.com OR site:twitter.com)` — *Twitter / X developer sentiment and commentary* (8 returned)
-  - `"maxWriteWithoutResponseSize" "writeValueWithoutResponse"` — *Finds concrete JavaScript code examples demonstrating how to read maxWriteWithoutResponseSize and send chunked GATT packets using writeValueWithoutResponse.* (8 returned)
-  - `"Web Bluetooth" "maxWriteWithoutResponseSize" (MTU OR throughput OR chunk OR chunking)` — *Surfaces developer guides and blog posts explaining how to optimize Web Bluetooth throughput and payload chunking beyond the default 20-byte limit.* (8 returned)
-  - `"maxWriteWithoutResponseSize" ("Chrome" OR "Chromium") ("Intent to Ship" OR "shipped" OR "status")` — *Identifies browser release announcements, Chrome Platform Status tracking, and Intent to Ship threads for the new property.* (8 returned)
-  - `site:github.com "WebBluetoothCG/web-bluetooth" ("maxWriteWithoutResponseSize" OR "maxwritewithoutresponsesizechanged")` — *Retrieves discussions, pull requests, and developer feedback on the Web Bluetooth Community Group repository regarding GATT payload sizing.* (6 returned)
-  - `"maxwritewithoutresponsesizechanged" OR "addEventListener('maxwritewithoutresponsesizechanged'"` — *Locates code snippets showing how to dynamically react to GATT MTU or write-buffer size changes using the event listener.* (8 returned)
-- **Google Search Grounding (gemini-3.8-flash):** 8 result(s) found — **4 verified relevant**
+  - `"maxWriteWithoutResponseSize" "writeValueWithoutResponse" (javascript OR github)` — *Finds code samples and repositories utilizing maxWriteWithoutResponseSize alongside writeValueWithoutResponse for chunked data transfers.* (8 returned)
+  - `"Web Bluetooth" ("maxWriteWithoutResponseSize" OR "maxwritewithoutresponsesizechanged") (MTU OR throughput)` — *Discovers articles and developer guides detailing how to optimize Web Bluetooth throughput beyond the default 20-byte limit.* (8 returned)
+  - `"BluetoothRemoteGATTServer" "maxWriteWithoutResponseSize" ("intent to ship" OR chromestatus OR "Chrome")` — *Identifies Chromium announcements, intent-to-ship signals, and platform release notes tracking browser implementation.* (8 returned)
+  - `site:github.com ("WebBluetoothCG/web-bluetooth" OR "web-bluetooth") "maxWriteWithoutResponseSize"` — *Surfaces standards discussions, spec feedback, and issues within the W3C Web Bluetooth Community Group repository.* (7 returned)
+- **Google Search Grounding (gemini-3.8-flash):** 11 result(s) found — **9 verified relevant**
 - **Twitter / X API v2:** *HTTP 402*
 - **Dev.to Community Blogs:** 0 result(s) found — **0 verified relevant**
 - **Hacker News Algolia:** 0 result(s) found — **0 verified relevant**
@@ -149,14 +157,14 @@ The following external publications and discussions explicitly link to or cite t
 - **NPM Registry:** 5 result(s) found — **0 verified relevant**
 - **web-features mapping:** *group "web-bluetooth", shared with 12 other ChromeStatus feature(s)*
 - **Web Platform Tests (wpt.fyi):** *group "web-bluetooth": Chrome 0.6% passing (stable)*
-- **Sources cited by the AI synthesis:** 5 result(s) found — **3 verified relevant**
+- **Sources cited by the AI synthesis:** 4 result(s) found — **4 verified relevant**
 
 ### Content Inspected
 
 - **Specification:** ✔ Formally verified
 - **Explainers:** 1 document(s) analyzed
 - **Standards Discussion Comments:** 0 engineer comment(s) read
-- **Web Page Excerpts Ingested:** 10 page(s)
+- **Web Page Excerpts Ingested:** 8 page(s)
 
 ## Useful Links
 
